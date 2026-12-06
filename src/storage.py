@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import List, Set
 
 from .models import PublishedArticle
-from .safety import canonical_url
+from .safety import canonical_url, parse_date
 
 
 class StoreError(ValueError):
@@ -86,7 +86,12 @@ class ArticleStore:
         article.published_at = old.published_at
         article.alias_source_ids = sorted(set(old.alias_source_ids + [old.source_id, article.source_id]) - {old.source_id})
         article.source_id = old.source_id
-        article.expires_at = old.expires_at
+        # Never extend a known deadline automatically. A new earlier source
+        # deadline can shorten it; a missing deadline cannot erase it.
+        old_deadline = parse_date(old.expires_at)
+        new_deadline = parse_date(article.expires_at)
+        if old.expires_at and (not new_deadline or (old_deadline and old_deadline <= new_deadline)):
+            article.expires_at = old.expires_at
         article.reviewed_at = old.reviewed_at
         if old.status in {"needs_review", "expired"} and old.review_reason not in {"legacy_content", "stale_source"}:
             article.status, article.review_reason = old.status, old.review_reason

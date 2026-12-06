@@ -200,16 +200,15 @@
   },
   {
     "id": "tinohost",
-    "name": "TinoHost",
+    "name": "Tino",
     "region": "Vietnam",
     "category": "Hosting",
     "badge_color": "#0f766e",
     "feeds": [
-      "https://tino.org/blog/khuyen-mai/feed/",
-      "https://tino.org/blog/feed/"
+      "https://tino.vn/blog/wp-json/wp/v2/posts?categories=5384&per_page=5&_fields=id,date_gmt,modified_gmt,link,title,excerpt,content"
     ],
-    "affiliate_url": "https://my.tino.org/aff.php?aff=THAY_MA_CUA_BAN",
-    "commission_note": "Hoa hồng 20%+ cho Hosting, VPS, Tên miền tại Việt Nam",
-    "signup_url": "https://tino.org/affiliate/"
+    "affiliate_url": "https://tino.vn/?affid=16082",
+    "commission_note": "Dashboard: 30% hoa hồng trực tiếp; có hoa hồng gia hạn cho giao dịch đủ điều kiện.",
+    "signup_url": "https://tino.vn/partner"
   }
 ]

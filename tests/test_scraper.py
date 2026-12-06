@@ -1,4 +1,5 @@
 import hashlib
+import json
 import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
@@ -26,12 +27,26 @@ def provider(identifier, name, feed, signup=""):
 RACKNERD = provider("racknerd", "RackNerd", "https://blog.racknerd.com/feed/", "https://my.racknerd.com/affiliates.php")
 VULTR = provider("vultr", "Vultr", "https://blogs.vultr.com/feed", "https://www.vultr.com/affiliate/")
 AGGREGATOR = provider("lowendbox", "LowEndBox & LET", "https://lowendbox.com/feed/")
+TINO = provider("tinohost", "Tino", "https://tino.vn/blog/wp-json/wp/v2/posts?categories=5384")
 
 
 def rss(title="RackNerd VPS sale: $12/year", link="https://lowendbox.com/blog/new-sale/", date="2026-12-05", summary=""):
     return f"""<rss><channel><item><title>{title}</title><link>{link}</link>
     <description><![CDATA[{summary}]]></description><pubDate>{date}</pubDate>
     </item></channel></rss>"""
+
+
+def wordpress(**updates):
+    post = {
+        "id": 121075, "date_gmt": "2026-11-25T10:47:47",
+        "modified_gmt": "2026-12-06T02:48:09",
+        "link": "https://tino.vn/blog/black-friday/",
+        "title": {"rendered": "<b>Ưu đãi Hosting &amp; VPS</b>"},
+        "content": {"rendered": "<p>Giảm giá tới 60%. Mã ưu đãi: TINO60BF26</p>"},
+        "excerpt": {"rendered": "<p>Bản tóm tắt.</p>"},
+    }
+    post.update(updates)
+    return json.dumps([post], ensure_ascii=False)
 
 
 class ScraperTests(unittest.TestCase):
@@ -140,6 +155,66 @@ class ScraperTests(unittest.TestCase):
         with patch("src.scraper.http_get", side_effect=RuntimeError("offline fixture")):
             self.assertEqual(hunt_new_deals([RACKNERD], set(), stats=stats), [])
         self.assertEqual(stats, {"feeds_total": 1, "feeds_ok": 0, "feeds_failed": 1})
+
+    def test_wordpress_reuses_source_validation_and_decodes_rendered_fields(self):
+        deal = self.parse(wordpress(), source=TINO)[0]
+        self.assertEqual(deal.provider.id, "tinohost")
+        self.assertEqual(deal.raw_title, "Ưu đãi Hosting & VPS")
+        self.assertEqual(deal.published_at, "2026-11-25")
+        self.assertEqual(deal.source_url, "https://tino.vn/blog/black-friday/")
+        self.assertEqual(deal.detected_coupon, "TINO60BF26")
+        self.assertEqual(deal.expires_at, "")
+        self.assertNotIn("<p>", deal.summary)
+        expected = hashlib.sha256(f"tinohost:{deal.source_url}".encode()).hexdigest()[:16]
+        self.assertEqual(deal.source_id, expected)
+
+    def test_wordpress_does_not_refresh_publication_from_modified_date(self):
+        for date in ("2026-08-15T10:00:00", "", None, "invalid", "2026-12-07T00:00:00"):
+            with self.subTest(date=date):
+                self.assertEqual(self.parse(wordpress(date_gmt=date), source=TINO), [])
+
+    def test_wordpress_complete_body_exposes_changed_terms_after_excerpt(self):
+        body = "<p>Giảm giá 50% Hosting.</p>" + "<p>Thông tin tham khảo.</p>" * 80
+        a = self.parse(wordpress(content={"rendered": body + "<p>Giá gia hạn 100000đ.</p>"}), source=TINO)[0]
+        b = self.parse(wordpress(content={"rendered": body + "<p>Giá gia hạn 200000đ.</p>"}), source=TINO)[0]
+        self.assertEqual(a.summary[:900], b.summary[:900])
+        self.assertNotEqual(a.summary, b.summary)
+
+    def test_wordpress_expired_tino_campaign_is_not_republished_after_update(self):
+        body = ("<p>Giảm giá Hosting, từ ngày 27/11 đến hết ngày 05/12/2026.</p>"
+                "<p>Thời gian: Từ ngày 27/11 đến 23:59 ngày 05/12/2026.</p>")
+        payload = wordpress(content={"rendered": body})
+        self.assertEqual(self.parse(payload, source=TINO), [])
+        before = datetime(2026, 12, 5, 16, 58, 59, tzinfo=timezone.utc)
+        deal = parse_feed_xml(payload, TINO, TINO.feeds[0], now=before)[0]
+        self.assertEqual(deal.expires_at, "2026-12-05T16:59:00+00:00")
+        deadline = datetime(2026, 12, 5, 16, 59, tzinfo=timezone.utc)
+        self.assertEqual(parse_feed_xml(payload, TINO, TINO.feeds[0], now=deadline), [])
+
+    def test_wordpress_tino_ambiguous_or_invalid_deadline_is_held_back(self):
+        for deadline in ("đến ngày 31/12/2026; đến ngày 01/01/2027", "đến ngày 32/12/2026",
+                         "đến 23:00 ngày 31/12/2026; kết thúc lúc 22:00 ngày 31/12/2026"):
+            with self.subTest(deadline=deadline):
+                self.assertEqual(self.parse(wordpress(content={"rendered": "Giảm giá Hosting " + deadline}), source=TINO), [])
+        # Do not invent the year or treat a bonus-delivery date as an expiry.
+        for text in ("Giảm giá Hosting đến ngày 31/12", "Giảm giá Hosting; quà tặng sau ngày 12/12/2026"):
+            self.assertEqual(self.parse(wordpress(content={"rendered": text}), source=TINO)[0].expires_at, "")
+
+    def test_wordpress_requires_array_and_rejects_unsafe_or_other_site_links(self):
+        for invalid in ('{"code":"rest_forbidden"}', '[null]', '[1]', '[{"title":'):
+            with self.subTest(payload=invalid), self.assertRaises(ValueError):
+                self.parse(invalid, source=TINO)
+        self.assertEqual(self.parse("[]", source=TINO), [])
+        for url in ("https://other.example/sale", "javascript:alert(1)", "https://user:secret@tino.vn/sale"):
+            with self.subTest(url=url):
+                self.assertEqual(self.parse(wordpress(link=url), source=TINO), [])
+
+    def test_hunt_accepts_wordpress_endpoint_through_existing_pipeline(self):
+        payload = wordpress(date_gmt=datetime.now(timezone.utc).isoformat())
+        stats = {}
+        with patch("src.scraper.http_get", return_value=HttpResponse(200, payload, {"Content-Type": "application/json"})):
+            self.assertEqual(len(hunt_new_deals([TINO], set(), stats=stats)), 1)
+        self.assertEqual(stats, {"feeds_total": 1, "feeds_ok": 1, "feeds_failed": 0})
 
 
 if __name__ == "__main__":

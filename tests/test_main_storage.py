@@ -258,6 +258,44 @@ class MainStorageTests(unittest.TestCase):
         current = ArticleStore(self.settings.articles_file).articles[0]
         self.assertEqual((current.status, current.review_reason), ("needs_review", "manual_review"))
 
+    def test_source_deadline_is_saved_and_expires_without_another_source_refresh(self):
+        deadline = (self.now + timedelta(days=1)).isoformat()
+        self.assertEqual(self.run_bot(candidates=[self.candidate(expires_at=deadline)])[0], 0)
+        store = ArticleStore(self.settings.articles_file)
+        current = store.articles[0]
+        self.assertEqual(current.expires_at, deadline)
+        self.assertEqual(current.status, "published")
+        app._apply_lifecycle(store, 30, self.now + timedelta(days=2))
+        self.assertEqual((current.status, current.review_reason), ("expired", "deadline"))
+
+    def test_source_refresh_can_add_a_previously_missing_deadline(self):
+        old = self.article()
+        self.seed([old])
+        deadline = (self.now + timedelta(days=1)).isoformat()
+        candidate = self.candidate(old.source_id, old.source_url, expires_at=deadline)
+        self.assertEqual(self.run_bot(candidates=[candidate])[0], 0)
+        current = ArticleStore(self.settings.articles_file).articles[0]
+        self.assertEqual(current.expires_at, deadline)
+        self.assertEqual(current.slug, old.slug)
+
+    def test_source_refresh_does_not_extend_an_existing_manual_deadline(self):
+        deadline = (self.now + timedelta(days=1)).isoformat()
+        old = self.article(expires_at=deadline, reviewed_at=self.now.isoformat())
+        self.seed([old])
+        candidate = self.candidate(old.source_id, old.source_url,
+                                   expires_at=(self.now + timedelta(days=10)).isoformat())
+        self.assertEqual(self.run_bot(candidates=[candidate])[0], 0)
+        current = ArticleStore(self.settings.articles_file).articles[0]
+        self.assertEqual(current.expires_at, deadline)
+
+    def test_source_refresh_can_shorten_a_known_deadline(self):
+        old = self.article(expires_at=(self.now + timedelta(days=10)).isoformat())
+        self.seed([old])
+        deadline = (self.now + timedelta(days=1)).isoformat()
+        candidate = self.candidate(old.source_id, old.source_url, expires_at=deadline)
+        self.assertEqual(self.run_bot(candidates=[candidate])[0], 0)
+        self.assertEqual(ArticleStore(self.settings.articles_file).articles[0].expires_at, deadline)
+
 
 if __name__ == "__main__":
     unittest.main()

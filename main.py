@@ -83,6 +83,8 @@ def _apply_lifecycle(store: ArticleStore, max_age_days: int, now: datetime) -> N
 def _fingerprint(deal: DealCandidate) -> str:
     fields = [deal.provider.id, deal.raw_title, deal.summary, deal.published_at,
               deal.detected_discount, deal.detected_coupon]
+    if deal.expires_at:
+        fields.append(deal.expires_at)
     return hashlib.sha256(json.dumps(fields, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
@@ -209,6 +211,7 @@ def main(argv: list[str] | None = None) -> int:
                         continue
                     article = writer.write(deal, existing_slugs=store.existing_slugs)
                     article.source_published_at = deal.published_at
+                    article.expires_at = deal.expires_at
                     article.source_title = deal.raw_title
                     article.source_fingerprint = signature
                     article.last_seen_at = today
