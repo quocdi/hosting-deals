@@ -1,0 +1,17 @@
+{
+  "run_at": "2026-12-06T20:29:01.125377+00:00",
+  "mode": "hunt",
+  "created": 0,
+  "updated": 1,
+  "unchanged": 2,
+  "dry_run": false,
+  "feeds": {
+    "feeds_total": 19,
+    "feeds_ok": 10,
+    "feeds_failed": 9
+  },
+  "articles": 16,
+  "published": 0,
+  "needs_review": 16,
+  "expired": 0
+}
