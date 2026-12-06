@@ -1,3 +1,5 @@
+.source-note { background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:12px; margin:12px 0; font-size:.88rem; }
+.source-note p { margin:6px 0 0; color:#475569; }
 :root {
   --bg: #f8fafc;
   --surface: #ffffff;
