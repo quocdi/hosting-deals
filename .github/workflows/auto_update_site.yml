@@ -3,13 +3,13 @@ name: Auto Hunt Hosting Deals & Update Multilingual Website
 on:
   schedule:
     # Giờ Việt Nam (UTC+7): 08:00 và 18:00 mỗi ngày
-    - cron: "0 1,11 * * *"
+    - cron: "0 1,7,13 * * *"
   workflow_dispatch:
     inputs:
       count:
         description: "Số deal mới tối đa (mỗi deal xuất bản đủ 5 ngôn ngữ)"
         required: false
-        default: "2"
+        default: "4"
       build_only:
         description: "Chỉ build lại Website (không săn deal mới)"
         required: false
@@ -47,7 +47,7 @@ jobs:
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          ARTICLES_PER_RUN: ${{ inputs.count || '2' }}
+          ARTICLES_PER_RUN: ${{ inputs.count || '4' }}
         run: |
           if [ "${{ inputs.build_only }}" = "true" ]; then
             python main.py --build-only
