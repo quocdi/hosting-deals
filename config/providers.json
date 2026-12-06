@@ -100,9 +100,10 @@
       "https://lowendbox.com/feed/",
       "https://lowendtalk.com/categories/offers.rss"
     ],
-    "affiliate_url": "https://my.racknerd.com/aff.php?aff=22828",
-    "commission_note": "Nguồn RSS săn deal VPS giá rẻ cập nhật liên tục từng giờ toàn cầu",
-    "signup_url": "https://my.racknerd.com/affiliates.php"
+    "affiliate_url": "",
+    "commission_note": "Nguồn phát hiện ưu đãi. Chỉ gắn affiliate của đúng nhà cung cấp đã nhận diện.",
+    "signup_url": "",
+    "source_type": "aggregator"
   },
   {
     "id": "vultr",

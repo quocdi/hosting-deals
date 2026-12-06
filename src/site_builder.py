@@ -10,8 +10,11 @@ from .config import Settings
 from .evergreen import TABLE_UI, TOP_5_PICKS, build_evergreen_guides, format_month_year
 from .i18n import get_ui
 from .models import Provider, PublishedArticle
+from .safety import affiliate_ready, json_script, outbound_url, safe_color, safe_url, sanitize_html
 
 STYLE_CSS = """
+.source-note { background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:12px; margin:12px 0; font-size:.88rem; }
+.source-note p { margin:6px 0 0; color:#475569; }
 :root {
   --bg: #f8fafc;
   --surface: #ffffff;
@@ -524,7 +527,9 @@ class SiteBuilder:
         for lang in self.settings.languages:
             (self.out_dir / lang / "posts").mkdir(parents=True, exist_ok=True)
             (self.out_dir / lang / "guides").mkdir(parents=True, exist_ok=True)
-            guides = build_evergreen_guides(lang, now.year, pmap)
+            guides = build_evergreen_guides(lang, now.year, pmap) if self.settings.enable_editorial_guides else []
+            if not guides:
+                self._archive_guides(lang, build_evergreen_guides(lang, now.year, pmap))
             self._write_index(
                 articles=articles,
                 lang=lang,
@@ -537,10 +542,10 @@ class SiteBuilder:
                 self._write_article(article, articles, lang)
             for guide in guides:
                 self._write_guide(guide, guides, articles, lang, pmap)
-            self._write_rss(articles, lang, self.out_dir / lang / "feed.xml")
+            self._write_rss([a for a in articles if a.status == "published"], lang, self.out_dir / lang / "feed.xml")
 
         # Write root index.html + root feed.xml in default_lang
-        default_guides = build_evergreen_guides(self.settings.default_lang, now.year, pmap)
+        default_guides = build_evergreen_guides(self.settings.default_lang, now.year, pmap) if self.settings.enable_editorial_guides else []
         self._write_index(
             articles=articles,
             lang=self.settings.default_lang,
@@ -549,10 +554,39 @@ class SiteBuilder:
             providers_map=pmap,
             guides=default_guides,
         )
-        self._write_rss(articles, self.settings.default_lang, self.out_dir / "feed.xml")
-        self._write_sitemap(articles, default_guides)
+        self._write_rss([a for a in articles if a.status == "published"], self.settings.default_lang, self.out_dir / "feed.xml")
+        self._write_sitemap([a for a in articles if a.status == "published"], default_guides)
         self._write_robots()
         return self.out_dir / "index.html"
+
+    def _archive_guides(self, lang: str, guides: List[Dict[str, str]]) -> None:
+        """Keep old guide URLs reachable without presenting hardcoded prices as current."""
+        ui = get_ui(lang)
+        for guide in guides:
+            title = html.escape(guide["title"])
+            page = f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow">
+<title>{title}</title><link rel="stylesheet" href="../../assets/style.css?v=4"></head>
+<body><main class="container article-wrap"><article class="article-main"><h1>{title}</h1>
+<p>{html.escape(ui["guide_review_notice"])}</p><p><a href="../index.html">{html.escape(ui["footer_back"])}</a></p>
+</article></main></body></html>'''
+            (self.out_dir / lang / "guides" / f'{guide["slug"]}.html').write_text(page, encoding="utf-8")
+
+    @staticmethod
+    def _article_outbound(article: PublishedArticle) -> str:
+        if article.status != "published":
+            return safe_url(article.source_url) or "#"
+        return outbound_url(article.affiliate_url, article.source_url)
+
+    @staticmethod
+    def _source_note(article: PublishedArticle, ui: dict) -> str:
+        label = ui["status_" + article.status]
+        date = article.source_published_at or ui["date_unknown"]
+        link = safe_url(article.source_url)
+        source_link = f'<a href="{html.escape(link)}" target="_blank" rel="nofollow noopener">{html.escape(ui["view_source"])}</a>' if link else ""
+        return (f'<div class="source-note" role="note"><strong>{html.escape(label)}</strong> · '
+                f'{html.escape(ui["source_date"])}: {html.escape(date)} · {source_link}'
+                f'<p>{html.escape(ui["source_terms_notice"])}</p></div>')
 
     def _render_lang_switcher(self, current_lang: str, target_pattern: str) -> str:
         """Render language switcher pills. target_pattern uses {lang}."""
@@ -601,19 +635,11 @@ class SiteBuilder:
 
     @staticmethod
     def _clean_outbound_url(affiliate_url: str, source_url: str = "") -> str:
-        """Never expose placeholder 'THAY_MA_CUA_BAN' links on the live website."""
-        url = (affiliate_url or "").strip()
-        if url and "THAY_MA_CUA_BAN" not in url:
-            return url
-        if source_url and "THAY_MA_CUA_BAN" not in source_url:
-            return source_url.strip()
-        if url and "?" in url:
-            return url.split("?", 1)[0]
-        return url or "#"
+        return outbound_url(affiliate_url, source_url)
 
     @staticmethod
     def _has_real_ref(url: str) -> bool:
-        return bool(url) and "THAY_MA_CUA_BAN" not in url
+        return affiliate_ready(url)
 
     def _render_top5_table(
         self,
@@ -715,15 +741,15 @@ class SiteBuilder:
         home_href = "index.html"
         rss_href = f"{lang}/feed.xml" if is_root else "feed.xml"
         lang_pattern = "{lang}/index.html" if is_root else "../{lang}/index.html"
-        top5_html = self._render_top5_table(lang, providers_map, guides, guide_prefix)
+        top5_html = self._render_top5_table(lang, providers_map, guides, guide_prefix) if self.settings.enable_editorial_guides else ""
 
         base_url = self.settings.site_base_url
         canonical = f"{base_url}/" if is_root else f"{base_url}/{lang}/"
 
-        # Prioritize deals with real active affiliate links first, then newest date
+        # Current offers first; review/expired entries remain visible as historical records.
         ordered_articles = sorted(
             articles,
-            key=lambda x: (1 if self._has_real_ref(x.affiliate_url) else 0, x.published_at),
+            key=lambda x: (1 if x.status == "published" else 0, x.updated_at or x.published_at),
             reverse=True,
         )
 
@@ -733,29 +759,32 @@ class SiteBuilder:
             cat_label = ui.get(f"cat_{a.category}", a.category)
             search_blob = f"{loc.title} {a.provider_name} {a.region} {cat_label} {a.coupon_code} {loc.excerpt}"
             post_href = f"{post_prefix}{a.slug}.html"
-            outbound = self._clean_outbound_url(a.affiliate_url, a.source_url)
+            outbound = self._article_outbound(a)
+            badge = loc.discount_label if a.status == "published" else ui["status_" + a.status]
+            coupon_box = self._render_coupon_box(a.coupon_code, ui) if a.status == "published" else ""
+            cta_label = ui["cta_get_deal"] if a.status == "published" else ui["view_source"]
             cards_html.append(
                 f"""
       <article class="card" data-cat="{html.escape(a.category)}" data-search="{html.escape(search_blob)}">
         <div class="card-meta">
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <span class="provider-badge" style="background:{html.escape(a.badge_color)}">{html.escape(a.provider_name)}</span>
+            <span class="provider-badge" style="background:{safe_color(a.badge_color)}">{html.escape(a.provider_name)}</span>
             <span class="region-badge">{html.escape(a.region)}</span>
           </div>
-          <span class="discount-badge">{html.escape(loc.discount_label)}</span>
+          <span class="discount-badge">{html.escape(badge)}</span>
         </div>
         <h2><a href="{html.escape(post_href)}">{html.escape(loc.title)}</a></h2>
         <p class="card-excerpt">{html.escape(loc.excerpt)}</p>
-        {self._render_coupon_box(a.coupon_code, ui)}
+        {coupon_box}
         <div class="card-date">{html.escape(ui["label_category"])}: {html.escape(cat_label)} · {html.escape(ui["label_updated"])}: {html.escape(a.published_at)}</div>
         <div class="card-actions">
-          <a class="btn-primary" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">{html.escape(ui["cta_get_deal"])}</a>
+          <a class="btn-primary" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">{html.escape(cta_label)}</a>
           <a class="btn-secondary" href="{html.escape(post_href)}">{html.escape(ui["cta_details"])}</a>
         </div>
       </article>"""
             )
 
-        site_title = html.escape(ui["site_title"])
+        site_title = html.escape(self.settings.site_name)
         tagline = html.escape(ui["hero_tagline"])
         year = datetime.now(timezone.utc).year
         impact_meta = (
@@ -778,7 +807,7 @@ class SiteBuilder:
   <meta property="og:description" content="{tagline}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{html.escape(canonical)}">
-  <link rel="stylesheet" href="{asset_prefix}style.css?v=3">
+  <link rel="stylesheet" href="{asset_prefix}style.css?v=4">
 </head>
 <body data-copied-prefix="{html.escape(ui["copied_toast"])}">
   <header class="topbar">
@@ -846,13 +875,13 @@ class SiteBuilder:
     ) -> None:
         ui = get_ui(lang)
         loc = article.get_lang(lang, fallback=self.settings.default_lang)
-        site_title = html.escape(ui["site_title"])
+        site_title = html.escape(self.settings.site_name)
         base_url = self.settings.site_base_url
         rel_path = f"posts/{article.slug}.html"
         canonical = f"{base_url}/{lang}/{rel_path}"
         cat_label = ui.get(f"cat_{article.category}", article.category)
 
-        related = [a for a in all_articles if a.slug != article.slug][:5]
+        related = [a for a in all_articles if a.slug != article.slug and a.status == "published"][:5]
         related_html = "".join(
             f'<li><a href="{html.escape(r.slug)}.html">⚡ [{html.escape(r.provider_name)}] {html.escape(r.get_lang(lang, self.settings.default_lang).title)}</a></li>'
             for r in related
@@ -869,7 +898,7 @@ class SiteBuilder:
                 "headline": loc.title,
                 "description": loc.meta_description,
                 "datePublished": article.published_at,
-                "dateModified": article.published_at,
+                "dateModified": article.updated_at or article.published_at,
                 "author": {"@type": "Organization", "name": ui["site_title"]},
                 "mainEntityOfPage": canonical,
             },
@@ -881,7 +910,15 @@ class SiteBuilder:
         )
         cta_go = ui["cta_go_provider"].format(provider=article.provider_name)
         cta_bottom_btn = ui["cta_bottom_btn"].format(provider=article.provider_name)
-        outbound = self._clean_outbound_url(article.affiliate_url, article.source_url)
+        json_ld = json_script(json_ld)
+        robots_meta = '<meta name="robots" content="noindex,follow">' if article.status != "published" else ""
+        outbound = self._article_outbound(article)
+        source_note = self._source_note(article, ui)
+        coupon_box = self._render_coupon_box(article.coupon_code, ui) if article.status == "published" else ""
+        status_badge = loc.discount_label if article.status == "published" else ui["status_" + article.status]
+        if article.status != "published":
+            cta_title = ui["status_" + article.status]
+            cta_go = cta_bottom_btn = ui["view_source"]
         year = datetime.now(timezone.utc).year
 
         page = f"""<!doctype html>
@@ -897,8 +934,9 @@ class SiteBuilder:
   <meta property="og:description" content="{html.escape(loc.meta_description)}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{html.escape(canonical)}">
+  {robots_meta}
   <script type="application/ld+json">{json_ld}</script>
-  <link rel="stylesheet" href="../../assets/style.css?v=3">
+  <link rel="stylesheet" href="../../assets/style.css?v=4">
 </head>
 <body data-copied-prefix="{html.escape(ui["copied_toast"])}">
   <header class="topbar">
@@ -921,18 +959,19 @@ class SiteBuilder:
       </div>
       <div class="card-meta">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <span class="provider-badge" style="background:{html.escape(article.badge_color)}">{html.escape(article.provider_name)}</span>
+          <span class="provider-badge" style="background:{safe_color(article.badge_color)}">{html.escape(article.provider_name)}</span>
           <span class="region-badge">{html.escape(article.region)}</span>
-          <span class="discount-badge">{html.escape(loc.discount_label)}</span>
+          <span class="discount-badge">{html.escape(status_badge)}</span>
         </div>
         <span class="card-date">{html.escape(ui["label_updated"])}: {html.escape(article.published_at)}</span>
       </div>
       <h1>{html.escape(loc.title)}</h1>
+      {source_note}
 
       <div class="cta-box">
         <h3>{html.escape(cta_title)}</h3>
         <p style="margin-bottom:12px;color:#334155;">{html.escape(ui["cta_box_sub"])}</p>
-        {self._render_coupon_box(article.coupon_code, ui)}
+        {coupon_box}
         <div style="margin-top:14px;">
           <a class="btn-primary" style="width:100%;padding:13px;" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">
             {html.escape(cta_go)}
@@ -941,7 +980,7 @@ class SiteBuilder:
       </div>
 
       <div class="article-body">
-        {loc.body_html}
+        {sanitize_html(loc.body_html, allow_links=article.status == "published")}
       </div>
 
       <div class="cta-box" style="margin-top:28px;">
@@ -957,9 +996,9 @@ class SiteBuilder:
       <ul class="highlight-list">
         {highlights_html}
       </ul>
-      {self._render_coupon_box(article.coupon_code, ui)}
+      {coupon_box}
       <a class="btn-primary" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">
-        {html.escape(ui["sidebar_cta"])}
+        {html.escape(ui["sidebar_cta"] if article.status == "published" else ui["view_source"])}
       </a>
       <hr style="border:none;border-top:1px solid var(--border);margin:6px 0;">
       <h3 style="font-size:1.02rem;">{html.escape(ui["sidebar_related"])}</h3>
@@ -972,6 +1011,7 @@ class SiteBuilder:
   <footer>
     <div class="container">
       <p><strong>{site_title}</strong> © {year} · <a href="../index.html">{html.escape(ui["footer_back"])}</a></p>
+      <p>{html.escape(ui["footer_note"])}</p>
     </div>
   </footer>
   <div id="toast" class="toast"></div>
@@ -992,7 +1032,7 @@ class SiteBuilder:
         providers_map: Dict[str, Provider],
     ) -> None:
         ui = get_ui(lang)
-        site_title = html.escape(ui["site_title"])
+        site_title = html.escape(self.settings.site_name)
         base_url = self.settings.site_base_url
         slug = guide["slug"]
         rel_path = f"guides/{slug}.html"
@@ -1045,7 +1085,7 @@ class SiteBuilder:
   <meta property="og:type" content="article">
   <meta property="og:url" content="{html.escape(canonical)}">
   <script type="application/ld+json">{json_ld}</script>
-  <link rel="stylesheet" href="../../assets/style.css?v=3">
+  <link rel="stylesheet" href="../../assets/style.css?v=4">
 </head>
 <body data-copied-prefix="{html.escape(ui["copied_toast"])}">
   <header class="topbar">

@@ -1,63 +1,236 @@
-name: Auto Hunt Hosting Deals & Update Multilingual Website
+name: Update VPSPromos website
 
 on:
   schedule:
-    # Giờ Việt Nam (UTC+7): 08:00 và 18:00 mỗi ngày
-    - cron: "0 1,7,13 * * *"
+    # Every six hours; Vietnam (UTC+7): 01:17, 07:17, 13:17, 19:17.
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "config/**"
+      - "tests/**"
+      - "main.py"
+      - "data/articles.json"
+      - "docs/CNAME"
+      - ".github/workflows/auto_update_site.yml"
+  pull_request:
+    paths:
+      - "src/**"
+      - "config/**"
+      - "tests/**"
+      - "main.py"
+      - "data/articles.json"
+      - "docs/CNAME"
+      - ".github/workflows/auto_update_site.yml"
   workflow_dispatch:
     inputs:
       count:
-        description: "Số deal mới tối đa (mỗi deal xuất bản đủ 5 ngôn ngữ)"
+        description: "Số deal mới tối đa trong một lần chạy"
         required: false
-        default: "4"
+        default: 4
+        type: number
       build_only:
-        description: "Chỉ build lại Website (không săn deal mới)"
+        description: "Chỉ dựng lại website từ bài đã lưu, không quét nguồn hoặc gọi AI"
         required: false
-        default: "false"
-        type: choice
-        options:
-          - "false"
-          - "true"
+        default: false
+        type: boolean
+      dry_run:
+        description: "Chạy thử: không lưu bài, không commit và không xuất bản website"
+        required: false
+        default: true
+        type: boolean
 
+# Source fetching, article generation and tests never receive a write token.
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: vpspromos-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
 
 jobs:
-  hunt-and-publish:
+  build:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 35
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
 
-      - name: Run Multilingual Hosting Deals Bot
-        env:
-          SITE_NAME: ${{ secrets.SITE_NAME }}
-          SITE_TAGLINE: ${{ secrets.SITE_TAGLINE }}
-          SITE_BASE_URL: ${{ secrets.SITE_BASE_URL }}
-          SITE_LANGUAGES: ${{ secrets.SITE_LANGUAGES }}
-          DEFAULT_LANG: ${{ secrets.DEFAULT_LANG }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          ARTICLES_PER_RUN: ${{ inputs.count || '4' }}
-        run: |
-          if [ "${{ inputs.build_only }}" = "true" ]; then
-            python main.py --build-only
-          else
-            python main.py --count "${ARTICLES_PER_RUN}"
-          fi
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -v
 
-      - name: Commit & Publish Updated Website
+      - name: Build or preview the website
+        id: run-bot
+        env:
+          SITE_NAME: ${{ vars.SITE_NAME || secrets.SITE_NAME }}
+          SITE_TAGLINE: ${{ vars.SITE_TAGLINE || secrets.SITE_TAGLINE }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL || secrets.SITE_BASE_URL }}
+          SITE_LANGUAGES: ${{ vars.SITE_LANGUAGES || secrets.SITE_LANGUAGES }}
+          DEFAULT_LANG: ${{ vars.DEFAULT_LANG || secrets.DEFAULT_LANG }}
+          MAX_SOURCE_AGE_DAYS: ${{ vars.MAX_SOURCE_AGE_DAYS || '30' }}
+          ENABLE_EDITORIAL_GUIDES: ${{ vars.ENABLE_EDITORIAL_GUIDES || 'false' }}
+          ARTICLES_PER_RUN: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.count) || '4' }}
+          BUILD_ONLY: ${{ inputs.build_only || github.event_name == 'push' || github.event_name == 'pull_request' }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        shell: bash
         run: |
+          args=(--no-share)
+          if [[ "$BUILD_ONLY" == "true" ]]; then
+            args+=(--build-only)
+          else
+            args+=(--count "$ARTICLES_PER_RUN")
+          fi
+          if [[ "$DRY_RUN" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          python main.py "${args[@]}"
+
+      - name: Check publication output
+        if: ${{ !inputs.dry_run }}
+        run: |
+          test -s docs/index.html
+          python -m json.tool data/articles.json > /dev/null
+
+      - name: Upload website preview and Pages artifact
+        if: ${{ !inputs.dry_run }}
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: docs
+          retention-days: 1
+
+      - name: Preserve generated article state for publication
+        if: ${{ github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && !inputs.dry_run }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: hosting-deals-state
+          path: |
+            data/articles.json
+            data/run_status.json
+            docs/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  save-state:
+    needs: build
+    if: ${{ github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout the exact source commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Download generated state
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: hosting-deals-state
+          path: ${{ runner.temp }}/hosting-deals-state
+
+      # This job runs only the trusted workflow script, never downloaded/repository code.
+      - name: Save generated files without overwriting newer commits
+        id: save-generated-state
+        env:
+          EXPECTED_HEAD: ${{ github.sha }}
+          PUBLISH_BRANCH: ${{ github.event.repository.default_branch }}
+          PUBLISH_ARTIFACT: ${{ runner.temp }}/hosting-deals-state
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse HEAD)" != "$EXPECTED_HEAD" ]]; then
+            echo "::error::The checkout does not match the source used to build this site."
+            exit 1
+          fi
+          remote_head="$(git ls-remote --exit-code origin "refs/heads/$PUBLISH_BRANCH" | cut -f1)"
+          if [[ "$remote_head" != "$EXPECTED_HEAD" ]]; then
+            echo "::error::The publication branch changed during this run. Rerun the workflow to build from the new commit."
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          import os
+          import shutil
+          from pathlib import Path
+
+          artifact = Path(os.environ["PUBLISH_ARTIFACT"])
+          articles = artifact / "data" / "articles.json"
+          status = artifact / "data" / "run_status.json"
+          site = artifact / "docs"
+          if articles.is_symlink() or status.is_symlink() or site.is_symlink():
+              raise SystemExit("Refusing a publication artifact containing symbolic links.")
+          if any(path.is_symlink() for path in site.rglob("*")):
+              raise SystemExit("Refusing a publication artifact containing symbolic links.")
+          payload = json.loads(articles.read_text(encoding="utf-8"))
+          items = payload.get("articles") if isinstance(payload, dict) else payload
+          if not isinstance(items, list):
+              raise SystemExit("The article artifact must contain an article list.")
+          if status.exists() and not isinstance(json.loads(status.read_text(encoding="utf-8")), dict):
+              raise SystemExit("The optional run status must be a JSON object.")
+          index = site / "index.html"
+          if not index.is_file() or not index.stat().st_size:
+              raise SystemExit("The publication artifact has no non-empty index.html.")
+          current_cname = Path("docs/CNAME")
+          if current_cname.exists():
+              generated_cname = site / "CNAME"
+              if not generated_cname.is_file() or generated_cname.read_bytes() != current_cname.read_bytes():
+                  raise SystemExit("The publication artifact must preserve the configured custom domain.")
+          Path("data").mkdir(exist_ok=True)
+          shutil.copyfile(articles, "data/articles.json")
+          if status.exists():
+              shutil.copyfile(status, "data/run_status.json")
+          if Path("docs").exists():
+              shutil.rmtree("docs")
+          shutil.copytree(site, "docs")
+          PY
+          git add -- data/articles.json docs/
+          if [[ -f data/run_status.json ]]; then
+            git add -- data/run_status.json
+          fi
+          if git diff --staged --quiet; then
+            echo "Article state and generated website are unchanged."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/articles.json docs/
-          git diff --staged --quiet || (git commit -m "chore: auto-publish multilingual hosting/vps deals" && git push)
+          git commit -m "chore: update source-backed hosting offers and website"
+          # A normal push also rejects a branch change occurring after the check above.
+          git push origin "HEAD:refs/heads/$PUBLISH_BRANCH"
+
+  deploy:
+    needs: [build, save-state]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Repository Settings > Pages > Source must be set to GitHub Actions.
+      # A GITHUB_TOKEN commit alone does not trigger a branch-based Pages build.
+      - name: Check Pages configuration
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Deploy the tested website
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+      - name: Explain a deployment failure
+        if: ${{ failure() }}
+        run: |
+          echo "::error::Check the deployment error above. In repository Settings > Pages, select GitHub Actions as the publishing source and allow the default branch in the github-pages environment."
