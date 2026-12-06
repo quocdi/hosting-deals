@@ -1,0 +1,430 @@
+{
+  "total": 5,
+  "articles": [
+    {
+      "source_id": "starter_cloudways_global",
+      "slug": "cloudways-managed-cloud-hosting-promo-free-trial-discount",
+      "provider_id": "cloudways",
+      "provider_name": "Cloudways",
+      "region": "Global",
+      "badge_color": "#2563eb",
+      "category": "Cloud",
+      "coupon_code": "",
+      "affiliate_url": "https://www.cloudways.com/en/?id=THAY_MA_CUA_BAN",
+      "source_url": "https://www.cloudways.com/en/",
+      "published_at": "2026-12-06",
+      "title": "Cloudways Managed Cloud Hosting Promo: Launch on DigitalOcean, AWS & GCP",
+      "meta_description": "Start with Cloudways Managed Cloud Hosting on DigitalOcean, Vultr, AWS or Google Cloud with free migration and instant scaling.",
+      "discount_label": "Free Trial + Promo",
+      "excerpt": "Deploy ultra-fast WordPress, WooCommerce & SaaS apps on managed cloud servers with 1-click staging, automated backups, and 24/7 expert support.",
+      "body_html": "<h2>1. Why Developers & Agencies Love Cloudways</h2><p>Cloudways removes the complexity of managing raw cloud servers while giving you the blazing speed of DigitalOcean, Vultr High Frequency, AWS, and Google Cloud.</p><h2>2. Key Highlights</h2><ul><li><strong>Optimized Performance Stack:</strong> Nginx, Varnish, Redis, and Breeze cache pre-configured out of the box.</li><li><strong>Free SSL & Automated Backups:</strong> Let's Encrypt SSL certificates and scheduled off-site backups included.</li><li><strong>Vertical Scaling:</strong> Upgrade RAM and CPU in one click before traffic spikes.</li></ul><h2>3. How to Claim the Offer</h2><ol><li>Click the promotional button above to open Cloudways.</li><li>Select your cloud provider (DigitalOcean or Vultr Singapore/US/EU) and server size.</li><li>Start your free trial without credit card lock-in and enjoy promotional discounts on upgrade.</li></ol>",
+      "highlights": [
+        "Choice of DigitalOcean, Vultr, AWS, or Google Cloud infrastructure",
+        "Free managed WordPress migration & Object Cache Pro included",
+        "Pay-as-you-go billing with zero long-term lock-in"
+      ],
+      "translations": {
+        "en": {
+          "title": "Cloudways Managed Cloud Hosting Promo: Launch on DigitalOcean, AWS & GCP",
+          "meta_description": "Start with Cloudways Managed Cloud Hosting on DigitalOcean, Vultr, AWS or Google Cloud with free migration and instant scaling.",
+          "discount_label": "Free Trial + Promo",
+          "excerpt": "Deploy ultra-fast WordPress, WooCommerce & SaaS apps on managed cloud servers with 1-click staging, automated backups, and 24/7 expert support.",
+          "body_html": "<h2>1. Why Developers & Agencies Love Cloudways</h2><p>Cloudways removes the complexity of managing raw cloud servers while giving you the blazing speed of DigitalOcean, Vultr High Frequency, AWS, and Google Cloud.</p><h2>2. Key Highlights</h2><ul><li><strong>Optimized Performance Stack:</strong> Nginx, Varnish, Redis, and Breeze cache pre-configured out of the box.</li><li><strong>Free SSL & Automated Backups:</strong> Let's Encrypt SSL certificates and scheduled off-site backups included.</li><li><strong>Vertical Scaling:</strong> Upgrade RAM and CPU in one click before traffic spikes.</li></ul><h2>3. How to Claim the Offer</h2><ol><li>Click the promotional button above to open Cloudways.</li><li>Select your cloud provider (DigitalOcean or Vultr Singapore/US/EU) and server size.</li><li>Start your free trial and enjoy promotional discounts on your managed cloud plan.</li></ol>",
+          "highlights": [
+            "Choice of DigitalOcean, Vultr, AWS, or Google Cloud infrastructure",
+            "Free managed WordPress migration & Object Cache Pro included",
+            "Pay-as-you-go billing with zero long-term lock-in"
+          ]
+        },
+        "vi": {
+          "title": "Ưu Đãi Cloudways Managed Cloud: Chạy WordPress Trên DigitalOcean & AWS",
+          "meta_description": "Nhận ưu đãi dùng thử miễn phí & mã giảm giá Cloudways Managed Cloud Hosting (DigitalOcean, Vultr, AWS, GCP) tốc độ siêu nhanh.",
+          "discount_label": "Dùng thử + Ưu đãi",
+          "excerpt": "Triển khai WordPress, WooCommerce trên hạ tầng Cloud quản trị sẵn (DigitalOcean, Vultr Singapore, AWS) kèm sao lưu tự động và chuyển web miễn phí.",
+          "body_html": "<h2>1. Vì sao Cloudways được giới làm MMO và doanh nghiệp ưa chuộng?</h2><p>Cloudways giúp bạn sử dụng sức mạnh của máy chủ đám mây DigitalOcean, Vultr High Frequency, AWS hay Google Cloud mà không cần biết quản trị dòng lệnh Linux.</p><h2>2. Tính năng nổi bật</h2><ul><li><strong>Tốc độ cực cao:</strong> Tích hợp sẵn Nginx, Varnish, Redis và SSL miễn phí.</li><li><strong>Sao lưu tự động:</strong> Khôi phục website chỉ với 1 cú click chuột.</li><li><strong>Nâng cấp linh hoạt:</strong> Tăng RAM/CPU tức thì khi website có đợt traffic lớn.</li></ul><h2>3. Hướng dẫn nhận ưu đãi</h2><ol><li>Bấm nút nhận ưu đãi phía trên để mở trang đăng ký chính thức của Cloudways.</li><li>Chọn nhà cung cấp Cloud (nên chọn cụm Singapore cho khách Việt Nam/châu Á).</li><li>Trải nghiệm miễn phí và áp ưu đãi ngay khi nâng cấp tài khoản.</li></ol>",
+          "highlights": [
+            "Tùy chọn hạ tầng DigitalOcean, Vultr Singapore, AWS, Google Cloud",
+            "Miễn phí chuyển dữ liệu WordPress & tối ưu Redis/Varnish sẵn",
+            "Thanh toán theo giờ linh hoạt, không ràng buộc hợp đồng dài hạn"
+          ]
+        },
+        "es": {
+          "title": "Oferta Cloudways Cloud Hosting: Despliega en DigitalOcean, AWS y GCP",
+          "meta_description": "Prueba gratis y aprovecha el descuento de Cloudways Managed Cloud Hosting con migración gratuita y soporte 24/7.",
+          "discount_label": "Prueba + Oferta",
+          "excerpt": "Lanza sitios WordPress y tiendas WooCommerce ultrarrápidas en servidores cloud gestionados con copias de seguridad automáticas.",
+          "body_html": "<h2>1. ¿Por qué elegir Cloudways?</h2><p>Cloudways elimina la complejidad técnica de administrar servidores VPS y ofrece velocidad de nivel empresarial sobre DigitalOcean, Vultr, AWS y Google Cloud.</p><h2>2. Ventajas principales</h2><ul><li><strong>Rendimiento superior:</strong> Stack optimizado con Nginx, Varnish y Redis.</li><li><strong>Escalado en 1 clic:</strong> Aumenta recursos al instante durante picos de tráfico.</li></ul>",
+          "highlights": [
+            "Elige entre DigitalOcean, Vultr, AWS o Google Cloud",
+            "Migración gratuita de WordPress y caché optimizada",
+            "Pago flexible por uso sin contratos anuales forzosos"
+          ]
+        },
+        "de": {
+          "title": "Cloudways Managed Cloud Angebot: DigitalOcean, AWS & GCP ohne Aufwand",
+          "meta_description": "Teste Cloudways Managed Cloud Hosting kostenlos inkl. gratis WordPress-Migration, SSL und täglichen Backups.",
+          "discount_label": "Gratis Test + Deal",
+          "excerpt": "Betreibe blitzschnelle WordPress- und WooCommerce-Projekte auf gemanagten Cloud-Servern in Europa, den USA oder Asien.",
+          "body_html": "<h2>1. Warum Cloudways ideal für Agenturen & Entwickler ist</h2><p>Cloudways kombiniert die Power moderner Cloud-Infrastruktur (inklusive Rechenzentren in Frankfurt & Amsterdam) mit einer kinderleichten Verwaltungsoberfläche.</p><h2>2. Vorteile im Überblick</h2><ul><li><strong>Maximale Performance:</strong> Vorkonfigurierter Stack mit Nginx, Varnish und Redis.</li><li><strong>Flexibles Scaling:</strong> Server-Ressourcen mit einem Klick erweitern.</li></ul>",
+          "highlights": [
+            "Freie Wahl: DigitalOcean, Vultr, AWS oder Google Cloud (EU-Server verfügbar)",
+            "Kostenlose WordPress-Migration & automatische Backups",
+            "Transparente Pay-as-you-go-Abrechnung ohne Vertragsbindung"
+          ]
+        },
+        "ja": {
+          "title": "Cloudways マネージドクラウド割引情報：DigitalOcean・AWSを簡単運用",
+          "meta_description": "Cloudwaysの無料トライアル＆最新割引キャンペーン。WordPress移行無料、東京・シンガポールサーバー対応。",
+          "discount_label": "無料体験＋割引",
+          "excerpt": "DigitalOcean・Vultr（東京/シンガポール）・AWS上のWordPressをワンクリックで高速運用できるマネージドクラウド。",
+          "body_html": "<h2>1. Cloudways が世界中の開発者に選ばれる理由</h2><p>サーバー構築の知識がなくても、Vultr東京やAWSなどの高速クラウド上でWordPress・アプリを安定運用できるマネージドプラットフォームです。</p><h2>2. 主なメリット</h2><ul><li><strong>高速キャッシュ構成：</strong>Nginx・Varnish・Redisを標準搭載。</li><li><strong>ワンクリック拡張：</strong>アクセス急増時も即座にスペックアップ可能。</li></ul>",
+          "highlights": [
+            "DigitalOcean・Vultr（東京対応）・AWS・GCPから自由に選択",
+            "WordPressサイト移行無料・自動バックアップ標準装備",
+            "使った分だけ支払う柔軟な従量課金制"
+          ]
+        }
+      }
+    },
+    {
+      "source_id": "starter_hostinger_global",
+      "slug": "hostinger-wordpress-vps-hosting-up-to-75-off-free-domain",
+      "provider_id": "hostinger",
+      "provider_name": "Hostinger",
+      "region": "Global",
+      "badge_color": "#7c3aed",
+      "category": "Hosting",
+      "coupon_code": "",
+      "affiliate_url": "https://hostinger.com/?REFERRALCODE=THAY_MA_CUA_BAN",
+      "source_url": "https://www.hostinger.com/",
+      "published_at": "2026-12-06",
+      "title": "Hostinger Hosting & KVM VPS Deal: Up to 75% OFF + Free Domain",
+      "meta_description": "Save up to 75% on Hostinger Web Hosting & KVM VPS plans with free domain, free SSL, LiteSpeed servers and hPanel.",
+      "discount_label": "Up to 75% OFF",
+      "excerpt": "Best value-for-money global WordPress & KVM VPS hosting with global data centers (US, Europe, Singapore, Brazil) and free first-year domain.",
+      "body_html": "<h2>1. Why Hostinger Converts Worldwide</h2><p>Hostinger offers one of the lowest entry prices in the hosting industry without sacrificing speed, thanks to LiteSpeed Web Server and NVMe SSD storage across global data centers.</p><h2>2. Best Plans to Pick</h2><ul><li><strong>Premium / Business Web Hosting:</strong> Host up to 100 websites with free domain & AI website builder.</li><li><strong>KVM VPS Plans:</strong> Dedicated AMD EPYC vCPU, NVMe storage, and full root access at budget pricing.</li></ul>",
+      "highlights": [
+        "Up to 75% introductory discount on 12-48 month plans",
+        "Free domain name, unlimited SSL & weekly/daily backups",
+        "Global LiteSpeed NVMe servers in USA, EU, UK, Singapore & Brazil"
+      ],
+      "translations": {
+        "en": {
+          "title": "Hostinger Hosting & KVM VPS Deal: Up to 75% OFF + Free Domain",
+          "meta_description": "Save up to 75% on Hostinger Web Hosting & KVM VPS plans with free domain, free SSL, LiteSpeed servers and hPanel.",
+          "discount_label": "Up to 75% OFF",
+          "excerpt": "Best value-for-money global WordPress & KVM VPS hosting with global data centers (US, Europe, Singapore, Brazil) and free first-year domain.",
+          "body_html": "<h2>1. Why Hostinger Is a Global Favorite</h2><p>Hostinger combines LiteSpeed Web Server, NVMe storage, and an intuitive hPanel dashboard at prices up to 75% off standard rates.</p><h2>2. Recommended Plans</h2><ul><li><strong>Business Web Hosting:</strong> Includes NVMe storage, daily backups, and free CDN.</li><li><strong>KVM VPS:</strong> High-performance AMD EPYC VPS for Docker, n8n, and custom apps.</li></ul>",
+          "highlights": [
+            "Up to 75% introductory discount on 12-48 month plans",
+            "Free domain name, unlimited SSL & weekly/daily backups",
+            "Global LiteSpeed NVMe servers in USA, EU, UK, Singapore & Brazil"
+          ]
+        },
+        "vi": {
+          "title": "Khuyến Mãi Hostinger Giảm Tới 75% Hosting WordPress & VPS + Tặng Tên Miền",
+          "meta_description": "Săn ưu đãi Hostinger giảm tới 75% Hosting & KVM VPS kèm tên miền miễn phí năm đầu, server Singapore tốc độ cao về Việt Nam.",
+          "discount_label": "Giảm tới 75%",
+          "excerpt": "Gói Hosting & KVM VPS quốc tế giá siêu tốt, chạy được nhiều website cùng lúc, có server Singapore gần Việt Nam và tặng 01 tên miền miễn phí.",
+          "body_html": "<h2>1. Hostinger phù hợp với ai?</h2><p>Nếu bạn muốn tạo nhiều website blog/affiliate cùng lúc với chi phí thấp nhất nhưng vẫn mượt mà, Hostinger là lựa chọn hàng đầu thế giới nhờ bảng điều khiển hPanel dễ dùng và server đặt tại Singapore.</p><h2>2. Mẹo chọn gói tối ưu</h2><ul><li><strong>Business Web Hosting:</strong> Có ổ cứng NVMe, backup hàng ngày và tặng tên miền.</li><li><strong>KVM VPS:</strong> Chạy mượt Docker, bot Python, n8n với giá cực mềm.</li></ul>",
+          "highlights": [
+            "Giảm tới 75% khi đăng ký chu kỳ 12 - 48 tháng",
+            "Tặng miễn phí 01 tên miền năm đầu & SSL trọn đời",
+            "Cụm server Singapore LiteSpeed NVMe truy cập cực nhanh từ VN"
+          ]
+        },
+        "es": {
+          "title": "Oferta Hostinger: Hasta 75% de Descuento en Hosting WordPress y VPS",
+          "meta_description": "Ahorra hasta un 75% en Hostinger con dominio gratis el primer año, SSL ilimitado y servidores LiteSpeed NVMe.",
+          "discount_label": "Hasta 75% OFF",
+          "excerpt": "Hosting rápido y económico con hPanel en español, centros de datos en Europa, EE.UU. y Brasil, más dominio gratis el primer año.",
+          "body_html": "<h2>1. Por qué elegir Hostinger</h2><p>Hostinger destaca por su excelente relación calidad-precio, panel hPanel completamente en español y servidores rápidos con tecnología LiteSpeed.</p>",
+          "highlights": [
+            "Hasta 75% de descuento en planes de 12 a 48 meses",
+            "Dominio gratis el primer año y certificados SSL ilimitados",
+            "Soporte 24/7 en español y servidores LiteSpeed NVMe"
+          ]
+        },
+        "de": {
+          "title": "Hostinger Rabattaktion: Bis zu 75% sparen auf Webhosting & KVM VPS",
+          "meta_description": "Sichere dir bis zu 75% Rabatt bei Hostinger inkl. kostenloser Domain im ersten Jahr, SSL und europäischen Servern.",
+          "discount_label": "Bis zu 75% Rabatt",
+          "excerpt": "Leistungsstarkes LiteSpeed-Hosting und günstige KVM-VPS mit Rechenzentren in Deutschland, Europa und weltweit.",
+          "body_html": "<h2>1. Starkes Preis-Leistungs-Verhältnis mit Hostinger</h2><p>Mit LiteSpeed-Servern, NVMe-Speicher und Rechenzentren in Europa bietet Hostinger hervorragende Ladezeiten zu extrem günstigen Einstiegspreisen.</p>",
+          "highlights": [
+            "Bis zu 75% Rabatt auf 12- bis 48-Monats-Tarife",
+            "Kostenlose Domain im ersten Jahr & unbegrenztes SSL",
+            "Rechenzentren in Deutschland, Litauen, USA und Singapur"
+          ]
+        },
+        "ja": {
+          "title": "Hostinger 最大75%OFFセール：WordPressホスティング＆KVM VPS＋無料ドメイン",
+          "meta_description": "Hostingerの最大75%割引キャンペーン。初年度ドメイン無料・SSL無料・シンガポールサーバー対応。",
+          "discount_label": "最大75%OFF",
+          "excerpt": "コスパ抜群の海外レンタルサーバー＆KVM VPS。シンガポール拠点対応で日本からも快適、初年度ドメイン無料付き。",
+          "body_html": "<h2>1. Hostingerの魅力</h2><p>初心者でも直感的に操作できるhPanelと高速LiteSpeedサーバーを低価格で利用できる、世界中で人気のホスティングサービスです。</p>",
+          "highlights": [
+            "長期プラン契約で最大75%割引",
+            "初年度独自ドメイン無料＆SSL証明書無制限",
+            "LiteSpeed NVMe採用・シンガポール/米国/欧州拠点対応"
+          ]
+        }
+      }
+    },
+    {
+      "source_id": "starter_racknerd_kvm_vps",
+      "slug": "racknerd-budget-kvm-vps-specials-coupon-win-30off",
+      "provider_id": "racknerd",
+      "provider_name": "RackNerd",
+      "region": "Global",
+      "badge_color": "#ea580c",
+      "category": "VPS",
+      "coupon_code": "WIN-30OFF",
+      "affiliate_url": "https://my.racknerd.com/aff.php?aff=22828",
+      "source_url": "https://www.racknerd.com/",
+      "published_at": "2026-12-06",
+      "title": "RackNerd Budget KVM VPS Specials: From $11/Year + 30% OFF Windows VPS",
+      "meta_description": "Grab RackNerd recurring yearly KVM VPS deals starting around $11-$15/year or use promo code WIN-30OFF for 30% off Windows VPS.",
+      "discount_label": "From $11/yr · 30% OFF",
+      "excerpt": "Famous recurring annual KVM VPS deals with full root access, multiple US & EU locations, and 30% lifetime discount on Windows VPS via code WIN-30OFF.",
+      "body_html": "<h2>1. Why RackNerd Dominates Budget VPS Deals</h2><p>RackNerd is a staple across LowEndBox and LowEndTalk thanks to its rock-bottom recurring annual pricing (meaning your renewal price stays low every year!).</p><h2>2. How to Apply the Coupon</h2><ol><li>Click the deal button above to access RackNerd specials.</li><li>For Windows VPS plans, enter coupon code <strong>WIN-30OFF</strong> at checkout for 30% off.</li><li>For Linux KVM VPS specials, discounts are pre-applied directly on the promo landing page.</li></ol>",
+      "highlights": [
+        "Recurring yearly KVM VPS deals starting ~$11 - $15/year",
+        "Use coupon WIN-30OFF for 30% recurring off Windows VPS",
+        "Full root access, SolusVM panel, instant setup in US & Europe"
+      ],
+      "translations": {
+        "en": {
+          "title": "RackNerd Budget KVM VPS Specials: From $11/Year + 30% OFF Windows VPS",
+          "meta_description": "Grab RackNerd recurring yearly KVM VPS deals starting around $11-$15/year or use promo code WIN-30OFF for 30% off Windows VPS.",
+          "discount_label": "From $11/yr · 30% OFF",
+          "excerpt": "Famous recurring annual KVM VPS deals with full root access, multiple US & EU locations, and 30% lifetime discount on Windows VPS via code WIN-30OFF.",
+          "body_html": "<h2>1. Why RackNerd Dominates Budget VPS Deals</h2><p>RackNerd is one of the most popular budget VPS hosts worldwide because promotional prices lock in on renewal.</p><h2>2. Applying Coupon WIN-30OFF</h2><p>Copy code <strong>WIN-30OFF</strong> and paste it at checkout on RackNerd Windows VPS plans to receive 30% off recurring.</p>",
+          "highlights": [
+            "Recurring yearly KVM VPS deals starting ~$11 - $15/year",
+            "Use coupon WIN-30OFF for 30% recurring off Windows VPS",
+            "Full root access, SolusVM panel, instant setup in US & Europe"
+          ]
+        },
+        "vi": {
+          "title": "Săn Deal RackNerd KVM VPS Siêu Rẻ Từ $11/Năm + Mã WIN-30OFF Giảm 30%",
+          "meta_description": "Tổng hợp khuyến mãi RackNerd VPS KVM giá chỉ từ $11-$15/năm (gia hạn giữ nguyên giá) và mã giảm 30% Windows VPS WIN-30OFF.",
+          "discount_label": "Từ $11/năm · Giảm 30%",
+          "excerpt": "VPS KVM quốc tế cực nổi tiếng trên LowEndBox với giá gia hạn giữ nguyên mỗi năm, cực hợp treo bot, VPN cá nhân và web vệ tinh.",
+          "body_html": "<h2>1. Điểm mạnh khó đánh bại của RackNerd</h2><p>RackNerd là cái tên huyền thoại trong giới săn VPS giá rẻ nhờ mức giá khuyến mãi áp dụng <strong>trọn đời khi gia hạn</strong>, cực kỳ phù hợp để chạy bot tự động, proxy/VPN cá nhân hoặc web nhỏ.</p><h2>2. Cách dùng mã giảm giá WIN-30OFF</h2><p>Copy mã <strong>WIN-30OFF</strong> phía trên và dán vào bước thanh toán khi đăng ký các gói Windows VPS của RackNerd để giảm ngay 30%.</p>",
+          "highlights": [
+            "Gói KVM VPS khuyến mãi chỉ từ $11 - $15/năm, gia hạn không tăng giá",
+            "Mã giảm giá WIN-30OFF giảm 30% trọn đời cho Windows VPS",
+            "Đa dạng vị trí Mỹ & Châu Âu, kích hoạt tức thì"
+          ]
+        },
+        "es": {
+          "title": "Ofertas RackNerd VPS KVM desde $11/Año + Cupón WIN-30OFF (30% OFF)",
+          "meta_description": "Consigue servidores VPS KVM de RackNerd desde $11-$15 al año con precio recurrente o usa el cupón WIN-30OFF en Windows VPS.",
+          "discount_label": "Desde $11/año · 30%",
+          "excerpt": "VPS económicos con precio de renovación bloqueado, acceso root completo y 30% de descuento en Windows VPS con el código WIN-30OFF.",
+          "body_html": "<h2>1. Por qué RackNerd es líder en VPS económicos</h2><p>RackNerd ofrece descuentos anuales recurrentes ideales para proyectos personales, bots y VPN privados.</p>",
+          "highlights": [
+            "Planes anuales KVM VPS desde ~$11-$15/año recurrentes",
+            "Cupón WIN-30OFF para 30% de descuento en Windows VPS",
+            "Activación instantánea en EE.UU. y Europa"
+          ]
+        },
+        "de": {
+          "title": "RackNerd Budget KVM VPS Deals ab $11/Jahr + Gutschein WIN-30OFF",
+          "meta_description": "Günstige RackNerd KVM VPS ab ca. $11-$15 pro Jahr (dauerhafter Preis) oder 30% Rabatt auf Windows VPS mit Code WIN-30OFF.",
+          "discount_label": "Ab $11/Jahr · 30%",
+          "excerpt": "Beliebte LowEndBox KVM-VPS mit dauerhaft günstigem Verlängerungspreis und 30% Rabattcode WIN-30OFF für Windows VPS.",
+          "body_html": "<h2>1. Dauerhaft günstige VPS mit RackNerd</h2><p>RackNerd überzeugt durch extrem niedrige Jahrespreise ohne versteckte Preiserhöhung bei der Verlängerung.</p>",
+          "highlights": [
+            "KVM VPS Angebote ab ca. $11-$15/Jahr (dauerhaft gültig)",
+            "Code WIN-30OFF für 30% Rabatt auf Windows VPS",
+            "Voller Root-Zugriff & sofortige Bereitstellung"
+          ]
+        },
+        "ja": {
+          "title": "RackNerd 格安KVM VPS 年額$11〜 ＋ クーポン WIN-30OFF（30%割引）",
+          "meta_description": "更新時も同額のRackNerd格安KVM VPSセール情報。Windows VPSはクーポンWIN-30OFFで30%割引。",
+          "discount_label": "年額$11〜・30%OFF",
+          "excerpt": "LowEndBox定番の超格安KVM VPS。更新時も割引価格維持、Windows VPSはコードWIN-30OFFで30%オフ。",
+          "body_html": "<h2>1. RackNerdが人気の理由</h2><p>Bot運用や学習用サーバーとして圧倒的なコスパを誇る格安VPSプロバイダーです。</p>",
+          "highlights": [
+            "年額$11〜$15クラスの格安KVM VPS（更新時も同額）",
+            "Windows VPSに使える30%割引コード WIN-30OFF",
+            "米国・欧州ロケーション対応、即時開通"
+          ]
+        }
+      }
+    },
+    {
+      "source_id": "starter_hetzner_cloud_eu",
+      "slug": "hetzner-cloud-vps-europe-20-euro-credit-server-auction",
+      "provider_id": "hetzner",
+      "provider_name": "Hetzner",
+      "region": "Europe / DE",
+      "badge_color": "#b91c1c",
+      "category": "Cloud",
+      "coupon_code": "",
+      "affiliate_url": "https://hetzner.cloud/?ref=THAY_MA_CUA_BAN",
+      "source_url": "https://www.hetzner.com/cloud",
+      "published_at": "2026-12-05",
+      "title": "Hetzner Cloud VPS & Server Auction: €20 Cloud Credit + Unbeatable EU Pricing",
+      "meta_description": "Claim €20 free Hetzner Cloud credit and deploy high-performance AMD/ARM NVMe servers in Germany, Finland, USA and Singapore.",
+      "discount_label": "€20 Cloud Credit",
+      "excerpt": "Europe's #1 price-to-performance Cloud VPS with AMD EPYC & Ampere ARM instances, 20TB traffic, and Server Auction dedicated deals.",
+      "body_html": "<h2>1. Unmatched Price-to-Performance</h2><p>Hetzner delivers enterprise-grade German engineering at a fraction of big-cloud pricing, now with locations in Germany, Finland, the US, and Singapore.</p><h2>2. How to Get €20 Cloud Credit</h2><p>Sign up through the promotional referral link above to receive €20 in starting Cloud credit automatically applied to your new Hetzner Cloud account.</p>",
+      "highlights": [
+        "€20 free Cloud credit via referral link for new accounts",
+        "20TB generous traffic & NVMe SSD in Germany, Finland, US & Singapore",
+        "Daily Server Auction for heavily discounted dedicated servers"
+      ],
+      "translations": {
+        "en": {
+          "title": "Hetzner Cloud VPS & Server Auction: €20 Cloud Credit + Unbeatable EU Pricing",
+          "meta_description": "Claim €20 free Hetzner Cloud credit and deploy high-performance AMD/ARM NVMe servers in Germany, Finland, USA and Singapore.",
+          "discount_label": "€20 Cloud Credit",
+          "excerpt": "Europe's #1 price-to-performance Cloud VPS with AMD EPYC & Ampere ARM instances, 20TB traffic, and Server Auction dedicated deals.",
+          "body_html": "<h2>1. Unmatched Price-to-Performance</h2><p>Hetzner delivers enterprise-grade German engineering at a fraction of hyperscaler pricing, now with locations in Germany, Finland, the US, and Singapore.</p>",
+          "highlights": [
+            "€20 free Cloud credit via referral link for new accounts",
+            "20TB generous traffic & NVMe SSD in Germany, Finland, US & Singapore",
+            "Daily Server Auction for heavily discounted dedicated servers"
+          ]
+        },
+        "vi": {
+          "title": "Ưu Đãi Hetzner Cloud VPS Đức: Nhận €20 Credit Miễn Phí + Server Singapore",
+          "meta_description": "Đăng ký Hetzner Cloud nhận ngay €20 credit trải nghiệm Cloud VPS AMD/ARM siêu mạnh tại Đức, Mỹ và Singapore.",
+          "discount_label": "Tặng €20 Credit",
+          "excerpt": "Cloud VPS hiệu năng trên giá tiền tốt nhất châu Âu, băng thông lên tới 20TB, hỗ trợ cụm máy chủ Đức, Phần Lan, Mỹ và Singapore.",
+          "body_html": "<h2>1. Tại sao dân kỹ thuật cực chuộng Hetzner?</h2><p>Hetzner nổi tiếng toàn cầu với hạ tầng chuẩn Đức siêu bền bỉ, giá chỉ bằng 1/3 các hãng Cloud lớn và đã mở rộng sang cả Singapore.</p>",
+          "highlights": [
+            "Nhận €20 Cloud credit miễn phí cho tài khoản mới qua link giới thiệu",
+            "Cấu hình AMD/ARM NVMe cực mạnh, băng thông rộng rãi",
+            "Có mục Server Auction săn máy chủ vật lý giá siêu hời mỗi ngày"
+          ]
+        },
+        "es": {
+          "title": "Hetzner Cloud VPS: €20 de Crédito Gratis y Servidores NVMe en Europa",
+          "meta_description": "Recibe €20 de crédito en Hetzner Cloud y despliega servidores NVMe de alto rendimiento en Alemania, EE.UU. y Singapur.",
+          "discount_label": "€20 Crédito Gratis",
+          "excerpt": "La mejor relación potencia/precio en servidores Cloud de Europa, con 20TB de tráfico y subasta diaria de servidores dedicados.",
+          "body_html": "<h2>1. Potencia alemana al mejor precio</h2><p>Hetzner ofrece instancias Cloud con procesadores AMD y ARM a precios imbatibles para desarrolladores y empresas.</p>",
+          "highlights": [
+            "€20 de crédito gratuito para cuentas nuevas vía enlace de referido",
+            "Discos NVMe ultra rápidos y 20TB de transferencia incluida",
+            "Centros de datos en Alemania, Finlandia, EE.UU. y Singapur"
+          ]
+        },
+        "de": {
+          "title": "Hetzner Cloud Gutschein: 20 € Startguthaben + Serverbörse Deals",
+          "meta_description": "Sichere dir 20 € Hetzner Cloud Guthaben für neue Konten. DSGVO-konforme NVMe Cloud-Server in Nürnberg, Falkenstein & Helsinki.",
+          "discount_label": "20 € Cloud-Guthaben",
+          "excerpt": "Deutschlands Preis-Leistungs-Sieger für Cloud-VPS und Dedicated Server: DSGVO-konform, 20 TB Traffic und tägliche Serverbörse.",
+          "body_html": "<h2>1. Warum Hetzner im DACH-Raum die Nummer 1 ist</h2><p>Hetzner überzeugt durch extrem günstige Preise, maximale DSGVO-Sicherheit in deutschen Rechenzentren und starke NVMe-Performance.</p>",
+          "highlights": [
+            "20 € Startguthaben für Neukunden über den Empfehlungslink",
+            "DSGVO-konforme Rechenzentren in Deutschland & Finnland",
+            "Unschlagbare Angebote in der täglichen Hetzner Serverbörse"
+          ]
+        },
+        "ja": {
+          "title": "Hetzner Cloud 20ユーロ無料クレジット：シンガポール拠点対応の超高コスパVPS",
+          "meta_description": "Hetzner Cloud新規登録で20ユーロ分の無料クレジット獲得。ドイツ・米国・シンガポール対応の高性能NVMe VPS。",
+          "discount_label": "€20 クレジット進呈",
+          "excerpt": "欧州No.1コスパを誇るクラウドVPS。シンガポール拠点も利用でき、20TBの大容量転送量付き。",
+          "body_html": "<h2>1. Hetzner Cloudが圧倒的コスパな理由</h2><p>大手クラウドの数分の一の価格で高性能NVMeサーバーを利用でき、シンガポール拠点なら日本からも低遅延です。</p>",
+          "highlights": [
+            "紹介リンク経由の新規登録で€20分の無料クレジット付与",
+            "AMD/ARM NVMe搭載・シンガポール/ドイツ/米国リージョン対応",
+            "毎日更新のServer Auctionで格安専用サーバーも利用可能"
+          ]
+        }
+      }
+    },
+    {
+      "source_id": "starter_azdigi_nvme",
+      "slug": "azdigi-nvme-hosting-vps-vietnam-promo-up-to-40-off",
+      "provider_id": "azdigi",
+      "provider_name": "AZDIGI",
+      "region": "Vietnam",
+      "badge_color": "#1e40af",
+      "category": "Hosting",
+      "coupon_code": "",
+      "affiliate_url": "https://my.azdigi.com/aff.php?aff=THAY_MA_CUA_BAN",
+      "source_url": "https://azdigi.com/blog/tin-tuc/khuyen-mai/",
+      "published_at": "2026-12-05",
+      "title": "AZDIGI NVMe Hosting & VPS Vietnam Deal: Up to 40% OFF + Free WP Plugins",
+      "meta_description": "Get up to 40% off AZDIGI Vietnam NVMe WordPress Hosting & VPS with LiteSpeed Webserver, daily backups and 24/7 support.",
+      "discount_label": "Up to 40% OFF",
+      "excerpt": "Vietnam's top Enterprise NVMe WordPress Hosting with LiteSpeed Webserver, Imunify360 security, daily backups, and free migration.",
+      "body_html": "<h2>1. Best Hosting for Vietnam & Southeast Asia Traffic</h2><p>If your target audience is in Vietnam or Southeast Asia, AZDIGI provides blazing-fast domestic latency backed by Enterprise NVMe drives and LiteSpeed Webserver.</p>",
+      "highlights": [
+        "100% Enterprise NVMe RAID-10 storage in Vietnam Data Centers",
+        "LiteSpeed Webserver + Imunify360 security included",
+        "Free WordPress migration & 24/7 Vietnamese/English tech support"
+      ],
+      "translations": {
+        "en": {
+          "title": "AZDIGI NVMe Hosting & VPS Vietnam Deal: Up to 40% OFF + Free WP Plugins",
+          "meta_description": "Get up to 40% off AZDIGI Vietnam NVMe WordPress Hosting & VPS with LiteSpeed Webserver, daily backups and 24/7 support.",
+          "discount_label": "Up to 40% OFF",
+          "excerpt": "Vietnam's top Enterprise NVMe WordPress Hosting with LiteSpeed Webserver, Imunify360 security, daily backups, and free migration.",
+          "body_html": "<h2>1. Best Hosting for Vietnam & Southeast Asia Traffic</h2><p>If your website serves visitors in Vietnam or Southeast Asia, AZDIGI offers ultra-low latency with Enterprise NVMe RAID-10 storage and LiteSpeed caching.</p>",
+          "highlights": [
+            "100% Enterprise NVMe RAID-10 storage in Vietnam Data Centers",
+            "LiteSpeed Webserver + Imunify360 security included",
+            "Free WordPress migration & 24/7 tech support"
+          ]
+        },
+        "vi": {
+          "title": "Mã Giảm Giá AZDIGI Hosting NVMe & VPS Tốc Độ Cao — Ưu Đãi Tới 40%",
+          "meta_description": "Cập nhật khuyến mãi AZDIGI Hosting NVMe và VPS hàng đầu Việt Nam giảm tới 40%, tặng bộ plugin WordPress và chuyển web miễn phí.",
+          "discount_label": "Giảm tới 40%",
+          "excerpt": "Hosting NVMe Enterprise số 1 cho WordPress tại Việt Nam với LiteSpeed Webserver, bảo mật Imunify360, sao lưu mỗi ngày và hỗ trợ 24/7.",
+          "body_html": "<h2>1. Vì sao AZDIGI là lựa chọn số 1 cho website tại Việt Nam?</h2><p>AZDIGI nổi tiếng với tốc độ phản hồi cực nhanh trong nước (không bị ảnh hưởng đứt cáp quang biển), hạ tầng NVMe Enterprise và đội ngũ hỗ trợ kỹ thuật chuyên sâu về WordPress 24/7.</p><h2>2. Hướng dẫn nhận ưu đãi</h2><p>Bấm nút nhận ưu đãi phía trên, chọn gói Pro Platinum Hosting hoặc Turbo Business Hosting với chu kỳ 12–36 tháng để nhận chiết khấu cao nhất.</p>",
+          "highlights": [
+            "100% ổ cứng NVMe Enterprise RAID-10 đặt tại Data Center Việt Nam",
+            "Tích hợp LiteSpeed Webserver + Imunify360 bảo mật tự động",
+            "Hỗ trợ chuyển dữ liệu miễn phí và trực kỹ thuật 24/7 cực nhanh"
+          ]
+        },
+        "es": {
+          "title": "Oferta AZDIGI Hosting NVMe Vietnam: Hasta 40% de Descuento",
+          "meta_description": "Ahorra hasta un 40% en AZDIGI Hosting WordPress NVMe y VPS en Vietnam con LiteSpeed y migración gratuita.",
+          "discount_label": "Hasta 40% OFF",
+          "excerpt": "El mejor hosting NVMe en Vietnam y el Sudeste Asiático con LiteSpeed Webserver, copias diarias y soporte técnico 24/7.",
+          "body_html": "<h2>1. Hosting ideal para proyectos en el Sudeste Asiático</h2><p>AZDIGI ofrece excelente velocidad local en Vietnam y Asia con discos NVMe y soporte experto en WordPress.</p>",
+          "highlights": [
+            "Almacenamiento 100% NVMe Enterprise RAID-10 en Vietnam",
+            "LiteSpeed Webserver + seguridad Imunify360 incluidos",
+            "Migración gratuita de sitios WordPress"
+          ]
+        },
+        "de": {
+          "title": "AZDIGI Vietnam NVMe Hosting Deal: Bis zu 40% Rabatt auf Hosting & VPS",
+          "meta_description": "Bis zu 40% Rabatt bei AZDIGI auf NVMe WordPress Hosting & VPS in Vietnam inkl. LiteSpeed und täglicher Backups.",
+          "discount_label": "Bis zu 40% Rabatt",
+          "excerpt": "Schnelles Enterprise-NVMe-Hosting in Vietnam und Südostasien mit LiteSpeed Webserver und 24/7-Support.",
+          "body_html": "<h2>1. Top-Hosting für Vietnam & Südostasien</h2><p>Für Websites mit Zielgruppe in Südostasien liefert AZDIGI erstklassige Latenzzeiten und NVMe-Geschwindigkeit.</p>",
+          "highlights": [
+            "100% Enterprise NVMe RAID-10 in Vietnam-Rechenzentren",
+            "LiteSpeed Webserver & Imunify360 Schutz inklusive",
+            "Kostenlose WordPress-Migration"
+          ]
+        },
+        "ja": {
+          "title": "AZDIGI ベトナムNVMeホスティング＆VPS 最大40%OFFキャンペーン",
+          "meta_description": "東南アジア・ベトナム向け高速NVMeホスティングAZDIGIの最大40%割引情報。LiteSpeed・毎日バックアップ対応。",
+          "discount_label": "最大40%OFF",
+          "excerpt": "ベトナム・東南アジア向けWebサイトに最適なエンタープライズNVMeホスティング。LiteSpeed標準搭載。",
+          "body_html": "<h2>1. 東南アジア向けサイトに強いAZDIGI</h2><p>ベトナムおよびアジア圏からのアクセスに極めて高速なレスポンスを提供する人気ホスティングです。</p>",
+          "highlights": [
+            "ベトナム国内データセンターの100% NVMe RAID-10構成",
+            "LiteSpeed Webserver＋Imunify360標準装備",
+            "WordPress移行無料・24時間サポート"
+          ]
+        }
+      }
+    }
+  ]
+}

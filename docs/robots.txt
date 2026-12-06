@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://quocdi.github.io/hosting-deals/sitemap.xml

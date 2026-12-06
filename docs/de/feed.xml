@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Hosting &amp; VPS Deals Weltweit</title>
+    <link>https://quocdi.github.io/hosting-deals/de/</link>
+    <description>Täglich aktualisierte Rabattcodes und Aktionen für Hosting, VPS und Cloud-Server.</description>
+    <item>
+      <title>Cloudways Managed Cloud Angebot: DigitalOcean, AWS &amp; GCP ohne Aufwand</title>
+      <link>https://quocdi.github.io/hosting-deals/de/posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html</link>
+      <description>Teste Cloudways Managed Cloud Hosting kostenlos inkl. gratis WordPress-Migration, SSL und täglichen Backups.</description>
+      <guid>https://quocdi.github.io/hosting-deals/de/posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html</guid>
+    </item>
+    <item>
+      <title>Hostinger Rabattaktion: Bis zu 75% sparen auf Webhosting &amp; KVM VPS</title>
+      <link>https://quocdi.github.io/hosting-deals/de/posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html</link>
+      <description>Sichere dir bis zu 75% Rabatt bei Hostinger inkl. kostenloser Domain im ersten Jahr, SSL und europäischen Servern.</description>
+      <guid>https://quocdi.github.io/hosting-deals/de/posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html</guid>
+    </item>
+    <item>
+      <title>RackNerd Budget KVM VPS Deals ab $11/Jahr + Gutschein WIN-30OFF</title>
+      <link>https://quocdi.github.io/hosting-deals/de/posts/racknerd-budget-kvm-vps-specials-coupon-win-30off.html</link>
+      <description>Günstige RackNerd KVM VPS ab ca. $11-$15 pro Jahr (dauerhafter Preis) oder 30% Rabatt auf Windows VPS mit Code WIN-30OFF.</description>
+      <guid>https://quocdi.github.io/hosting-deals/de/posts/racknerd-budget-kvm-vps-specials-coupon-win-30off.html</guid>
+    </item>
+    <item>
+      <title>Hetzner Cloud Gutschein: 20 € Startguthaben + Serverbörse Deals</title>
+      <link>https://quocdi.github.io/hosting-deals/de/posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html</link>
+      <description>Sichere dir 20 € Hetzner Cloud Guthaben für neue Konten. DSGVO-konforme NVMe Cloud-Server in Nürnberg, Falkenstein &amp; Helsinki.</description>
+      <guid>https://quocdi.github.io/hosting-deals/de/posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html</guid>
+    </item>
+    <item>
+      <title>AZDIGI Vietnam NVMe Hosting Deal: Bis zu 40% Rabatt auf Hosting &amp; VPS</title>
+      <link>https://quocdi.github.io/hosting-deals/de/posts/azdigi-nvme-hosting-vps-vietnam-promo-up-to-40-off.html</link>
+      <description>Bis zu 40% Rabatt bei AZDIGI auf NVMe WordPress Hosting &amp; VPS in Vietnam inkl. LiteSpeed und täglicher Backups.</description>
+      <guid>https://quocdi.github.io/hosting-deals/de/posts/azdigi-nvme-hosting-vps-vietnam-promo-up-to-40-off.html</guid>
+    </item>
+  </channel>
+</rss>

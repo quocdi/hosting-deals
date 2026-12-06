@@ -1,0 +1,791 @@
+from __future__ import annotations
+
+import html
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import List
+
+from .config import Settings
+from .i18n import get_ui
+from .models import PublishedArticle
+
+STYLE_CSS = """
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --accent: #f97316;
+  --success: #16a34a;
+  --radius: 14px;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.brand {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.nav-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.nav-links { display: flex; gap: 14px; font-size: 0.92rem; font-weight: 600; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--primary); text-decoration: none; }
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+}
+.lang-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 4px 9px;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+.lang-pill:hover { color: var(--text); text-decoration: none; background: #e2e8f0; }
+.lang-pill.active { background: var(--primary); color: #fff; }
+
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #2563eb 100%);
+  color: #fff;
+  padding: 48px 0 44px;
+  margin-bottom: 30px;
+}
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.25; margin-bottom: 12px; }
+.hero p { color: #dbeafe; max-width: 700px; font-size: 1.02rem; margin-bottom: 22px; }
+.search-bar {
+  display: flex;
+  max-width: 580px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 14px;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+.search-bar span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+.pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill:hover, .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.count-note { color: var(--muted); font-size: 0.9rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 22px;
+  margin-bottom: 48px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1); }
+.card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.provider-badge {
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.region-badge {
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.discount-badge {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.card h2 { font-size: 1.1rem; line-height: 1.38; }
+.card h2 a { color: var(--text); }
+.card h2 a:hover { color: var(--primary); text-decoration: none; }
+.card-excerpt { color: var(--muted); font-size: 0.92rem; flex: 1; }
+.card-date { font-size: 0.82rem; color: #64748b; }
+
+.coupon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f1f5f9;
+  border: 1.5px dashed #94a3b8;
+  border-radius: 10px;
+  padding: 8px 12px;
+  gap: 8px;
+}
+.coupon-code { font-family: ui-monospace, Consolas, monospace; font-weight: 800; font-size: 0.92rem; letter-spacing: 0.4px; color: var(--text); }
+.btn-copy {
+  background: var(--text);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-copy:hover { opacity: 0.88; }
+
+.card-actions { display: flex; gap: 10px; margin-top: 4px; }
+.btn-primary {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-align: center;
+}
+.btn-primary:hover { background: var(--primary-dark); text-decoration: none; }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.btn-secondary:hover { background: #f1f5f9; text-decoration: none; }
+
+.article-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 28px;
+  margin: 28px auto 56px;
+  align-items: start;
+}
+@media (max-width: 860px) { .article-wrap { grid-template-columns: 1fr; } }
+.article-main {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+.breadcrumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
+.article-main h1 { font-size: clamp(1.45rem, 2.8vw, 2.02rem); line-height: 1.3; margin: 12px 0 14px; }
+.article-body h2 { font-size: 1.28rem; margin: 24px 0 10px; color: #0f172a; }
+.article-body h3 { font-size: 1.08rem; margin: 18px 0 8px; }
+.article-body p { margin-bottom: 14px; color: #1e293b; }
+.article-body ul, .article-body ol { margin: 0 0 16px 22px; }
+.article-body li { margin-bottom: 8px; }
+
+.cta-box {
+  background: linear-gradient(135deg, #eff6ff 0%, #fff7ed 100%);
+  border: 1.5px solid #bfdbfe;
+  border-radius: var(--radius);
+  padding: 22px;
+  margin: 22px 0;
+}
+.cta-box h3 { margin-bottom: 8px; font-size: 1.08rem; }
+.sidebar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.highlight-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
+.highlight-list li::before { content: "✓ "; color: var(--success); font-weight: 800; }
+.related-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.related-list a { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.related-list a:hover { color: var(--primary); }
+
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #0f172a;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: all 0.2s ease;
+  pointer-events: none;
+  z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+""".strip()
+
+APP_JS = """
+(function () {
+  const toast = document.getElementById("toast");
+  const copiedPrefix = document.body.getAttribute("data-copied-prefix") || "Copied: ";
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    const code = btn.getAttribute("data-copy");
+    if (!code) return;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).then(() => showToast(copiedPrefix + code));
+    } else {
+      showToast(copiedPrefix + code);
+    }
+  });
+
+  const searchInput = document.getElementById("searchInput");
+  const pills = document.querySelectorAll(".pill[data-cat]");
+  const cards = document.querySelectorAll(".card[data-cat]");
+  const countEl = document.getElementById("visibleCount");
+  const prefix = countEl ? (countEl.getAttribute("data-prefix") || "") : "";
+  const suffix = countEl ? (countEl.getAttribute("data-suffix") || "") : "";
+  let activeCat = "all";
+
+  function applyFilter() {
+    const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((card) => {
+      const cat = card.getAttribute("data-cat") || "";
+      const hay = (card.getAttribute("data-search") || "").toLowerCase();
+      const matchCat = activeCat === "all" || cat === activeCat;
+      const matchQ = !q || hay.includes(q);
+      const visible = matchCat && matchQ;
+      card.style.display = visible ? "flex" : "none";
+      if (visible) shown++;
+    });
+    if (countEl) countEl.textContent = (prefix + " " + shown + " " + suffix).trim();
+  }
+
+  pills.forEach((p) => {
+    p.addEventListener("click", () => {
+      pills.forEach((x) => x.classList.remove("active"));
+      p.classList.add("active");
+      activeCat = p.getAttribute("data-cat") || "all";
+      applyFilter();
+    });
+  });
+
+  if (searchInput) searchInput.addEventListener("input", applyFilter);
+})();
+""".strip()
+
+
+class SiteBuilder:
+    """Generates a fast, multilingual (EN/VI/ES/DE/JA) SEO static site into docs/."""
+
+    def __init__(self, settings: Settings) -> None:
+        self.settings = settings
+        self.out_dir = settings.output_dir
+
+    def build(self, articles: List[PublishedArticle]) -> Path:
+        (self.out_dir / "assets").mkdir(parents=True, exist_ok=True)
+        (self.out_dir / ".nojekyll").write_text("", encoding="utf-8")
+        (self.out_dir / "assets" / "style.css").write_text(STYLE_CSS, encoding="utf-8")
+        (self.out_dir / "assets" / "app.js").write_text(APP_JS, encoding="utf-8")
+
+        for lang in self.settings.languages:
+            (self.out_dir / lang / "posts").mkdir(parents=True, exist_ok=True)
+            self._write_index(
+                articles=articles,
+                lang=lang,
+                output_file=self.out_dir / lang / "index.html",
+                is_root=False,
+            )
+            for article in articles:
+                self._write_article(article, articles, lang)
+            self._write_rss(articles, lang, self.out_dir / lang / "feed.xml")
+
+        # Write root index.html + root feed.xml in default_lang
+        self._write_index(
+            articles=articles,
+            lang=self.settings.default_lang,
+            output_file=self.out_dir / "index.html",
+            is_root=True,
+        )
+        self._write_rss(articles, self.settings.default_lang, self.out_dir / "feed.xml")
+        self._write_sitemap(articles)
+        self._write_robots()
+        return self.out_dir / "index.html"
+
+    def _render_lang_switcher(self, current_lang: str, target_pattern: str) -> str:
+        """Render language switcher pills. target_pattern uses {lang}."""
+        pills = []
+        for lang in self.settings.languages:
+            ui = get_ui(lang)
+            active = " active" if lang == current_lang else ""
+            href = target_pattern.format(lang=lang)
+            pills.append(
+                f'<a class="lang-pill{active}" href="{html.escape(href)}" title="{html.escape(ui["native_name"])}">'
+                f'{ui["flag"]} {ui["short"]}</a>'
+            )
+        return '<div class="lang-switcher">' + "".join(pills) + "</div>"
+
+    def _render_hreflang_tags(self, path_suffix: str) -> str:
+        """Emit SEO hreflang alternate links for all enabled languages."""
+        base = self.settings.site_base_url
+        tags = []
+        for lang in self.settings.languages:
+            href = f"{base}/{lang}/{path_suffix}" if path_suffix else f"{base}/{lang}/"
+            tags.append(f'  <link rel="alternate" hreflang="{lang}" href="{html.escape(href)}">')
+        default_href = (
+            f"{base}/{self.settings.default_lang}/{path_suffix}"
+            if path_suffix
+            else f"{base}/"
+        )
+        tags.append(f'  <link rel="alternate" hreflang="x-default" href="{html.escape(default_href)}">')
+        return "\n".join(tags)
+
+    @staticmethod
+    def _render_coupon_box(coupon_code: str, ui: dict) -> str:
+        if not coupon_code:
+            return (
+                '<div class="coupon-row">'
+                f'<span class="coupon-code">{html.escape(ui["no_code_label"])}</span>'
+                f'<span style="font-size:0.78rem;color:#16a34a;font-weight:700;">{html.escape(ui["no_code_badge"])}</span>'
+                "</div>"
+            )
+        safe = html.escape(coupon_code)
+        return (
+            f'<div class="coupon-row">'
+            f'<span class="coupon-code">{safe}</span>'
+            f'<button class="btn-copy" type="button" data-copy="{safe}">{html.escape(ui["copy_btn"])}</button>'
+            f"</div>"
+        )
+
+    def _write_index(
+        self,
+        *,
+        articles: List[PublishedArticle],
+        lang: str,
+        output_file: Path,
+        is_root: bool,
+    ) -> None:
+        ui = get_ui(lang)
+        asset_prefix = "assets/" if is_root else "../assets/"
+        post_prefix = f"{lang}/posts/" if is_root else "posts/"
+        home_href = "index.html"
+        rss_href = f"{lang}/feed.xml" if is_root else "feed.xml"
+        lang_pattern = "{lang}/index.html" if is_root else "../{lang}/index.html"
+
+        base_url = self.settings.site_base_url
+        canonical = f"{base_url}/" if is_root else f"{base_url}/{lang}/"
+
+        cards_html: List[str] = []
+        for a in articles:
+            loc = a.get_lang(lang, fallback=self.settings.default_lang)
+            cat_label = ui.get(f"cat_{a.category}", a.category)
+            search_blob = f"{loc.title} {a.provider_name} {a.region} {cat_label} {a.coupon_code} {loc.excerpt}"
+            post_href = f"{post_prefix}{a.slug}.html"
+            cards_html.append(
+                f"""
+      <article class="card" data-cat="{html.escape(a.category)}" data-search="{html.escape(search_blob)}">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:{html.escape(a.badge_color)}">{html.escape(a.provider_name)}</span>
+            <span class="region-badge">{html.escape(a.region)}</span>
+          </div>
+          <span class="discount-badge">{html.escape(loc.discount_label)}</span>
+        </div>
+        <h2><a href="{html.escape(post_href)}">{html.escape(loc.title)}</a></h2>
+        <p class="card-excerpt">{html.escape(loc.excerpt)}</p>
+        {self._render_coupon_box(a.coupon_code, ui)}
+        <div class="card-date">{html.escape(ui["label_category"])}: {html.escape(cat_label)} · {html.escape(ui["label_updated"])}: {html.escape(a.published_at)}</div>
+        <div class="card-actions">
+          <a class="btn-primary" href="{html.escape(a.affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">{html.escape(ui["cta_get_deal"])}</a>
+          <a class="btn-secondary" href="{html.escape(post_href)}">{html.escape(ui["cta_details"])}</a>
+        </div>
+      </article>"""
+            )
+
+        site_title = html.escape(ui["site_title"])
+        tagline = html.escape(ui["hero_tagline"])
+        year = datetime.now(timezone.utc).year
+        impact_meta = (
+            f"  <meta name='impact-site-verification' value='{html.escape(self.settings.impact_site_verification)}'>\n"
+            if self.settings.impact_site_verification
+            else ""
+        )
+
+        page = f"""<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{impact_meta}  <title>{site_title} — {html.escape(ui["hero_title"])}</title>
+  <meta name="description" content="{tagline}">
+  <link rel="canonical" href="{html.escape(canonical)}">
+{self._render_hreflang_tags("")}
+  <link rel="alternate" type="application/rss+xml" title="{site_title}" href="{html.escape(base_url)}/{lang}/feed.xml">
+  <meta property="og:title" content="{site_title}">
+  <meta property="og:description" content="{tagline}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{html.escape(canonical)}">
+  <link rel="stylesheet" href="{asset_prefix}style.css">
+</head>
+<body data-copied-prefix="{html.escape(ui["copied_toast"])}">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="{home_href}">⚡ {site_title}</a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="{home_href}">{html.escape(ui["nav_home"])}</a>
+          <a href="{rss_href}">RSS</a>
+        </nav>
+        {self._render_lang_switcher(lang, lang_pattern)}
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>{html.escape(ui["hero_title"])}</h1>
+      <p>{tagline}</p>
+      <div class="search-bar">
+        <input id="searchInput" type="search" placeholder="{html.escape(ui["search_placeholder"])}" aria-label="Search">
+        <span>{html.escape(ui["search_btn"])}</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="filters">
+      <div class="pill-group">
+        <button class="pill active" type="button" data-cat="all">{html.escape(ui["filter_all"])}</button>
+        <button class="pill" type="button" data-cat="Hosting">{html.escape(ui["cat_Hosting"])}</button>
+        <button class="pill" type="button" data-cat="VPS">{html.escape(ui["cat_VPS"])}</button>
+        <button class="pill" type="button" data-cat="Cloud">{html.escape(ui["cat_Cloud"])}</button>
+        <button class="pill" type="button" data-cat="Tên miền">{html.escape(ui["cat_Tên miền"])}</button>
+      </div>
+      <div id="visibleCount" class="count-note" data-prefix="{html.escape(ui["showing_prefix"])}" data-suffix="{html.escape(ui["showing_suffix"])}">
+        {html.escape(ui["showing_prefix"])} {len(articles)} {html.escape(ui["showing_suffix"])}
+      </div>
+    </div>
+
+    <section class="grid">
+      {"".join(cards_html)}
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>{site_title}</strong> © {year}.</p>
+      <p style="margin-top:6px;">{html.escape(ui["footer_note"])}</p>
+    </div>
+  </footer>
+  <div id="toast" class="toast"></div>
+  <script src="{asset_prefix}app.js"></script>
+</body>
+</html>
+"""
+        output_file.write_text(page, encoding="utf-8")
+
+    def _write_article(
+        self,
+        article: PublishedArticle,
+        all_articles: List[PublishedArticle],
+        lang: str,
+    ) -> None:
+        ui = get_ui(lang)
+        loc = article.get_lang(lang, fallback=self.settings.default_lang)
+        site_title = html.escape(ui["site_title"])
+        base_url = self.settings.site_base_url
+        rel_path = f"posts/{article.slug}.html"
+        canonical = f"{base_url}/{lang}/{rel_path}"
+        cat_label = ui.get(f"cat_{article.category}", article.category)
+
+        related = [a for a in all_articles if a.slug != article.slug][:5]
+        related_html = "".join(
+            f'<li><a href="{html.escape(r.slug)}.html">⚡ [{html.escape(r.provider_name)}] {html.escape(r.get_lang(lang, self.settings.default_lang).title)}</a></li>'
+            for r in related
+        )
+        highlights_html = "".join(
+            f"<li>{html.escape(item)}</li>" for item in loc.highlights
+        )
+
+        json_ld = json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "inLanguage": lang,
+                "headline": loc.title,
+                "description": loc.meta_description,
+                "datePublished": article.published_at,
+                "dateModified": article.published_at,
+                "author": {"@type": "Organization", "name": ui["site_title"]},
+                "mainEntityOfPage": canonical,
+            },
+            ensure_ascii=False,
+        )
+
+        cta_title = ui["cta_box_title"].format(
+            provider=article.provider_name, discount=loc.discount_label
+        )
+        cta_go = ui["cta_go_provider"].format(provider=article.provider_name)
+        cta_bottom_btn = ui["cta_bottom_btn"].format(provider=article.provider_name)
+        year = datetime.now(timezone.utc).year
+
+        page = f"""<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{html.escape(loc.title)} | {site_title}</title>
+  <meta name="description" content="{html.escape(loc.meta_description)}">
+  <link rel="canonical" href="{html.escape(canonical)}">
+{self._render_hreflang_tags(rel_path)}
+  <meta property="og:title" content="{html.escape(loc.title)}">
+  <meta property="og:description" content="{html.escape(loc.meta_description)}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{html.escape(canonical)}">
+  <script type="application/ld+json">{json_ld}</script>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-copied-prefix="{html.escape(ui["copied_toast"])}">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">⚡ {site_title}</a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="../index.html">{html.escape(ui["nav_all_deals"])}</a>
+          <a href="../feed.xml">RSS</a>
+        </nav>
+        {self._render_lang_switcher(lang, f"../../{{lang}}/posts/{article.slug}.html")}
+      </div>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <article class="article-main">
+      <div class="breadcrumbs">
+        <a href="../index.html">{html.escape(ui["breadcrumb_home"])}</a> / {html.escape(cat_label)} / {html.escape(article.provider_name)}
+      </div>
+      <div class="card-meta">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="provider-badge" style="background:{html.escape(article.badge_color)}">{html.escape(article.provider_name)}</span>
+          <span class="region-badge">{html.escape(article.region)}</span>
+          <span class="discount-badge">{html.escape(loc.discount_label)}</span>
+        </div>
+        <span class="card-date">{html.escape(ui["label_updated"])}: {html.escape(article.published_at)}</span>
+      </div>
+      <h1>{html.escape(loc.title)}</h1>
+
+      <div class="cta-box">
+        <h3>{html.escape(cta_title)}</h3>
+        <p style="margin-bottom:12px;color:#334155;">{html.escape(ui["cta_box_sub"])}</p>
+        {self._render_coupon_box(article.coupon_code, ui)}
+        <div style="margin-top:14px;">
+          <a class="btn-primary" style="width:100%;padding:13px;" href="{html.escape(article.affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">
+            {html.escape(cta_go)}
+          </a>
+        </div>
+      </div>
+
+      <div class="article-body">
+        {loc.body_html}
+      </div>
+
+      <div class="cta-box" style="margin-top:28px;">
+        <h3>{html.escape(ui["cta_bottom_title"])}</h3>
+        <a class="btn-primary" style="width:100%;padding:13px;margin-top:8px;" href="{html.escape(article.affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">
+          {html.escape(cta_bottom_btn)}
+        </a>
+      </div>
+    </article>
+
+    <aside class="sidebar-card">
+      <h3 style="font-size:1.05rem;">{html.escape(ui["sidebar_summary"])}</h3>
+      <ul class="highlight-list">
+        {highlights_html}
+      </ul>
+      {self._render_coupon_box(article.coupon_code, ui)}
+      <a class="btn-primary" href="{html.escape(article.affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">
+        {html.escape(ui["sidebar_cta"])}
+      </a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:6px 0;">
+      <h3 style="font-size:1.02rem;">{html.escape(ui["sidebar_related"])}</h3>
+      <ul class="related-list">
+        {related_html}
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>{site_title}</strong> © {year} · <a href="../index.html">{html.escape(ui["footer_back"])}</a></p>
+    </div>
+  </footer>
+  <div id="toast" class="toast"></div>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>
+"""
+        (self.out_dir / lang / "posts" / f"{article.slug}.html").write_text(
+            page, encoding="utf-8"
+        )
+
+    def _write_sitemap(self, articles: List[PublishedArticle]) -> None:
+        base = self.settings.site_base_url
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        urls = [
+            f"  <url><loc>{html.escape(base)}/</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>"
+        ]
+        for lang in self.settings.languages:
+            urls.append(
+                f"  <url><loc>{html.escape(base)}/{lang}/</loc><lastmod>{today}</lastmod><priority>0.95</priority></url>"
+            )
+            for a in articles:
+                urls.append(
+                    f"  <url><loc>{html.escape(base)}/{lang}/posts/{html.escape(a.slug)}.html</loc>"
+                    f"<lastmod>{html.escape(a.published_at)}</lastmod><priority>0.8</priority></url>"
+                )
+        xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "\n".join(urls)
+            + "\n</urlset>\n"
+        )
+        (self.out_dir / "sitemap.xml").write_text(xml, encoding="utf-8")
+
+    def _write_robots(self) -> None:
+        txt = (
+            "User-agent: *\n"
+            "Allow: /\n"
+            f"Sitemap: {self.settings.site_base_url}/sitemap.xml\n"
+        )
+        (self.out_dir / "robots.txt").write_text(txt, encoding="utf-8")
+
+    def _write_rss(
+        self, articles: List[PublishedArticle], lang: str, output_file: Path
+    ) -> None:
+        ui = get_ui(lang)
+        base = self.settings.site_base_url
+        items = []
+        for a in articles[:20]:
+            loc = a.get_lang(lang, fallback=self.settings.default_lang)
+            link = f"{base}/{lang}/posts/{a.slug}.html"
+            items.append(
+                f"    <item>\n"
+                f"      <title>{html.escape(loc.title)}</title>\n"
+                f"      <link>{html.escape(link)}</link>\n"
+                f"      <description>{html.escape(loc.meta_description)}</description>\n"
+                f"      <guid>{html.escape(link)}</guid>\n"
+                f"    </item>"
+            )
+        rss = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0">\n'
+            "  <channel>\n"
+            f"    <title>{html.escape(ui['site_title'])}</title>\n"
+            f"    <link>{html.escape(base)}/{lang}/</link>\n"
+            f"    <description>{html.escape(ui['hero_tagline'])}</description>\n"
+            + "\n".join(items)
+            + "\n  </channel>\n</rss>\n"
+        )
+        output_file.write_text(rss, encoding="utf-8")

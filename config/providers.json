@@ -1,0 +1,214 @@
+[
+  {
+    "id": "cloudways",
+    "name": "Cloudways",
+    "region": "Global",
+    "category": "Cloud",
+    "badge_color": "#2563eb",
+    "feeds": [
+      "https://www.cloudways.com/blog/feed/"
+    ],
+    "affiliate_url": "https://www.cloudways.com/en/?id=THAY_MA_CUA_BAN",
+    "commission_note": "$50 - $150/sale + hoa hồng định kỳ trọn đời (90 ngày cookie)",
+    "signup_url": "https://www.cloudways.com/en/affiliate.php"
+  },
+  {
+    "id": "kinsta",
+    "name": "Kinsta",
+    "region": "Global",
+    "category": "Cloud",
+    "badge_color": "#5333ed",
+    "feeds": [
+      "https://kinsta.com/blog/feed/"
+    ],
+    "affiliate_url": "https://kinsta.com/?kaid=THAY_MA_CUA_BAN",
+    "commission_note": "$50 - $500/đơn + 10% hoa hồng định kỳ hàng tháng trọn đời",
+    "signup_url": "https://kinsta.com/affiliates/"
+  },
+  {
+    "id": "liquidweb",
+    "name": "Liquid Web",
+    "region": "Global",
+    "category": "VPS",
+    "badge_color": "#0284c7",
+    "feeds": [
+      "https://www.liquidweb.com/blog/feed/"
+    ],
+    "affiliate_url": "https://www.liquidweb.com/?ref=THAY_MA_CUA_BAN",
+    "commission_note": "$150+ CPA cố định mỗi đơn Managed VPS/Dedicated (90 ngày cookie)",
+    "signup_url": "https://www.liquidweb.com/partners/affiliate-program/"
+  },
+  {
+    "id": "scalahosting",
+    "name": "ScalaHosting",
+    "region": "Global",
+    "category": "VPS",
+    "badge_color": "#0d9488",
+    "feeds": [
+      "https://www.scalahosting.com/blog/feed/"
+    ],
+    "affiliate_url": "https://www.scalahosting.com/?ref=THAY_MA_CUA_BAN",
+    "commission_note": "$50 - $200/đơn Cloud VPS kèm SPanel miễn phí",
+    "signup_url": "https://www.scalahosting.com/affiliates.html"
+  },
+  {
+    "id": "hostinger",
+    "name": "Hostinger",
+    "region": "Global",
+    "category": "Hosting",
+    "badge_color": "#7c3aed",
+    "feeds": [
+      "https://www.hostinger.com/blog/feed"
+    ],
+    "affiliate_url": "https://hostinger.com/?REFERRALCODE=THAY_MA_CUA_BAN",
+    "commission_note": "Hoa hồng 40% - 60%/đơn (tỷ lệ chuyển đổi cao nhất thế giới)",
+    "signup_url": "https://www.hostinger.com/affiliates"
+  },
+  {
+    "id": "chemicloud",
+    "name": "ChemiCloud",
+    "region": "Global",
+    "category": "Hosting",
+    "badge_color": "#0ea5e9",
+    "feeds": [
+      "https://chemicloud.com/blog/feed/"
+    ],
+    "affiliate_url": "https://chemicloud.com/?aff=THAY_MA_CUA_BAN",
+    "commission_note": "$50 - $200/đơn Hosting & Cloud VPS (90 ngày cookie)",
+    "signup_url": "https://chemicloud.com/affiliates"
+  },
+  {
+    "id": "racknerd",
+    "name": "RackNerd",
+    "region": "Global",
+    "category": "VPS",
+    "badge_color": "#ea580c",
+    "feeds": [
+      "https://blog.racknerd.com/feed/"
+    ],
+    "affiliate_url": "https://my.racknerd.com/aff.php?aff=22828",
+    "commission_note": "VPS KVM siêu rẻ từ $11/năm (rất dễ viral & ra số lượng đơn lớn)",
+    "signup_url": "https://my.racknerd.com/affiliates.php"
+  },
+  {
+    "id": "lowendbox",
+    "name": "LowEndBox & LET",
+    "region": "Global",
+    "category": "VPS",
+    "badge_color": "#c2410c",
+    "feeds": [
+      "https://lowendbox.com/feed/",
+      "https://lowendtalk.com/categories/offers.rss"
+    ],
+    "affiliate_url": "https://my.racknerd.com/aff.php?aff=22828",
+    "commission_note": "Nguồn RSS săn deal VPS giá rẻ cập nhật liên tục từng giờ toàn cầu",
+    "signup_url": "https://my.racknerd.com/affiliates.php"
+  },
+  {
+    "id": "vultr",
+    "name": "Vultr",
+    "region": "Global",
+    "category": "VPS",
+    "badge_color": "#1d4ed8",
+    "feeds": [
+      "https://blogs.vultr.com/feed"
+    ],
+    "affiliate_url": "https://www.vultr.com/?ref=THAY_MA_CUA_BAN",
+    "commission_note": "Thưởng $35 - $100 cho mỗi khách hàng Cloud mới (server Tokyo/SG/US/EU)",
+    "signup_url": "https://www.vultr.com/affiliate/"
+  },
+  {
+    "id": "hetzner",
+    "name": "Hetzner",
+    "region": "Europe / DE",
+    "category": "Cloud",
+    "badge_color": "#b91c1c",
+    "feeds": [
+      "https://www.hetzner.com/news/feed/"
+    ],
+    "affiliate_url": "https://hetzner.cloud/?ref=THAY_MA_CUA_BAN",
+    "commission_note": "Cloud VPS Đức hiệu năng cao nhất châu Âu, thưởng credit Cloud €20+",
+    "signup_url": "https://console.hetzner.cloud/"
+  },
+  {
+    "id": "contabo",
+    "name": "Contabo",
+    "region": "Europe / Global",
+    "category": "VPS",
+    "badge_color": "#0369a1",
+    "feeds": [
+      "https://contabo.com/blog/feed/"
+    ],
+    "affiliate_url": "https://www.contabo.com/?ref=THAY_MA_CUA_BAN",
+    "commission_note": "VPS cấu hình RAM/NVMe cực lớn giá rẻ tại Đức, Mỹ, Singapore (CJ Affiliate)",
+    "signup_url": "https://contabo.com/en/about-us/affiliate/"
+  },
+  {
+    "id": "hawkhost",
+    "name": "HawkHost",
+    "region": "Global / Asia",
+    "category": "Hosting",
+    "badge_color": "#0891b2",
+    "feeds": [
+      "https://blog.hawkhost.com/feed/"
+    ],
+    "affiliate_url": "https://my.hawkhost.com/aff.php?aff=THAY_MA_CUA_BAN",
+    "commission_note": "Hoa hồng 40%, cụm server Singapore & Hong Kong cực nhanh về châu Á",
+    "signup_url": "https://www.hawkhost.com/affiliates"
+  },
+  {
+    "id": "namecheap",
+    "name": "Namecheap",
+    "region": "Global",
+    "category": "Tên miền",
+    "badge_color": "#dc2626",
+    "feeds": [
+      "https://www.namecheap.com/blog/feed/"
+    ],
+    "affiliate_url": "https://www.namecheap.com/?aff=THAY_MA_CUA_BAN",
+    "commission_note": "Hoa hồng 20% - 35% Tên miền, SSL, Shared Hosting (Impact/CJ)",
+    "signup_url": "https://www.namecheap.com/affiliates/"
+  },
+  {
+    "id": "azdigi",
+    "name": "AZDIGI",
+    "region": "Vietnam",
+    "category": "Hosting",
+    "badge_color": "#1e40af",
+    "feeds": [
+      "https://azdigi.com/blog/tin-tuc/khuyen-mai/feed/",
+      "https://azdigi.com/blog/feed/"
+    ],
+    "affiliate_url": "https://my.azdigi.com/aff.php?aff=THAY_MA_CUA_BAN",
+    "commission_note": "Hoa hồng 10% - 30% trọn đời, thanh toán thẳng ngân hàng VN",
+    "signup_url": "https://azdigi.com/chinh-sach-cong-tac-vien-affiliate/"
+  },
+  {
+    "id": "vietnix",
+    "name": "Vietnix",
+    "region": "Vietnam",
+    "category": "Hosting",
+    "badge_color": "#0284c7",
+    "feeds": [
+      "https://vietnix.vn/khuyen-mai/feed/",
+      "https://vietnix.vn/feed/"
+    ],
+    "affiliate_url": "https://portal.vietnix.vn/aff.php?aff=THAY_MA_CUA_BAN",
+    "commission_note": "Hoa hồng 20% - 30%, Hosting NVMe chống DDoS hàng đầu VN",
+    "signup_url": "https://vietnix.vn/chuong-trinh-affiliate/"
+  },
+  {
+    "id": "tinohost",
+    "name": "TinoHost",
+    "region": "Vietnam",
+    "category": "Hosting",
+    "badge_color": "#0f766e",
+    "feeds": [
+      "https://tino.org/blog/khuyen-mai/feed/",
+      "https://tino.org/blog/feed/"
+    ],
+    "affiliate_url": "https://my.tino.org/aff.php?aff=THAY_MA_CUA_BAN",
+    "commission_note": "Hoa hồng 20%+ cho Hosting, VPS, Tên miền tại Việt Nam",
+    "signup_url": "https://tino.org/affiliate/"
+  }
+]
