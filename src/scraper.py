@@ -1,19 +1,23 @@
 from __future__ import annotations
 
 import html
+import hashlib
 import json
 import logging
 import re
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import List, Set
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
-from .http_client import http_get
+from .http_client import MAX_FEED_BYTES, _public_target, http_get
 from .models import DealCandidate, Provider
 
 logger = logging.getLogger(__name__)
+AGGREGATOR_HOSTS = {"lowendbox.com", "lowendtalk.com"}
+TRACKING_PARAMETERS = {"fbclid", "gclid", "msclkid", "mc_cid", "mc_eid"}
 
 # Multi-language promo keywords (EN, VI, ES, DE, FR, JA)
 PROMO_KEYWORDS = (
@@ -74,8 +78,8 @@ PROMO_KEYWORDS = (
 )
 
 DISCOUNT_PATTERNS = [
-    re.compile(r"(?:giảm|sale|off|save|up to|tới|descuento|rabatt)\s*(?:tới|đến|up to|bis zu|hasta)?\s*(\d{1,2}\s*%)", re.IGNORECASE),
-    re.compile(r"(\d{1,2}\s*%)\s*(?:off|giảm|discount|rabatt|descuento|割引)", re.IGNORECASE),
+    re.compile(r"(?:giảm|sale|off|save|up to|tới|descuento|rabatt)\s*(?:tới|đến|up to|bis zu|hasta)?\s*((?:100|[1-9]?\d)\s*%)", re.IGNORECASE),
+    re.compile(r"(?<![\d.])((?:100|[1-9]?\d)\s*%)\s*(?:off|giảm|discount|rabatt|descuento|割引)", re.IGNORECASE),
     re.compile(r"([€$]\d+(?:\.\d{1,2})?\s*(?:off|credit|free|/yr|/year))", re.IGNORECASE),
 ]
 
@@ -100,15 +104,27 @@ def strip_html(raw_html: str) -> str:
 
 
 def is_promo_post(title: str, summary: str, feed_url: str) -> bool:
-    lower_feed = feed_url.lower()
-    if any(
-        tok in lower_feed
-        for tok in ("khuyen-mai", "promo", "deal", "lowendbox", "lowendtalk.com/categories/offers")
+    # Feed labels are discovery hints, not proof every entry is a sale. In
+    # particular, "offering", "credit cards" and "deal with" are not deals.
+    if re.search(
+        r"^(?:why|how|what|when|where)\b|\b(?:tutorial|guide|explained|comparison|campaign|"
+        r"troubleshoot(?:ing)?|crash(?:es)?|checklist|mistakes?)\b|hướng dẫn|là gì",
+        title, re.I,
     ):
-        return True
-
+        return False
     combined = f"{title} {summary[:450]}".lower()
-    return any(kw in combined for kw in PROMO_KEYWORDS)
+    signals = (
+        r"(?<!\w)(?:coupon|promo(?:tion)?s?|discounts?|flash sale|new year sale|"
+        r"holiday sale|special offer|limited(?: time)? offer|sale|deals?|voucher|save up to)(?!\w)",
+        r"\b\d{1,2}\s*%\s*(?:off|discount)\b|\b(?:save|discount)\s+\d{1,2}\s*%",
+        r"[$€£]\s*\d+(?:[.,]\d+)?\s*(?:/\s*(?:yr|year|mo|month)\b|(?:free\s+)?credit\b)",
+        r"khuyến mãi|khuyen mai|giảm giá|giam gia|mã giảm|ưu đãi|uu dai",
+        r"(?<!\w)(?:descuento|cupón|cupon|oferta|promoción|promocion|rabatt|gutschein|angebot|aktion)(?!\w)",
+        r"割引|クーポン|キャンペーン|セール",
+    )
+    if re.search(r"\bdeals? with\b", combined) and not re.search(r"[$€£%]|sale|coupon|discount", combined):
+        return False
+    return any(re.search(pattern, combined, re.I) for pattern in signals)
 
 
 def extract_discount(text: str) -> str:
@@ -116,85 +132,184 @@ def extract_discount(text: str) -> str:
         m = pattern.search(text)
         if m:
             val = m.group(1).replace(" ", "")
-            return f"{val} OFF" if "%" in val else val
+            if "%" in val:
+                qualifier = text[max(0, m.start() - 12):m.end()]
+                up_to = bool(re.search(r"up to|tới|đến|bis zu|hasta", qualifier, re.I))
+                return f"{'UP TO ' if up_to else ''}{val} OFF"
+            return val
     return ""
 
 
 def extract_coupon(text: str) -> str:
     stop_words = {
         "HTTPS", "HTTP", "HOSTING", "CLOUD", "PROMO", "COUPON", "SALE", "DEAL",
-        "CODE", "OFFER", "FREE", "VPS", "YEAR", "MONTH", "HTML",
+        "CODE", "OFFER", "FREE", "VPS", "YEAR", "MONTH", "HTML", "NONE", "REQUIRED", "NEEDED",
     }
-    for pattern in COUPON_PATTERNS:
-        m = pattern.search(text)
-        if m:
-            code = m.group(1).strip().upper()
-            if code not in stop_words and any(ch.isalpha() for ch in code):
-                return code
+    # A plain "code" in a programming article is not a coupon. Keep the exact
+    # source spelling: some providers use case-sensitive promotion codes.
+    pattern = re.compile(
+        r"(?:mã\s*giảm\s*giá|mã\s*khuyến\s*mãi|mã\s*ưu\s*đãi|nhập\s*mã|coupon\s*code|promo\s*code|gutscheincode|código)"
+        r"\s*(?::|=|\-|is\b)?\s*(?P<quote>['\"`]?)(?P<code>[A-Za-z0-9_-]{4,32})(?![A-Za-z0-9_-])",
+        re.I,
+    )
+    for match in pattern.finditer(text):
+        code = match.group("code").strip()
+        if code.upper() in stop_words or not any(ch.isalpha() for ch in code):
+            continue
+        # Bare lowercase prose following "coupon code" is ambiguous.
+        if not code.isupper() and not any(ch.isdigit() for ch in code) and not match.group("quote"):
+            continue
+        return code
     return ""
 
 
 def normalize_date(raw_date: str) -> str:
+    """Return an actual publication date, never invent today's date."""
     if not raw_date:
-        return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        return ""
     try:
         dt = parsedate_to_datetime(raw_date)
-        return dt.strftime("%Y-%m-%d")
-    except Exception:
-        pass
-    m = re.search(r"(\d{4}-\d{2}-\d{2})", raw_date)
-    if m:
-        return m.group(1)
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    except (ValueError, TypeError, OverflowError):
+        try:
+            dt = datetime.fromisoformat(raw_date.strip().replace("Z", "+00:00"))
+        except (ValueError, TypeError):
+            return ""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%d")
+
+
+def _host(url: str) -> str:
+    try:
+        return (urlsplit(url).hostname or "").lower().removeprefix("www.")
+    except ValueError:
+        return ""
+
+
+def _is_aggregator(provider: Provider) -> bool:
+    return provider.id in {"lowendbox", "lowendtalk"} or any(_host(url) in AGGREGATOR_HOSTS for url in provider.feeds)
+
+
+def canonical_source_url(url: str) -> str:
+    """Ignore campaign fragments while preserving the publisher's page identity."""
+    parsed = urlsplit(url)
+    query = [(key, value) for key, value in parse_qsl(parsed.query, keep_blank_values=True)
+             if not key.lower().startswith("utm_") and key.lower() not in TRACKING_PARAMETERS]
+    return urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path or "/", urlencode(query), ""))
+
+
+def _merchant_for_entry(title: str, summary_html: str, providers: List[Provider]) -> Provider | None:
+    """Aggregator names are publishers, never the seller or affiliate account."""
+    names = []
+    linked = []
+    links = re.findall(r"href\s*=\s*['\"]([^'\"]+)['\"]", summary_html, re.I)
+    link_hosts = {_host(html.unescape(link)) for link in links}
+    for candidate in providers:
+        if _is_aggregator(candidate):
+            continue
+        aliases = {candidate.name, candidate.id}
+        if any(re.search(r"(?<!\w)" + re.escape(alias) + r"(?!\w)", title, re.I) for alias in aliases if alias):
+            names.append(candidate)
+        # Only URLs configured for this merchant count; an aggregator tracking
+        # redirect is deliberately not followed or guessed into a merchant.
+        # Affiliate network hosts can be shared by many sellers and therefore
+        # are not evidence of a merchant. Use configured official hosts only.
+        known_hosts = {_host(url) for url in candidate.feeds + [candidate.signup_url] if url}
+        known_hosts.discard("")
+        if link_hosts & known_hosts:
+            linked.append(candidate)
+    matched = {candidate.id: candidate for candidate in names + linked}
+    if len(matched) != 1:
+        return None
+    return next(iter(matched.values()))
 
 
 def _local_tag(tag: str) -> str:
     return tag.rsplit("}", 1)[-1].lower() if "}" in tag else tag.lower()
 
 
-def parse_feed_xml(xml_text: str, provider: Provider, feed_url: str) -> List[DealCandidate]:
+def parse_feed_xml(
+    xml_text: str,
+    provider: Provider,
+    feed_url: str,
+    *,
+    known_providers: List[Provider] | None = None,
+    max_age_days: int = 30,
+    now: datetime | None = None,
+) -> List[DealCandidate]:
     deals: List[DealCandidate] = []
+    if len(xml_text.encode("utf-8")) > MAX_FEED_BYTES or re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", xml_text, re.I):
+        raise ValueError("Feed is oversized or contains XML entities")
+    if max_age_days < 0:
+        raise ValueError("max_age_days must be nonnegative")
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    today = now.astimezone(timezone.utc).date()
     root = ET.fromstring(xml_text.strip())
 
     entries = [
         elem for elem in root.iter() if _local_tag(elem.tag) in ("item", "entry")
     ]
 
-    for entry in entries:
+    for entry in entries[:500]:
         title = ""
         link = ""
         summary = ""
-        pub_date = ""
+        dates = {}
 
         for child in entry:
             tag = _local_tag(child.tag)
-            text = (child.text or "").strip()
+            text = "".join(child.itertext()).strip()
             if tag == "title" and not title:
                 title = strip_html(text)
-            elif tag == "link" and not link:
+            elif tag == "link" and not link and child.attrib.get("rel", "alternate") == "alternate":
                 href = child.attrib.get("href", "").strip()
                 link = href or text
             elif tag in ("description", "summary", "content", "encoded") and len(text) > len(summary):
                 summary = text
-            elif tag in ("pubdate", "published", "updated", "date") and not pub_date:
-                pub_date = text
+            elif tag in ("pubdate", "published", "updated", "date"):
+                dates[tag] = text
 
         if not title or not link:
+            continue
+
+        link = urljoin(feed_url, html.unescape(link))
+        try:
+            # Page links are displayed to visitors later; never preserve JS,
+            # credentials or private literals from untrusted feed entries.
+            _public_target(link)
+        except ValueError:
+            continue
+        published_at = normalize_date(dates.get("pubdate") or dates.get("published") or dates.get("date") or dates.get("updated", ""))
+        if not published_at:
+            continue
+        published_date = datetime.fromisoformat(published_at).date()
+        if published_date > today or published_date < today - timedelta(days=max_age_days):
             continue
 
         clean_summary = strip_html(summary)[:900]
         if not is_promo_post(title, clean_summary, feed_url):
             continue
 
+        merchant = provider
+        if _is_aggregator(provider):
+            merchant = _merchant_for_entry(title, summary, known_providers or [])
+            if merchant is None:
+                logger.info("Bỏ qua nguồn tổng hợp chưa xác định rõ nhà cung cấp: %s", title[:120])
+                continue
+
         full_text = f"{title} {clean_summary}"
+        source_url = canonical_source_url(link)
+        source_id = hashlib.sha256(f"{provider.id}:{source_url}".encode("utf-8")).hexdigest()[:16]
         deals.append(
             DealCandidate(
-                source_id="",
-                provider=provider,
+                source_id=source_id,
+                provider=merchant,
                 raw_title=title,
-                source_url=link,
+                source_url=source_url,
                 summary=clean_summary,
-                published_at=normalize_date(pub_date),
+                published_at=published_at,
                 detected_discount=extract_discount(full_text),
                 detected_coupon=extract_coupon(full_text),
             )
@@ -207,21 +322,35 @@ def hunt_new_deals(
     providers: List[Provider],
     seen_ids: Set[str],
     max_per_provider: int = 2,
+    max_age_days: int = 30,
+    include_seen: bool = False,
+    stats: dict | None = None,
 ) -> List[DealCandidate]:
     """Scan official RSS feeds across global & regional Hosting/VPS providers."""
     found: List[DealCandidate] = []
-    local_seen: Set[str] = set(seen_ids)
+    local_seen: Set[str] = set() if include_seen else set(seen_ids)
+    if stats is not None:
+        stats.update(feeds_total=0, feeds_ok=0, feeds_failed=0)
+    if max_per_provider < 1:
+        return found
 
     for provider in providers:
         provider_count = 0
         for feed_url in provider.feeds:
             if provider_count >= max_per_provider:
                 break
+            if stats is not None:
+                stats["feeds_total"] += 1
             try:
-                resp = http_get(feed_url, timeout=18)
+                resp = http_get(feed_url, timeout=18, public_only=True)
                 resp.raise_for_status()
-                parsed = parse_feed_xml(resp.text, provider, feed_url)
+                parsed = parse_feed_xml(resp.text, provider, feed_url, known_providers=providers, max_age_days=max_age_days)
+                parsed.sort(key=lambda deal: deal.published_at, reverse=True)
+                if stats is not None:
+                    stats["feeds_ok"] += 1
             except Exception as exc:
+                if stats is not None:
+                    stats["feeds_failed"] += 1
                 logger.warning("Bỏ qua feed %s (%s): %s", provider.name, feed_url, exc)
                 continue
 

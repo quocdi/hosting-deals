@@ -211,5 +211,108 @@ LANGUAGE_META: Dict[str, Dict[str, str]] = {
 }
 
 
+# Publication status and source attribution; no automatic verification claims.
+OFFER_UI = {'en': {'hero_tagline': 'Hosting and VPS offers collected from published sources. Check the price and terms '
+                        'with the provider.',
+        'no_code_label': 'No coupon code supplied by source',
+        'no_code_badge': 'Check terms',
+        'footer_note': 'Disclosure: Some links are affiliate links. We may earn a commission from eligible '
+                       'purchases. Prices and conditions are set by the provider.',
+        'cta_box_sub': 'Read the source and check the applicable plan, billing term and renewal price before '
+                       'ordering.',
+        'cta_bottom_title': 'Check the current price and terms',
+        'cta_go_provider': 'Visit {provider} →',
+        'cta_bottom_btn': 'Visit {provider} →',
+        'status_published': 'Source announcement',
+        'status_needs_review': 'Needs review',
+        'status_expired': 'Expired',
+        'source_date': 'Source published',
+        'date_unknown': 'Not recorded',
+        'view_source': 'Read original source →',
+        'source_terms_notice': 'A source announcement does not verify current stock or coupon validity. '
+                               'Confirm eligibility, taxes and renewal pricing at checkout.',
+        'guide_review_notice': 'This guide is awaiting updated source and price checks. View the latest '
+                               'source announcements below.'},
+ 'vi': {'hero_tagline': 'Tổng hợp ưu đãi Hosting và VPS từ các nguồn đã công bố. Kiểm tra giá và điều kiện '
+                        'tại nhà cung cấp.',
+        'no_code_label': 'Nguồn chưa cung cấp mã giảm giá',
+        'no_code_badge': 'Xem điều kiện',
+        'footer_note': 'Một số đường dẫn là liên kết tiếp thị. Chúng tôi có thể nhận hoa hồng từ giao dịch '
+                       'đủ điều kiện. Giá và điều kiện do nhà cung cấp quy định.',
+        'cta_box_sub': 'Đọc nguồn và kiểm tra đúng gói, chu kỳ thanh toán, giá gia hạn trước khi đặt mua.',
+        'cta_bottom_title': 'Kiểm tra giá và điều kiện hiện tại',
+        'cta_go_provider': 'Đến {provider} →',
+        'cta_bottom_btn': 'Đến {provider} →',
+        'status_published': 'Thông tin từ nguồn',
+        'status_needs_review': 'Cần kiểm tra lại',
+        'status_expired': 'Đã hết hạn',
+        'source_date': 'Ngày nguồn công bố',
+        'date_unknown': 'Chưa ghi nhận',
+        'view_source': 'Xem nguồn gốc →',
+        'source_terms_notice': 'Bài công bố chưa xác nhận tình trạng còn hàng hoặc mã còn hiệu lực. Kiểm tra '
+                               'điều kiện, thuế và giá gia hạn ở bước thanh toán.',
+        'guide_review_notice': 'Bài hướng dẫn này đang chờ kiểm tra lại nguồn và giá. Bạn có thể xem các '
+                               'thông tin mới từ nguồn tại trang chủ.'},
+ 'es': {'hero_tagline': 'Ofertas de hosting y VPS recopiladas de fuentes publicadas. Consulta precios y '
+                        'condiciones con el proveedor.',
+        'no_code_label': 'La fuente no indica un cupón',
+        'no_code_badge': 'Ver condiciones',
+        'footer_note': 'Algunos enlaces son de afiliado. Podemos recibir una comisión por compras que '
+                       'cumplan los requisitos. El proveedor establece precios y condiciones.',
+        'cta_box_sub': 'Revisa la fuente, el plan, el periodo de facturación y el precio de renovación antes '
+                       'de comprar.',
+        'cta_bottom_title': 'Consulta el precio y las condiciones actuales',
+        'cta_go_provider': 'Visitar {provider} →',
+        'cta_bottom_btn': 'Visitar {provider} →',
+        'status_published': 'Anuncio de la fuente',
+        'status_needs_review': 'Pendiente de revisión',
+        'status_expired': 'Caducada',
+        'source_date': 'Publicación de la fuente',
+        'date_unknown': 'No registrada',
+        'view_source': 'Ver fuente original →',
+        'source_terms_notice': 'El anuncio no verifica disponibilidad ni validez actual del cupón. Confirma '
+                               'requisitos, impuestos y precio de renovación al comprar.',
+        'guide_review_notice': 'Esta guía está pendiente de comprobar fuentes y precios actualizados. '
+                               'Consulta los anuncios recientes en la página principal.'},
+ 'de': {'hero_tagline': 'Hosting- und VPS-Angebote aus veröffentlichten Quellen. Prüfe Preise und '
+                        'Bedingungen beim Anbieter.',
+        'no_code_label': 'Kein Gutscheincode in der Quelle',
+        'no_code_badge': 'Bedingungen prüfen',
+        'footer_note': 'Einige Links sind Affiliate-Links. Für berechtigte Käufe können wir eine Provision '
+                       'erhalten. Preise und Bedingungen legt der Anbieter fest.',
+        'cta_box_sub': 'Prüfe Quelle, Tarif, Abrechnungszeitraum und Verlängerungspreis vor dem Kauf.',
+        'cta_bottom_title': 'Aktuelle Preise und Bedingungen prüfen',
+        'cta_go_provider': 'Zu {provider} →',
+        'cta_bottom_btn': 'Zu {provider} →',
+        'status_published': 'Meldung der Quelle',
+        'status_needs_review': 'Prüfung erforderlich',
+        'status_expired': 'Abgelaufen',
+        'source_date': 'Veröffentlicht von der Quelle',
+        'date_unknown': 'Nicht erfasst',
+        'view_source': 'Originalquelle ansehen →',
+        'source_terms_notice': 'Die Meldung bestätigt weder Verfügbarkeit noch aktuelle Gutscheingültigkeit. '
+                               'Prüfe Voraussetzungen, Steuern und Verlängerungspreise beim Kauf.',
+        'guide_review_notice': 'Dieser Ratgeber wartet auf eine erneute Quellen- und Preisprüfung. Aktuelle '
+                               'Meldungen findest du auf der Startseite.'},
+ 'ja': {'hero_tagline': '公開された情報源からHosting・VPSの特典を収集。価格と条件は提供元で確認してください。',
+        'no_code_label': '情報源にクーポンの記載なし',
+        'no_code_badge': '条件を確認',
+        'footer_note': '一部のリンクはアフィリエイトリンクです。対象の購入により報酬を受け取る場合があります。価格と条件は提供元が定めます。',
+        'cta_box_sub': '購入前に情報源、対象プラン、支払期間、更新価格を確認してください。',
+        'cta_bottom_title': '現在の価格と条件を確認',
+        'cta_go_provider': '{provider}を見る →',
+        'cta_bottom_btn': '{provider}を見る →',
+        'status_published': '情報源の告知',
+        'status_needs_review': '再確認が必要',
+        'status_expired': '期限切れ',
+        'source_date': '情報源の公開日',
+        'date_unknown': '記録なし',
+        'view_source': '元の情報源を見る →',
+        'source_terms_notice': '告知だけでは在庫やクーポンの現在の有効性を確認できません。購入時に適用条件、税金、更新価格を確認してください。',
+        'guide_review_notice': 'このガイドは情報源と価格の再確認を待っています。ホームで最新の告知をご覧ください。'}}
+for _lang, _values in OFFER_UI.items():
+    LANGUAGE_META[_lang].update(_values)
+
+
 def get_ui(lang: str) -> Dict[str, str]:
     return LANGUAGE_META.get(lang, LANGUAGE_META["en"])

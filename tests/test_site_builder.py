@@ -1,0 +1,121 @@
+import json
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from src.config import Settings
+from src.models import PublishedArticle, Provider
+from src.safety import affiliate_ready, canonical_url, safe_url, sanitize_html
+from src.site_builder import SiteBuilder
+
+
+def article(**kwargs):
+    fields = dict(source_id='source-1', slug='one-offer', provider_id='vendor', provider_name='Vendor',
+                  region='Global', badge_color='#2563eb', category='VPS', coupon_code='SALE25',
+                  affiliate_url='https://merchant.example.com/?aff=123', source_url='https://source.example.com/offer',
+                  published_at='2026-12-06', source_published_at='2026-12-05', title='Vendor VPS offer',
+                  meta_description='Source announcement', discount_label='25% OFF', excerpt='Original source',
+                  body_html='<p>Details <a href="https://merchant.example.com/?aff=123">Offer</a></p>',
+                  source_fingerprint='abc')
+    fields.update(kwargs)
+    return PublishedArticle(**fields)
+
+
+class SiteTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.settings = Settings(output_dir=self.root, languages=['en', 'vi', 'es', 'de', 'ja'])
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def build(self, items):
+        SiteBuilder(self.settings).build(items, {})
+
+    def test_five_languages_sources_and_disclosure(self):
+        self.build([article()])
+        for lang in self.settings.languages:
+            page = (self.root / lang / 'posts/one-offer.html').read_text()
+            self.assertIn('https://source.example.com/offer', page)
+            self.assertIn('2026-12-05', page)
+            self.assertIn('nofollow sponsored noopener', page)
+            self.assertIn('SALE25', page)
+            self.assertNotIn('name="robots" content="noindex', page)
+        self.assertIn('liên kết tiếp thị', (self.root / 'vi/posts/one-offer.html').read_text())
+
+    def test_expired_or_review_items_cannot_activate_affiliate_or_copy_coupon(self):
+        for status in ['expired', 'needs_review']:
+            self.build([article(status=status)])
+            page = (self.root / 'en/posts/one-offer.html').read_text()
+            home = (self.root / 'index.html').read_text()
+            self.assertNotIn('href="https://merchant.example.com/', page)
+            self.assertNotIn('data-copy="SALE25"', page)
+            self.assertNotIn('data-copy="SALE25"', home)
+            self.assertIn('noindex,follow', page)
+            self.assertIn('Read original source', page)
+            feed = ET.fromstring((self.root / 'feed.xml').read_text())
+            self.assertEqual([], feed.findall('./channel/item'))
+            self.assertNotIn('one-offer.html', (self.root / 'sitemap.xml').read_text())
+
+    def test_rendered_untrusted_html_urls_css_and_jsonld_cannot_execute(self):
+        self.build([article(title='</script><script>alert(1)</script>',
+                            body_html='<script>alert(1)</script><img src=x onerror=alert(1)><p onclick="bad()">Safe</p><a href="javascript:bad()">Link</a>',
+                            badge_color='red;background:url(javascript:bad())', affiliate_url='javascript:bad()')])
+        page = (self.root / 'en/posts/one-offer.html').read_text()
+        self.assertNotIn('<script>alert(1)</script>', page)
+        self.assertNotIn('onclick=', page)
+        self.assertNotIn('onerror=', page)
+        self.assertNotIn('href="javascript:', page)
+        self.assertNotIn('background:url(', page)
+        self.assertIn('<p>Safe</p>', page)
+        raw = page.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0]
+        self.assertEqual('</script><script>alert(1)</script>', json.loads(raw)['headline'])
+
+    def test_reviewed_editorial_price_tables_are_opt_in_and_old_routes_remain(self):
+        self.build([article(coupon_code='')])
+        index = (self.root / 'index.html').read_text()
+        self.assertNotIn('WIN-30OFF', index)
+        self.assertNotIn('From $11/yr', index)
+        archived = self.root / 'en/guides/best-cheap-vps.html'
+        self.assertTrue(archived.exists())
+        self.assertIn('noindex,follow', archived.read_text())
+        self.assertNotIn('WIN-30OFF', archived.read_text())
+
+    def test_default_no_coupon_is_unknown_not_automatic(self):
+        self.build([article(coupon_code='')])
+        page = (self.root / 'index.html').read_text()
+        self.assertIn('No coupon code supplied by source', page)
+        self.assertNotIn('Auto-applied', page)
+        self.assertNotIn('No code needed', page)
+
+    def test_placeholder_affiliate_never_appears_in_published_html(self):
+        self.build([article(affiliate_url='https://merchant.example.com/?ref=THAY_MA_CUA_BAN')])
+        for path in self.root.rglob('*.html'):
+            self.assertNotIn('THAY_MA_CUA_BAN', path.read_text())
+
+
+class SafetyTests(unittest.TestCase):
+    def test_scheme_numeric_hosts_and_nondefault_ports_rejected(self):
+        for url in ['javascript:alert(1)', 'data:text/html,x', '//example.com', 'https://user:secret@example.com/',
+                    'http://127.1/', 'http://0177.0.0.1/', 'http://0x7f000001/', 'https://localhost/',
+                    'https://example.com:80/path', 'http://example.com:443/path', 'https://example.com\\@evil.com/']:
+            self.assertEqual('', safe_url(url), url)
+        self.assertTrue(safe_url('https://example.com:443/path?a=1'))
+        self.assertFalse(affiliate_ready('https://example.com/?id=YOUR_ID'))
+
+    def test_canonicalization_preserves_product_and_drops_tracking(self):
+        self.assertEqual(canonical_url('https://www.example.com/item/?pid=1&utm_source=x#top'),
+                         canonical_url('https://example.com/item?pid=1'))
+        self.assertNotEqual(canonical_url('https://example.com/item?pid=1'), canonical_url('https://example.com/item?pid=2'))
+
+    def test_legacy_body_can_keep_text_without_clickable_affiliate(self):
+        html = sanitize_html('<p>Details <a href="https://example.com/?aff=123">Shop</a></p>', allow_links=False)
+        self.assertIn('Shop', html)
+        self.assertNotIn('href=', html)
+        self.assertNotIn('<script', sanitize_html('<svg><script>alert(1)</script></svg><p>Text</p>'))
+
+
+if __name__ == '__main__':
+    unittest.main()

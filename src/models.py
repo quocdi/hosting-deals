@@ -29,6 +29,7 @@ class Provider:
     region: str = "Global"
     commission_note: str = ""
     signup_url: str = ""
+    source_type: str = "provider"
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "Provider":
@@ -42,6 +43,7 @@ class Provider:
             region=str(data.get("region", "Global")),
             commission_note=str(data.get("commission_note", "")),
             signup_url=str(data.get("signup_url", "")),
+            source_type=str(data.get("source_type", "provider")),
         )
 
 
@@ -107,6 +109,16 @@ class PublishedArticle:
     body_html: str = ""
     highlights: List[str] = field(default_factory=list)
     translations: Dict[str, LocalizedContent] = field(default_factory=dict)
+    source_published_at: str = ""
+    source_title: str = ""
+    source_fingerprint: str = ""
+    last_seen_at: str = ""
+    updated_at: str = ""
+    expires_at: str = ""
+    status: str = "published"
+    review_reason: str = ""
+    reviewed_at: str = ""
+    alias_source_ids: List[str] = field(default_factory=list)
 
     def get_lang(self, lang: str, fallback: str = "en") -> LocalizedContent:
         if lang in self.translations:
@@ -156,4 +168,14 @@ class PublishedArticle:
             body_html=str(data.get("body_html", "")),
             highlights=list(data.get("highlights") or []),
             translations=translations,
+            source_published_at=str(data.get("source_published_at", "")),
+            source_title=str(data.get("source_title", "")),
+            source_fingerprint=str(data.get("source_fingerprint", "")),
+            last_seen_at=str(data.get("last_seen_at", "")),
+            updated_at=str(data.get("updated_at", "")),
+            expires_at=str(data.get("expires_at", "")),
+            status=str(data.get("status", "published")),
+            review_reason=str(data.get("review_reason", "")),
+            reviewed_at=str(data.get("reviewed_at", "")),
+            alias_source_ids=list(data.get("alias_source_ids") or []),
         )
