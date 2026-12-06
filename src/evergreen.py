@@ -283,7 +283,9 @@ def format_month_year(lang: str, year: int, month: int) -> str:
 
 def _aff(providers_map: Dict[str, Provider], pid: str, fallback: str) -> str:
     p = providers_map.get(pid)
-    return p.affiliate_url if (p and p.affiliate_url) else fallback
+    if p and p.affiliate_url and "THAY_MA_CUA_BAN" not in p.affiliate_url:
+        return p.affiliate_url
+    return fallback
 
 
 def build_evergreen_guides(

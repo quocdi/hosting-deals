@@ -368,6 +368,12 @@ footer {
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
+.provider-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
 .cmp-table tbody tr:hover { background: #f8fafc; }
 .rank-num {
   display: inline-flex;
@@ -380,7 +386,7 @@ footer {
   color: #fff;
   font-size: 0.76rem;
   font-weight: 800;
-  margin-right: 8px;
+  flex-shrink: 0;
 }
 .price-strong { font-weight: 800; color: #0f172a; white-space: nowrap; }
 .btn-table {
@@ -389,7 +395,7 @@ footer {
   justify-content: center;
   background: var(--accent);
   color: #fff !important;
-  padding: 8px 13px;
+  padding: 8px 14px;
   border-radius: 8px;
   font-weight: 700;
   font-size: 0.84rem;
@@ -397,28 +403,43 @@ footer {
   transition: opacity 0.15s ease;
 }
 .btn-table:hover { opacity: 0.9; text-decoration: none; }
-.guides-strip {
+.section-title-row {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 32px 0 14px;
+  gap: 12px;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px dashed var(--border);
 }
-.guides-label { font-size: 0.88rem; font-weight: 700; color: var(--text); }
-.guide-chip {
-  display: inline-flex;
-  align-items: center;
-  background: #eff6ff;
-  color: #1d4ed8;
-  border: 1px solid #bfdbfe;
-  padding: 6px 13px;
-  border-radius: 999px;
-  font-size: 0.85rem;
+.section-title-row h2 { font-size: 1.28rem; color: var(--text); }
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+@media (max-width: 820px) { .guides-grid { grid-template-columns: 1fr; } }
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.guide-card:hover { transform: translateY(-2px); border-color: var(--primary); text-decoration: none; }
+.guide-card-badge {
+  font-size: 0.74rem;
   font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
-.guide-chip:hover { background: #2563eb; color: #fff; text-decoration: none; }
+.guide-card-title { font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+.guide-card-cta { font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-top: auto; }
 """.strip()
 
 APP_JS = """
@@ -578,6 +599,22 @@ class SiteBuilder:
             f"</div>"
         )
 
+    @staticmethod
+    def _clean_outbound_url(affiliate_url: str, source_url: str = "") -> str:
+        """Never expose placeholder 'THAY_MA_CUA_BAN' links on the live website."""
+        url = (affiliate_url or "").strip()
+        if url and "THAY_MA_CUA_BAN" not in url:
+            return url
+        if source_url and "THAY_MA_CUA_BAN" not in source_url:
+            return source_url.strip()
+        if url and "?" in url:
+            return url.split("?", 1)[0]
+        return url or "#"
+
+    @staticmethod
+    def _has_real_ref(url: str) -> bool:
+        return bool(url) and "THAY_MA_CUA_BAN" not in url
+
     def _render_top5_table(
         self,
         lang: str,
@@ -593,7 +630,8 @@ class SiteBuilder:
         rows_html: List[str] = []
         for pick in TOP_5_PICKS:
             prov = providers_map.get(pick.provider_id)
-            aff_url = prov.affiliate_url if (prov and prov.affiliate_url) else "#"
+            raw_url = prov.affiliate_url if (prov and prov.affiliate_url) else "#"
+            aff_url = self._clean_outbound_url(raw_url)
             best_for = pick.best_for.get(lang, pick.best_for["en"])
             price = pick.price_label.get(lang, pick.price_label["en"])
             specs = pick.specs.get(lang, pick.specs["en"])
@@ -602,8 +640,10 @@ class SiteBuilder:
                 f"""
           <tr>
             <td>
-              <span class="rank-num">{pick.rank}</span>
-              <span class="provider-badge" style="background:{html.escape(pick.badge_color)}">{html.escape(pick.provider_name)}</span>
+              <div class="provider-cell">
+                <span class="rank-num">{pick.rank}</span>
+                <span class="provider-badge" style="background:{html.escape(pick.badge_color)}">{html.escape(pick.provider_name)}</span>
+              </div>
             </td>
             <td><strong>{html.escape(best_for)}</strong></td>
             <td class="price-strong">{html.escape(price)}</td>
@@ -613,8 +653,13 @@ class SiteBuilder:
           </tr>"""
             )
 
-        guide_chips = "".join(
-            f'<a class="guide-chip" href="{html.escape(guide_prefix + g["slug"])}.html">→ {html.escape(g["short_label"])}</a>'
+        guide_cards = "".join(
+            f"""
+      <a class="guide-card" href="{html.escape(guide_prefix + g['slug'])}.html">
+        <span class="guide-card-badge">{html.escape(g["badge"])}</span>
+        <span class="guide-card-title">{html.escape(g["title"])}</span>
+        <span class="guide-card-cta">{html.escape(tui["btn"])}</span>
+      </a>"""
             for g in guides
         )
 
@@ -644,10 +689,13 @@ class SiteBuilder:
           </tbody>
         </table>
       </div>
-      <div class="guides-strip">
-        <span class="guides-label">{html.escape(tui["guides_label"])}</span>
-        {guide_chips}
-      </div>
+    </section>
+
+    <div class="section-title-row">
+      <h2>{html.escape(tui["guides_label"])}</h2>
+    </div>
+    <section class="guides-grid">
+      {guide_cards}
     </section>"""
 
     def _write_index(
@@ -672,12 +720,20 @@ class SiteBuilder:
         base_url = self.settings.site_base_url
         canonical = f"{base_url}/" if is_root else f"{base_url}/{lang}/"
 
+        # Prioritize deals with real active affiliate links first, then newest date
+        ordered_articles = sorted(
+            articles,
+            key=lambda x: (1 if self._has_real_ref(x.affiliate_url) else 0, x.published_at),
+            reverse=True,
+        )
+
         cards_html: List[str] = []
-        for a in articles:
+        for a in ordered_articles:
             loc = a.get_lang(lang, fallback=self.settings.default_lang)
             cat_label = ui.get(f"cat_{a.category}", a.category)
             search_blob = f"{loc.title} {a.provider_name} {a.region} {cat_label} {a.coupon_code} {loc.excerpt}"
             post_href = f"{post_prefix}{a.slug}.html"
+            outbound = self._clean_outbound_url(a.affiliate_url, a.source_url)
             cards_html.append(
                 f"""
       <article class="card" data-cat="{html.escape(a.category)}" data-search="{html.escape(search_blob)}">
@@ -693,7 +749,7 @@ class SiteBuilder:
         {self._render_coupon_box(a.coupon_code, ui)}
         <div class="card-date">{html.escape(ui["label_category"])}: {html.escape(cat_label)} · {html.escape(ui["label_updated"])}: {html.escape(a.published_at)}</div>
         <div class="card-actions">
-          <a class="btn-primary" href="{html.escape(a.affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">{html.escape(ui["cta_get_deal"])}</a>
+          <a class="btn-primary" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">{html.escape(ui["cta_get_deal"])}</a>
           <a class="btn-secondary" href="{html.escape(post_href)}">{html.escape(ui["cta_details"])}</a>
         </div>
       </article>"""
@@ -722,7 +778,7 @@ class SiteBuilder:
   <meta property="og:description" content="{tagline}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{html.escape(canonical)}">
-  <link rel="stylesheet" href="{asset_prefix}style.css">
+  <link rel="stylesheet" href="{asset_prefix}style.css?v=3">
 </head>
 <body data-copied-prefix="{html.escape(ui["copied_toast"])}">
   <header class="topbar">
@@ -776,7 +832,7 @@ class SiteBuilder:
     </div>
   </footer>
   <div id="toast" class="toast"></div>
-  <script src="{asset_prefix}app.js"></script>
+  <script src="{asset_prefix}app.js?v=3"></script>
 </body>
 </html>
 """
@@ -825,6 +881,7 @@ class SiteBuilder:
         )
         cta_go = ui["cta_go_provider"].format(provider=article.provider_name)
         cta_bottom_btn = ui["cta_bottom_btn"].format(provider=article.provider_name)
+        outbound = self._clean_outbound_url(article.affiliate_url, article.source_url)
         year = datetime.now(timezone.utc).year
 
         page = f"""<!doctype html>
@@ -841,7 +898,7 @@ class SiteBuilder:
   <meta property="og:type" content="article">
   <meta property="og:url" content="{html.escape(canonical)}">
   <script type="application/ld+json">{json_ld}</script>
-  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/style.css?v=3">
 </head>
 <body data-copied-prefix="{html.escape(ui["copied_toast"])}">
   <header class="topbar">
@@ -877,7 +934,7 @@ class SiteBuilder:
         <p style="margin-bottom:12px;color:#334155;">{html.escape(ui["cta_box_sub"])}</p>
         {self._render_coupon_box(article.coupon_code, ui)}
         <div style="margin-top:14px;">
-          <a class="btn-primary" style="width:100%;padding:13px;" href="{html.escape(article.affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">
+          <a class="btn-primary" style="width:100%;padding:13px;" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">
             {html.escape(cta_go)}
           </a>
         </div>
@@ -889,7 +946,7 @@ class SiteBuilder:
 
       <div class="cta-box" style="margin-top:28px;">
         <h3>{html.escape(ui["cta_bottom_title"])}</h3>
-        <a class="btn-primary" style="width:100%;padding:13px;margin-top:8px;" href="{html.escape(article.affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">
+        <a class="btn-primary" style="width:100%;padding:13px;margin-top:8px;" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">
           {html.escape(cta_bottom_btn)}
         </a>
       </div>
@@ -901,7 +958,7 @@ class SiteBuilder:
         {highlights_html}
       </ul>
       {self._render_coupon_box(article.coupon_code, ui)}
-      <a class="btn-primary" href="{html.escape(article.affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">
+      <a class="btn-primary" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">
         {html.escape(ui["sidebar_cta"])}
       </a>
       <hr style="border:none;border-top:1px solid var(--border);margin:6px 0;">
@@ -918,7 +975,7 @@ class SiteBuilder:
     </div>
   </footer>
   <div id="toast" class="toast"></div>
-  <script src="../../assets/app.js"></script>
+  <script src="../../assets/app.js?v=3"></script>
 </body>
 </html>
 """
@@ -969,7 +1026,9 @@ class SiteBuilder:
 
         top_pick = TOP_5_PICKS[0]
         top_prov = providers_map.get(top_pick.provider_id)
-        top_url = top_prov.affiliate_url if (top_prov and top_prov.affiliate_url) else "#"
+        top_url = self._clean_outbound_url(
+            top_prov.affiliate_url if (top_prov and top_prov.affiliate_url) else "#"
+        )
         year = datetime.now(timezone.utc).year
 
         page = f"""<!doctype html>
@@ -986,7 +1045,7 @@ class SiteBuilder:
   <meta property="og:type" content="article">
   <meta property="og:url" content="{html.escape(canonical)}">
   <script type="application/ld+json">{json_ld}</script>
-  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/style.css?v=3">
 </head>
 <body data-copied-prefix="{html.escape(ui["copied_toast"])}">
   <header class="topbar">
@@ -1038,7 +1097,7 @@ class SiteBuilder:
     </div>
   </footer>
   <div id="toast" class="toast"></div>
-  <script src="../../assets/app.js"></script>
+  <script src="../../assets/app.js?v=3"></script>
 </body>
 </html>
 """
