@@ -2,37 +2,49 @@
 <rss version="2.0">
   <channel>
     <title>Ofertas Hosting y VPS Globales</title>
-    <link>https://quocdi.github.io/hosting-deals/es/</link>
+    <link>https://vpspromos.com/es/</link>
     <description>Descuentos verificados diariamente en Hosting, VPS y servidores Cloud en todo el mundo.</description>
     <item>
       <title>Oferta Cloudways Cloud Hosting: Despliega en DigitalOcean, AWS y GCP</title>
-      <link>https://quocdi.github.io/hosting-deals/es/posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html</link>
+      <link>https://vpspromos.com/es/posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html</link>
       <description>Prueba gratis y aprovecha el descuento de Cloudways Managed Cloud Hosting con migración gratuita y soporte 24/7.</description>
-      <guid>https://quocdi.github.io/hosting-deals/es/posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html</guid>
+      <guid>https://vpspromos.com/es/posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html</guid>
     </item>
     <item>
       <title>Oferta Hostinger: Hasta 75% de Descuento en Hosting WordPress y VPS</title>
-      <link>https://quocdi.github.io/hosting-deals/es/posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html</link>
+      <link>https://vpspromos.com/es/posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html</link>
       <description>Ahorra hasta un 75% en Hostinger con dominio gratis el primer año, SSL ilimitado y servidores LiteSpeed NVMe.</description>
-      <guid>https://quocdi.github.io/hosting-deals/es/posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html</guid>
+      <guid>https://vpspromos.com/es/posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html</guid>
     </item>
     <item>
       <title>Ofertas RackNerd VPS KVM desde $11/Año + Cupón WIN-30OFF (30% OFF)</title>
-      <link>https://quocdi.github.io/hosting-deals/es/posts/racknerd-budget-kvm-vps-specials-coupon-win-30off.html</link>
+      <link>https://vpspromos.com/es/posts/racknerd-budget-kvm-vps-specials-coupon-win-30off.html</link>
       <description>Consigue servidores VPS KVM de RackNerd desde $11-$15 al año con precio recurrente o usa el cupón WIN-30OFF en Windows VPS.</description>
-      <guid>https://quocdi.github.io/hosting-deals/es/posts/racknerd-budget-kvm-vps-specials-coupon-win-30off.html</guid>
+      <guid>https://vpspromos.com/es/posts/racknerd-budget-kvm-vps-specials-coupon-win-30off.html</guid>
+    </item>
+    <item>
+      <title>LowEndBox Global VPS Deals: Build Resilient Infrastructure Today</title>
+      <link>https://vpspromos.com/es/posts/lowendbox-global-vps-deals-build-resilient-infrastructure-today.html</link>
+      <description>Discover top global VPS deals on LowEndBox. Learn infrastructure resilience from Solus experts and secure your special promo discount today.</description>
+      <guid>https://vpspromos.com/es/posts/lowendbox-global-vps-deals-build-resilient-infrastructure-today.html</guid>
     </item>
     <item>
       <title>Hetzner Cloud VPS: €20 de Crédito Gratis y Servidores NVMe en Europa</title>
-      <link>https://quocdi.github.io/hosting-deals/es/posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html</link>
+      <link>https://vpspromos.com/es/posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html</link>
       <description>Recibe €20 de crédito en Hetzner Cloud y despliega servidores NVMe de alto rendimiento en Alemania, EE.UU. y Singapur.</description>
-      <guid>https://quocdi.github.io/hosting-deals/es/posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html</guid>
+      <guid>https://vpspromos.com/es/posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html</guid>
     </item>
     <item>
       <title>Oferta AZDIGI Hosting NVMe Vietnam: Hasta 40% de Descuento</title>
-      <link>https://quocdi.github.io/hosting-deals/es/posts/azdigi-nvme-hosting-vps-vietnam-promo-up-to-40-off.html</link>
+      <link>https://vpspromos.com/es/posts/azdigi-nvme-hosting-vps-vietnam-promo-up-to-40-off.html</link>
       <description>Ahorra hasta un 40% en AZDIGI Hosting WordPress NVMe y VPS en Vietnam con LiteSpeed y migración gratuita.</description>
-      <guid>https://quocdi.github.io/hosting-deals/es/posts/azdigi-nvme-hosting-vps-vietnam-promo-up-to-40-off.html</guid>
+      <guid>https://vpspromos.com/es/posts/azdigi-nvme-hosting-vps-vietnam-promo-up-to-40-off.html</guid>
+    </item>
+    <item>
+      <title>HostCry VPS Deal: 4GB RAM &amp; 5TB Bandwidth in Buffalo for $7.99/mo</title>
+      <link>https://vpspromos.com/es/posts/hostcry-vps-deal-4gb-ram-5tb-bandwidth-in-buffalo-for-7-99-mo.html</link>
+      <description>Get a powerful 4GB RAM VPS from HostCry in Buffalo, NY for just $7.99/month. Enjoy 2 CPU cores and a massive 5TB bandwidth allocation today!</description>
+      <guid>https://vpspromos.com/es/posts/hostcry-vps-deal-4gb-ram-5tb-bandwidth-in-buffalo-for-7-99-mo.html</guid>
     </item>
   </channel>
 </rss>
