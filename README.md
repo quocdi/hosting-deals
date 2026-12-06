@@ -60,6 +60,8 @@ Khi thay code/cấu hình trên `main`, workflow kiểm thử rồi dựng lại
 
 Sau khi chạy thật, kiểm tra đủ các job **build → save-state → deploy**. Job `build` thành công riêng lẻ chưa có nghĩa website đã cập nhật. Không dựa vào commit do `GITHUB_TOKEN` tạo để kích hoạt một workflow Pages khác; workflow này triển khai artifact trực tiếp.
 
+Workflow **Check live deal sources** kiểm tra nguồn thực tế trên GitHub runner khi thay cấu hình hoặc mã thu thập; cũng có thể chạy thủ công. Lượt kiểm tra này dùng `--dry-run --count 4 --no-share`, chỉ có quyền đọc repository và không nhận secret. Log cho biết nguồn nào truy cập được và số bài dự kiến tạo/cập nhật; kết quả không thay thế một lượt xuất bản theo lịch.
+
 ### Biến cấu hình
 
 Có thể đặt các biến trong **Settings → Secrets and variables → Actions → Variables**: `SITE_NAME`, `SITE_TAGLINE`, `SITE_BASE_URL`, `SITE_LANGUAGES`, `DEFAULT_LANG`, `MAX_SOURCE_AGE_DAYS`, `ENABLE_EDITORIAL_GUIDES`. Với máy cá nhân, đặt tương ứng trong `.env`. Biến môi trường đang có được ưu tiên hơn `.env`.

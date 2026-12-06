@@ -1,0 +1,45 @@
+name: Check live deal sources
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/check_live_sources.yml"
+      - "config/providers.json"
+      - "src/http_client.py"
+      - "src/scraper.py"
+      - "src/seo_writer.py"
+      - "main.py"
+  workflow_dispatch:
+
+# This check uses public feeds, never credentials or publication permissions.
+permissions:
+  contents: read
+
+concurrency:
+  group: vpspromos-live-source-check
+  cancel-in-progress: true
+
+jobs:
+  check-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout source without stored credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Check live feeds without changing articles or publishing
+        env:
+          PYTHONUNBUFFERED: "1"
+          MAX_SOURCE_AGE_DAYS: ${{ vars.MAX_SOURCE_AGE_DAYS || '30' }}
+        run: python main.py --dry-run --count 4 --no-share
+
+      - name: Verify tracked files are unchanged
+        run: git diff --exit-code
