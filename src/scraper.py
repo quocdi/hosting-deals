@@ -228,6 +228,65 @@ def _local_tag(tag: str) -> str:
     return tag.rsplit("}", 1)[-1].lower() if "}" in tag else tag.lower()
 
 
+def _wordpress_entries(payload: str, feed_url: str) -> ET.Element:
+    """Adapt public WordPress post arrays to the existing feed validation path."""
+    posts = json.loads(payload)
+    if not isinstance(posts, list) or any(not isinstance(post, dict) for post in posts):
+        raise ValueError("WordPress source must return an array of post objects")
+    root = ET.Element("feed")
+    for post in posts[:500]:
+        def rendered(key: str) -> str:
+            field = post.get(key)
+            value = field.get("rendered", "") if isinstance(field, dict) else ""
+            return value if isinstance(value, str) else ""
+
+        title, link, published = rendered("title"), post.get("link"), post.get("date_gmt")
+        if not title or not isinstance(link, str) or not isinstance(published, str) or not published:
+            continue
+        # A provider's JSON endpoint cannot label a different site's page as
+        # its own offer. Also never fall back to modified_gmt for freshness.
+        if _host(link) != _host(feed_url):
+            continue
+        entry = ET.SubElement(root, "entry")
+        for tag, value in (("title", title), ("link", link),
+                           ("published", published),
+                           ("content", rendered("content") or rendered("excerpt"))):
+            ET.SubElement(entry, tag).text = value
+    return root
+
+
+def _tino_deadline(summary: str) -> str | None:
+    """Read explicit full-year Vietnamese end dates; None means conflicting data.
+
+    Tino's Vietnamese campaign dates use UTC+7. Missing years and dates that
+    are not explicitly an end date are deliberately not inferred. A specified
+    clock overrides the end-of-day interpretation of the same date elsewhere.
+    """
+    pattern = re.compile(
+        r"(?<!\w)(?:đến(?:\s+hết)?|kết\s+thúc)\s+(?:(?:lúc|vào)\s+)?"
+        r"(?:(\d{1,2})[:h](\d{2})\s*)?(?:ngày\s+)?"
+        r"(\d{1,2})/(\d{1,2})/(\d{4})(?!\d)", re.I,
+    )
+    deadlines = []
+    explicit_times = []
+    for match in pattern.finditer(summary):
+        hour, minute, day, month, year = match.groups()
+        try:
+            deadline = datetime(int(year), int(month), int(day),
+                                int(hour) if hour else 23, int(minute) if minute else 59,
+                                0 if hour else 59, tzinfo=timezone(timedelta(hours=7)))
+        except ValueError:
+            return None
+        deadlines.append(deadline)
+        if hour is not None:
+            explicit_times.append(deadline)
+    if not deadlines:
+        return ""
+    if len({d.date() for d in deadlines}) != 1 or len(set(explicit_times)) > 1:
+        return None
+    return (explicit_times[0] if explicit_times else deadlines[0]).astimezone(timezone.utc).isoformat()
+
+
 def parse_feed_xml(
     xml_text: str,
     provider: Provider,
@@ -246,7 +305,9 @@ def parse_feed_xml(
     if now.tzinfo is None:
         now = now.replace(tzinfo=timezone.utc)
     today = now.astimezone(timezone.utc).date()
-    root = ET.fromstring(xml_text.strip())
+    payload = xml_text.lstrip("\ufeff \t\r\n")
+    is_wordpress = payload.startswith(("[", "{"))
+    root = _wordpress_entries(payload, feed_url) if is_wordpress else ET.fromstring(payload)
 
     entries = [
         elem for elem in root.iter() if _local_tag(elem.tag) in ("item", "entry")
@@ -288,7 +349,14 @@ def parse_feed_xml(
         if published_date > today or published_date < today - timedelta(days=max_age_days):
             continue
 
-        clean_summary = strip_html(summary)[:900]
+        # Preserve the complete normalized JSON body in the candidate so the
+        # source fingerprint detects revised terms beyond an RSS-sized excerpt.
+        clean_summary = strip_html(summary)
+        if not is_wordpress:
+            clean_summary = clean_summary[:900]
+        expires_at = _tino_deadline(clean_summary) if is_wordpress and provider.id == "tinohost" else ""
+        if expires_at is None or (expires_at and datetime.fromisoformat(expires_at) <= now):
+            continue
         if not is_promo_post(title, clean_summary, feed_url):
             continue
 
@@ -312,6 +380,7 @@ def parse_feed_xml(
                 published_at=published_at,
                 detected_discount=extract_discount(full_text),
                 detected_coupon=extract_coupon(full_text),
+                expires_at=expires_at,
             )
         )
 
@@ -326,7 +395,7 @@ def hunt_new_deals(
     include_seen: bool = False,
     stats: dict | None = None,
 ) -> List[DealCandidate]:
-    """Scan official RSS feeds across global & regional Hosting/VPS providers."""
+    """Scan configured RSS/Atom feeds and public WordPress post arrays."""
     found: List[DealCandidate] = []
     local_seen: Set[str] = set() if include_seen else set(seen_ids)
     if stats is not None:

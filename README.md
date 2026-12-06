@@ -1,6 +1,6 @@
 # VPSPromos — bot thu thập ưu đãi Hosting/VPS
 
-Bot Python chạy theo lịch GitHub Actions, đọc RSS/Atom trong `config/providers.json`, nhận diện nhà cung cấp, cập nhật bài trong `data/articles.json` và dựng website tĩnh vào `docs/`. Không cần PHP, MySQL hoặc khóa AI cho quy trình tự động hiện tại.
+Bot Python chạy theo lịch GitHub Actions, đọc RSS/Atom và nguồn WordPress JSON trong `config/providers.json`, nhận diện nhà cung cấp, cập nhật bài trong `data/articles.json` và dựng website tĩnh vào `docs/`. Không cần PHP, MySQL hoặc khóa AI cho quy trình tự động hiện tại.
 
 ## Bot đang làm gì?
 
@@ -29,7 +29,11 @@ Muốn thử cấu hình riêng trên máy, sao chép `.env.example` thành `.en
 
 ### Tình trạng affiliate trong cấu hình bàn giao
 
-Tại thời điểm cập nhật này, cấu hình có **15 nhà cung cấp và một nguồn tổng hợp**: RackNerd có URL affiliate đã điền; **14 nhà cung cấp còn lại vẫn có `THAY_MA_CUA_BAN`**. Chạy `--check` để xem tình trạng thực tế sau mỗi lần chỉnh sửa.
+Tại thời điểm 06/12/2026, cấu hình có **15 nhà cung cấp và một nguồn tổng hợp**. Đã điền link RackNerd (`22828`) và link Tino (`16082`); **13 nhà cung cấp còn lại vẫn có `THAY_MA_CUA_BAN`**. Chạy `--check` để xem tình trạng thực tế sau mỗi lần chỉnh sửa.
+
+Tino đã hiển thị trạng thái affiliate **Đang hoạt động** và cấp chính xác link `https://tino.vn/?affid=16082` trong dashboard. Bot dùng link này cho bài của Tino đủ điều kiện xuất bản; không gán cho nhà cung cấp khác hoặc tự duyệt các bài đang chờ kiểm tra. Tino đã chuyển các URL RSS cũ sang trang HTML, nên nguồn Tino được cập nhật sang API WordPress công khai của danh mục Khuyến Mãi. Ngày đăng gốc quyết định độ mới; ngày sửa bài không làm ưu đãi hết hạn thành ưu đãi mới. Các thời hạn kết thúc rõ ràng được kiểm tra trước khi nhận bài. Không có bài Tino còn hiệu lực trong nguồn tại lần kiểm tra này; Black Friday kết thúc lúc 23:59 ngày 05/12/2026.
+
+Thông tin nhận tiền và xác minh danh tính được quản lý trong tài khoản nhà cung cấp, không lưu trong repository.
 
 1. Đăng ký chương trình affiliate của nhà cung cấp và xác nhận tài khoản/website được chấp thuận.
 2. Sao chép **nguyên link theo dõi được cấp trong dashboard đã duyệt** vào `affiliate_url` của đúng nhà cung cấp. Không đoán tên tham số hoặc chỉ thay một mã vào URL mẫu khi chưa kiểm tra định dạng.

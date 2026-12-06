@@ -57,6 +57,7 @@ class DealCandidate:
     published_at: str
     detected_discount: str = ""
     detected_coupon: str = ""
+    expires_at: str = ""
 
     def __post_init__(self) -> None:
         if not self.source_id:
