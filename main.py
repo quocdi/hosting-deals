@@ -98,7 +98,7 @@ def main() -> int:
         logger.info("Đã tự động đồng bộ link Affiliate mới từ config/providers.json cho các bài hiện có.")
 
     if args.build_only:
-        index_path = builder.build(store.articles)
+        index_path = builder.build(store.articles, providers_map=providers_map)
         logger.info("Đã xuất bản xong Website tĩnh (%d bài viết): %s", len(store.articles), index_path)
         return 0
 
@@ -133,7 +133,7 @@ def main() -> int:
             store.add(article)
 
     if not args.dry_run:
-        index_path = builder.build(store.articles)
+        index_path = builder.build(store.articles, providers_map=providers_map)
         logger.info(
             "Đã cập nhật Website tĩnh (%d bài tổng cộng, +%d bài mới): %s",
             len(store.articles),

@@ -4,11 +4,12 @@ import html
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import List
+from typing import Dict, List, Optional
 
 from .config import Settings
+from .evergreen import TABLE_UI, TOP_5_PICKS, build_evergreen_guides, format_month_year
 from .i18n import get_ui
-from .models import PublishedArticle
+from .models import Provider, PublishedArticle
 
 STYLE_CSS = """
 :root {
@@ -315,6 +316,109 @@ footer {
   z-index: 99;
 }
 .toast.show { opacity: 1; transform: translateY(0); }
+
+/* Top 5 Comparison Table & Evergreen Guides */
+.top5-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+.top5-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.top5-head h2 { font-size: 1.32rem; line-height: 1.3; margin-bottom: 4px; }
+.top5-head p { color: var(--muted); font-size: 0.93rem; }
+.verified-pill {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.table-scroll { width: 100%; overflow-x: auto; }
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 680px;
+}
+.cmp-table th {
+  text-align: left;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 11px 12px;
+  border-bottom: 2px solid var(--border);
+}
+.cmp-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.cmp-table tbody tr:hover { background: #f8fafc; }
+.rank-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  margin-right: 8px;
+}
+.price-strong { font-weight: 800; color: #0f172a; white-space: nowrap; }
+.btn-table {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff !important;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+.btn-table:hover { opacity: 0.9; text-decoration: none; }
+.guides-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+.guides-label { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+.guide-chip {
+  display: inline-flex;
+  align-items: center;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.guide-chip:hover { background: #2563eb; color: #fff; text-decoration: none; }
 """.strip()
 
 APP_JS = """
@@ -384,33 +488,48 @@ class SiteBuilder:
         self.settings = settings
         self.out_dir = settings.output_dir
 
-    def build(self, articles: List[PublishedArticle]) -> Path:
+    def build(
+        self,
+        articles: List[PublishedArticle],
+        providers_map: Optional[Dict[str, Provider]] = None,
+    ) -> Path:
+        pmap = providers_map or {}
         (self.out_dir / "assets").mkdir(parents=True, exist_ok=True)
         (self.out_dir / ".nojekyll").write_text("", encoding="utf-8")
         (self.out_dir / "assets" / "style.css").write_text(STYLE_CSS, encoding="utf-8")
         (self.out_dir / "assets" / "app.js").write_text(APP_JS, encoding="utf-8")
 
+        now = datetime.now(timezone.utc)
         for lang in self.settings.languages:
             (self.out_dir / lang / "posts").mkdir(parents=True, exist_ok=True)
+            (self.out_dir / lang / "guides").mkdir(parents=True, exist_ok=True)
+            guides = build_evergreen_guides(lang, now.year, pmap)
             self._write_index(
                 articles=articles,
                 lang=lang,
                 output_file=self.out_dir / lang / "index.html",
                 is_root=False,
+                providers_map=pmap,
+                guides=guides,
             )
             for article in articles:
                 self._write_article(article, articles, lang)
+            for guide in guides:
+                self._write_guide(guide, guides, articles, lang, pmap)
             self._write_rss(articles, lang, self.out_dir / lang / "feed.xml")
 
         # Write root index.html + root feed.xml in default_lang
+        default_guides = build_evergreen_guides(self.settings.default_lang, now.year, pmap)
         self._write_index(
             articles=articles,
             lang=self.settings.default_lang,
             output_file=self.out_dir / "index.html",
             is_root=True,
+            providers_map=pmap,
+            guides=default_guides,
         )
         self._write_rss(articles, self.settings.default_lang, self.out_dir / "feed.xml")
-        self._write_sitemap(articles)
+        self._write_sitemap(articles, default_guides)
         self._write_robots()
         return self.out_dir / "index.html"
 
@@ -459,6 +578,78 @@ class SiteBuilder:
             f"</div>"
         )
 
+    def _render_top5_table(
+        self,
+        lang: str,
+        providers_map: Dict[str, Provider],
+        guides: List[Dict[str, str]],
+        guide_prefix: str,
+    ) -> str:
+        now = datetime.now(timezone.utc)
+        tui = TABLE_UI.get(lang, TABLE_UI["en"])
+        month_year = format_month_year(lang, now.year, now.month)
+        heading = tui["heading"].format(month_year=month_year)
+
+        rows_html: List[str] = []
+        for pick in TOP_5_PICKS:
+            prov = providers_map.get(pick.provider_id)
+            aff_url = prov.affiliate_url if (prov and prov.affiliate_url) else "#"
+            best_for = pick.best_for.get(lang, pick.best_for["en"])
+            price = pick.price_label.get(lang, pick.price_label["en"])
+            specs = pick.specs.get(lang, pick.specs["en"])
+            promo = pick.promo_badge.get(lang, pick.promo_badge["en"])
+            rows_html.append(
+                f"""
+          <tr>
+            <td>
+              <span class="rank-num">{pick.rank}</span>
+              <span class="provider-badge" style="background:{html.escape(pick.badge_color)}">{html.escape(pick.provider_name)}</span>
+            </td>
+            <td><strong>{html.escape(best_for)}</strong></td>
+            <td class="price-strong">{html.escape(price)}</td>
+            <td style="color:#475569;font-size:0.86rem;">{html.escape(specs)}</td>
+            <td><span class="discount-badge">{html.escape(promo)}</span></td>
+            <td><a class="btn-table" href="{html.escape(aff_url)}" target="_blank" rel="nofollow sponsored noopener">{html.escape(tui["btn"])}</a></td>
+          </tr>"""
+            )
+
+        guide_chips = "".join(
+            f'<a class="guide-chip" href="{html.escape(guide_prefix + g["slug"])}.html">→ {html.escape(g["short_label"])}</a>'
+            for g in guides
+        )
+
+        return f"""
+    <section class="top5-section">
+      <div class="top5-head">
+        <div>
+          <h2>{html.escape(heading)}</h2>
+          <p>{html.escape(tui["sub"])}</p>
+        </div>
+        <span class="verified-pill">{html.escape(tui["verified"])}</span>
+      </div>
+      <div class="table-scroll">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>{html.escape(tui["col_provider"])}</th>
+              <th>{html.escape(tui["col_best_for"])}</th>
+              <th>{html.escape(tui["col_price"])}</th>
+              <th>{html.escape(tui["col_specs"])}</th>
+              <th>{html.escape(tui["col_promo"])}</th>
+              <th>{html.escape(tui["col_action"])}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {"".join(rows_html)}
+          </tbody>
+        </table>
+      </div>
+      <div class="guides-strip">
+        <span class="guides-label">{html.escape(tui["guides_label"])}</span>
+        {guide_chips}
+      </div>
+    </section>"""
+
     def _write_index(
         self,
         *,
@@ -466,13 +657,17 @@ class SiteBuilder:
         lang: str,
         output_file: Path,
         is_root: bool,
+        providers_map: Dict[str, Provider],
+        guides: List[Dict[str, str]],
     ) -> None:
         ui = get_ui(lang)
         asset_prefix = "assets/" if is_root else "../assets/"
         post_prefix = f"{lang}/posts/" if is_root else "posts/"
+        guide_prefix = f"{lang}/guides/" if is_root else "guides/"
         home_href = "index.html"
         rss_href = f"{lang}/feed.xml" if is_root else "feed.xml"
         lang_pattern = "{lang}/index.html" if is_root else "../{lang}/index.html"
+        top5_html = self._render_top5_table(lang, providers_map, guides, guide_prefix)
 
         base_url = self.settings.site_base_url
         canonical = f"{base_url}/" if is_root else f"{base_url}/{lang}/"
@@ -555,6 +750,7 @@ class SiteBuilder:
   </section>
 
   <main class="container">
+    {top5_html}
     <div class="filters">
       <div class="pill-group">
         <button class="pill active" type="button" data-cat="all">{html.escape(ui["filter_all"])}</button>
@@ -730,7 +926,129 @@ class SiteBuilder:
             page, encoding="utf-8"
         )
 
-    def _write_sitemap(self, articles: List[PublishedArticle]) -> None:
+    def _write_guide(
+        self,
+        guide: Dict[str, str],
+        all_guides: List[Dict[str, str]],
+        articles: List[PublishedArticle],
+        lang: str,
+        providers_map: Dict[str, Provider],
+    ) -> None:
+        ui = get_ui(lang)
+        site_title = html.escape(ui["site_title"])
+        base_url = self.settings.site_base_url
+        slug = guide["slug"]
+        rel_path = f"guides/{slug}.html"
+        canonical = f"{base_url}/{lang}/{rel_path}"
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+        other_guides = "".join(
+            f'<li><a href="{html.escape(g["slug"])}.html">📚 {html.escape(g["short_label"])}</a></li>'
+            for g in all_guides
+            if g["slug"] != slug
+        )
+        latest_posts = "".join(
+            f'<li><a href="../posts/{html.escape(a.slug)}.html">⚡ [{html.escape(a.provider_name)}] {html.escape(a.get_lang(lang, self.settings.default_lang).title)}</a></li>'
+            for a in articles[:4]
+        )
+
+        json_ld = json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "inLanguage": lang,
+                "headline": guide["title"],
+                "description": guide["meta_description"],
+                "datePublished": today,
+                "dateModified": today,
+                "author": {"@type": "Organization", "name": ui["site_title"]},
+                "mainEntityOfPage": canonical,
+            },
+            ensure_ascii=False,
+        )
+
+        top_pick = TOP_5_PICKS[0]
+        top_prov = providers_map.get(top_pick.provider_id)
+        top_url = top_prov.affiliate_url if (top_prov and top_prov.affiliate_url) else "#"
+        year = datetime.now(timezone.utc).year
+
+        page = f"""<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{html.escape(guide["title"])} | {site_title}</title>
+  <meta name="description" content="{html.escape(guide["meta_description"])}">
+  <link rel="canonical" href="{html.escape(canonical)}">
+{self._render_hreflang_tags(rel_path)}
+  <meta property="og:title" content="{html.escape(guide["title"])}">
+  <meta property="og:description" content="{html.escape(guide["meta_description"])}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{html.escape(canonical)}">
+  <script type="application/ld+json">{json_ld}</script>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-copied-prefix="{html.escape(ui["copied_toast"])}">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">⚡ {site_title}</a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="../index.html">{html.escape(ui["nav_all_deals"])}</a>
+          <a href="../feed.xml">RSS</a>
+        </nav>
+        {self._render_lang_switcher(lang, f"../../{{lang}}/guides/{slug}.html")}
+      </div>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <article class="article-main">
+      <div class="breadcrumbs">
+        <a href="../index.html">{html.escape(ui["breadcrumb_home"])}</a> / {html.escape(guide["badge"])}
+      </div>
+      <div class="card-meta">
+        <span class="verified-pill">✓ {html.escape(ui["label_updated"])}: {today}</span>
+        <span class="discount-badge">{html.escape(guide["badge"])}</span>
+      </div>
+      <h1>{html.escape(guide["title"])}</h1>
+      <div class="article-body">
+        {guide["body_html"]}
+      </div>
+    </article>
+
+    <aside class="sidebar-card">
+      <h3 style="font-size:1.05rem;">🏆 #1 Budget Pick</h3>
+      <p style="font-size:0.9rem;color:#475569;"><strong>{html.escape(top_pick.provider_name)}</strong> — {html.escape(top_pick.price_label.get(lang, top_pick.price_label["en"]))}</p>
+      {self._render_coupon_box(top_pick.coupon_code, ui)}
+      <a class="btn-primary" href="{html.escape(top_url)}" target="_blank" rel="nofollow sponsored noopener">{html.escape(ui["sidebar_cta"])}</a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:6px 0;">
+      <h3 style="font-size:1.02rem;">📚 Guides</h3>
+      <ul class="related-list">{other_guides}</ul>
+      <hr style="border:none;border-top:1px solid var(--border);margin:6px 0;">
+      <h3 style="font-size:1.02rem;">{html.escape(ui["sidebar_related"])}</h3>
+      <ul class="related-list">{latest_posts}</ul>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>{site_title}</strong> © {year} · <a href="../index.html">{html.escape(ui["footer_back"])}</a></p>
+      <p style="margin-top:6px;">{html.escape(ui["footer_note"])}</p>
+    </div>
+  </footer>
+  <div id="toast" class="toast"></div>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>
+"""
+        (self.out_dir / lang / "guides" / f"{slug}.html").write_text(
+            page, encoding="utf-8"
+        )
+
+    def _write_sitemap(
+        self, articles: List[PublishedArticle], guides: List[Dict[str, str]]
+    ) -> None:
         base = self.settings.site_base_url
         today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         urls = [
@@ -740,6 +1058,11 @@ class SiteBuilder:
             urls.append(
                 f"  <url><loc>{html.escape(base)}/{lang}/</loc><lastmod>{today}</lastmod><priority>0.95</priority></url>"
             )
+            for g in guides:
+                urls.append(
+                    f"  <url><loc>{html.escape(base)}/{lang}/guides/{html.escape(g['slug'])}.html</loc>"
+                    f"<lastmod>{today}</lastmod><priority>0.95</priority></url>"
+                )
             for a in articles:
                 urls.append(
                     f"  <url><loc>{html.escape(base)}/{lang}/posts/{html.escape(a.slug)}.html</loc>"

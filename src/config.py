@@ -32,9 +32,9 @@ def _as_int(val: str | None, default: int) -> int:
 
 @dataclass
 class Settings:
-    site_name: str = "Global Hosting & VPS Deals"
+    site_name: str = "VPSPromos.com"
     site_tagline: str = "Daily verified Hosting, VPS, Cloud & Domain promo codes worldwide"
-    site_base_url: str = "https://quocdi.github.io/hosting-deals"
+    site_base_url: str = "https://vpspromos.com"
     languages: List[str] = field(default_factory=lambda: ["en", "vi", "es", "de", "ja"])
     default_lang: str = "en"
 
@@ -57,23 +57,23 @@ class Settings:
     @classmethod
     def load(cls, env_file: Path | None = None) -> "Settings":
         _load_env(env_file or (BASE_DIR / ".env"))
-        raw_langs = os.getenv("SITE_LANGUAGES", "en,vi,es,de,ja")
+        raw_langs = os.getenv("SITE_LANGUAGES", "").strip() or "en,vi,es,de,ja"
         langs = [
             x.strip().lower()
             for x in raw_langs.split(",")
             if x.strip().lower() in SUPPORTED_LANGUAGES
         ]
         if not langs:
-            langs = ["en", "vi"]
+            langs = ["en", "vi", "es", "de", "ja"]
 
         default_lang = os.getenv("DEFAULT_LANG", langs[0]).strip().lower()
         if default_lang not in langs:
             default_lang = langs[0]
 
         return cls(
-            site_name=os.getenv("SITE_NAME", cls.site_name).strip(),
-            site_tagline=os.getenv("SITE_TAGLINE", cls.site_tagline).strip(),
-            site_base_url=os.getenv("SITE_BASE_URL", cls.site_base_url).strip().rstrip("/"),
+            site_name=os.getenv("SITE_NAME", "").strip() or cls.site_name,
+            site_tagline=os.getenv("SITE_TAGLINE", "").strip() or cls.site_tagline,
+            site_base_url=(os.getenv("SITE_BASE_URL", "").strip() or cls.site_base_url).rstrip("/"),
             languages=langs,
             default_lang=default_lang,
             gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
