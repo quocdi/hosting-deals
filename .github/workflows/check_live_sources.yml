@@ -38,6 +38,7 @@ jobs:
       - name: Check live feeds without changing articles or publishing
         env:
           PYTHONUNBUFFERED: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
           MAX_SOURCE_AGE_DAYS: ${{ vars.MAX_SOURCE_AGE_DAYS || '30' }}
         run: python main.py --dry-run --count 4 --no-share
 

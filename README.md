@@ -115,4 +115,10 @@ Mở `http://localhost:8000` trên máy đang chạy. `--build-only` không vi�
 - Nếu không thấy link affiliate, chạy `--check`, kiểm tra placeholder và trạng thái bài. Nếu deploy lỗi, xem lỗi Pages/environment hoặc thay đổi nhánh; không bỏ kiểm thử để ép xuất bản.
 - Mặc định **không gửi Facebook/Telegram**. Chỉ khi chủ tài khoản chủ động cho phép và cấu hình tài khoản mới dùng cờ `--share`; workflow hiện luôn dùng `--no-share`.
 
+### Kiểm tra triển khai ngày 06/12/2026
+
+Lượt kiểm tra nguồn thực tế phát hiện nhiều đường RSS cũ trả HTML, 404, chuyển hướng lỗi hoặc bị nhà cung cấp từ chối. Đã đổi RSS Vultr sang `https://blogs.vultr.com/rss.xml`; các nguồn còn lỗi được bỏ qua và báo trong log, không chặn những nguồn đang hoạt động.
+
+Ba thông báo RackNerd mới từ LowEndBox/LowEndTalk đã được lưu ở `needs_review` với quyết định duyệt thủ công. Khi đối chiếu, [trang Black Friday](https://www.racknerd.com/BlackFriday/) đã chuyển sang [VPS Specials](https://www.racknerd.com/specials/) và [store Black Friday 2026](https://my.racknerd.com/index.php?language=english&rp=/store/black-friday-2026) ghi `0 Available`; giá trong thông báo cũ không còn khớp. Các lần quét tiếp theo giữ trạng thái này. Chỉ duyệt lại sau khi xác nhận nội dung bài, giá và tình trạng gói với nhà cung cấp.
+
 Các file chính: `src/scraper.py` thu thập; `src/seo_writer.py` tạo nội dung dựa trên nguồn; `src/storage.py` lưu/cập nhật; `src/site_builder.py` dựng web; `main.py` điều phối và duyệt bài. Kiểm thử hồi quy chạy bằng `python3 -m unittest discover -s tests -v` trước khi thay đổi quy tắc lọc, affiliate hoặc xuất bản.

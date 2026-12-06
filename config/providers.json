@@ -112,7 +112,7 @@
     "category": "VPS",
     "badge_color": "#1d4ed8",
     "feeds": [
-      "https://blogs.vultr.com/feed"
+      "https://blogs.vultr.com/rss.xml"
     ],
     "affiliate_url": "https://www.vultr.com/?ref=THAY_MA_CUA_BAN",
     "commission_note": "Thưởng $35 - $100 cho mỗi khách hàng Cloud mới (server Tokyo/SG/US/EU)",
