@@ -5,6 +5,24 @@
     <link>https://vpspromos.com/ja/</link>
     <description>世界中の人気VPS・クラウド・レンタルサーバーの最新キャンペーンを毎日自動更新。</description>
     <item>
+      <title>RackNerd AMD Ryzen NVMe VPS 特価セール：高速CPUを格安年額プランで</title>
+      <link>https://vpspromos.com/ja/posts/racknerd-amd-ryzen-nvme-vps-specials-high-speed-deals.html</link>
+      <description>RackNerdのAMD Ryzen＋NVMe搭載KVM VPS年額割引情報。更新時も同額でWordPressやn8nに最適。</description>
+      <guid>https://vpspromos.com/ja/posts/racknerd-amd-ryzen-nvme-vps-specials-high-speed-deals.html</guid>
+    </item>
+    <item>
+      <title>RackNerd cPanel共用サーバー割引：LiteSpeed・SSL無料・毎日バックアップ</title>
+      <link>https://vpspromos.com/ja/posts/racknerd-cpanel-shared-hosting-deals-litespeed-free-ssl.html</link>
+      <description>LiteSpeed・JetBackup毎日バックアップ対応のRackNerd格安cPanelホスティング最新情報。</description>
+      <guid>https://vpspromos.com/ja/posts/racknerd-cpanel-shared-hosting-deals-litespeed-free-ssl.html</guid>
+    </item>
+    <item>
+      <title>Vultr クラウドVPS：東京・大阪・シンガポール対応の高速NVMeサーバー</title>
+      <link>https://vpspromos.com/ja/posts/vultr-cloud-vps-global-locations-tokyo-singapore-promo.html</link>
+      <description>東京・大阪リージョン対応のVultr Cloud VPS。時間単位課金と高速NVMeでアプリやWordPressを60秒で起動。</description>
+      <guid>https://vpspromos.com/ja/posts/vultr-cloud-vps-global-locations-tokyo-singapore-promo.html</guid>
+    </item>
+    <item>
       <title>Cloudways マネージドクラウド割引情報：DigitalOcean・AWSを簡単運用</title>
       <link>https://vpspromos.com/ja/posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html</link>
       <description>Cloudwaysの無料トライアル＆最新割引キャンペーン。WordPress移行無料、東京・シンガポールサーバー対応。</description>
@@ -23,10 +41,16 @@
       <guid>https://vpspromos.com/ja/posts/racknerd-budget-kvm-vps-specials-coupon-win-30off.html</guid>
     </item>
     <item>
-      <title>LowEndBox Global VPS Deals: Build Resilient Infrastructure Today</title>
-      <link>https://vpspromos.com/ja/posts/lowendbox-global-vps-deals-build-resilient-infrastructure-today.html</link>
-      <description>Discover top global VPS deals on LowEndBox. Learn infrastructure resilience from Solus experts and secure your special promo discount today.</description>
-      <guid>https://vpspromos.com/ja/posts/lowendbox-global-vps-deals-build-resilient-infrastructure-today.html</guid>
+      <title>LowEndBox：インフラの耐障害性とバックアップ戦略を徹底解説！</title>
+      <link>https://vpspromos.com/ja/posts/lowendbox-let-the-resilience-ladder-backups-snapshots-dr-shared-storage-h.html</link>
+      <description>LowEndBoxで公開されたSolusプロダクトマネージャーによるインフラ耐障害性の解説記事をご紹介。バックアップからDR、HAまでのコスト対効果を詳しく学べます。</description>
+      <guid>https://vpspromos.com/ja/posts/lowendbox-let-the-resilience-ladder-backups-snapshots-dr-shared-storage-h.html</guid>
+    </item>
+    <item>
+      <title>Namecheap ドメイン＆SSL割引：.comドメインが格安＋Whois公開代行永久無料</title>
+      <link>https://vpspromos.com/ja/posts/namecheap-domain-registration-ssl-hosting-promo-deals.html</link>
+      <description>Namecheapの.comドメイン新規取得・移管セールと格安SSL情報。Whoisプライバシー保護が永久無料。</description>
+      <guid>https://vpspromos.com/ja/posts/namecheap-domain-registration-ssl-hosting-promo-deals.html</guid>
     </item>
     <item>
       <title>Hetzner Cloud 20ユーロ無料クレジット：シンガポール拠点対応の超高コスパVPS</title>
@@ -41,10 +65,22 @@
       <guid>https://vpspromos.com/ja/posts/azdigi-nvme-hosting-vps-vietnam-promo-up-to-40-off.html</guid>
     </item>
     <item>
-      <title>HostCry VPS Deal: 4GB RAM &amp; 5TB Bandwidth in Buffalo for $7.99/mo</title>
+      <title>HostCryの高性能4GB RAM VPSがバッファローで月額7.99ドル！大容量帯域付きの限定特価</title>
       <link>https://vpspromos.com/ja/posts/hostcry-vps-deal-4gb-ram-5tb-bandwidth-in-buffalo-for-7-99-mo.html</link>
-      <description>Get a powerful 4GB RAM VPS from HostCry in Buffalo, NY for just $7.99/month. Enjoy 2 CPU cores and a massive 5TB bandwidth allocation today!</description>
+      <description>HostCryのバッファロー拠点VPSがお得！RAM 4GB、2コア、大容量5TBの帯域が月額7.99ドル。2017年創業の信頼できるプロバイダによる特別な限定プランの詳細と購入手順を分かりやすく解説します。</description>
       <guid>https://vpspromos.com/ja/posts/hostcry-vps-deal-4gb-ram-5tb-bandwidth-in-buffalo-for-7-99-mo.html</guid>
+    </item>
+    <item>
+      <title>【Kinsta】セール情報: Your Black Friday campaign worked. Why aren’t customers b</title>
+      <link>https://vpspromos.com/ja/posts/kinsta-cloud-special-offer-fix-slow-woocommerce-checkouts-today.html</link>
+      <description>Kinstaの最新割引キャンペーン（注目セール）。お得にCloudを申し込む手順を解説。</description>
+      <guid>https://vpspromos.com/ja/posts/kinsta-cloud-special-offer-fix-slow-woocommerce-checkouts-today.html</guid>
+    </item>
+    <item>
+      <title>Cloudways限定特典！ブラック Fridayのサイト落ちを防ぐ最強クラウド対策</title>
+      <link>https://vpspromos.com/ja/posts/cloudways-black-friday-deal-stop-website-crashes-save-big.html</link>
+      <description>Cloudwaysの特別オファーでブラックフライデーのサイトダウンを完全阻止！サーバーの負荷対策と限定割引の適用方法を徹底解説。今すぐチェックしてセールを成功させよう。</description>
+      <guid>https://vpspromos.com/ja/posts/cloudways-black-friday-deal-stop-website-crashes-save-big.html</guid>
     </item>
   </channel>
 </rss>

@@ -5,6 +5,24 @@
     <link>https://vpspromos.com/vi/</link>
     <description>Cập nhật tự động mỗi ngày các ưu đãi Hosting, VPS, Cloud trong nước và quốc tế.</description>
     <item>
+      <title>Deal RackNerd AMD Ryzen NVMe VPS: CPU Xung Cao, Giá Năm Siêu Hời</title>
+      <link>https://vpspromos.com/vi/posts/racknerd-amd-ryzen-nvme-vps-specials-high-speed-deals.html</link>
+      <description>Săn khuyến mãi RackNerd AMD Ryzen NVMe VPS xung nhịp cao giá siêu rẻ theo năm, gia hạn giữ nguyên giá, phù hợp WordPress &amp; n8n.</description>
+      <guid>https://vpspromos.com/vi/posts/racknerd-amd-ryzen-nvme-vps-specials-high-speed-deals.html</guid>
+    </item>
+    <item>
+      <title>Khuyến Mãi RackNerd cPanel Hosting: LiteSpeed, Backup Hàng Ngày Giá Siêu Mềm</title>
+      <link>https://vpspromos.com/vi/posts/racknerd-cpanel-shared-hosting-deals-litespeed-free-ssl.html</link>
+      <description>Đăng ký RackNerd Shared Hosting dùng cPanel bản quyền, LiteSpeed Webserver, SSL miễn phí và tự động backup hàng ngày với giá cực rẻ.</description>
+      <guid>https://vpspromos.com/vi/posts/racknerd-cpanel-shared-hosting-deals-litespeed-free-ssl.html</guid>
+    </item>
+    <item>
+      <title>Ưu Đãi Vultr Cloud VPS: 32+ Vị Trí Server Toàn Cầu (Singapore &amp; Tokyo)</title>
+      <link>https://vpspromos.com/vi/posts/vultr-cloud-vps-global-locations-tokyo-singapore-promo.html</link>
+      <description>Triển khai Cloud VPS Vultr tốc độ cao tại Singapore, Tokyo, Mỹ &amp; Châu Âu, tính tiền theo giờ linh hoạt, cài WordPress/Docker 1 click.</description>
+      <guid>https://vpspromos.com/vi/posts/vultr-cloud-vps-global-locations-tokyo-singapore-promo.html</guid>
+    </item>
+    <item>
       <title>Ưu Đãi Cloudways Managed Cloud: Chạy WordPress Trên DigitalOcean &amp; AWS</title>
       <link>https://vpspromos.com/vi/posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html</link>
       <description>Nhận ưu đãi dùng thử miễn phí &amp; mã giảm giá Cloudways Managed Cloud Hosting (DigitalOcean, Vultr, AWS, GCP) tốc độ siêu nhanh.</description>
@@ -23,10 +41,16 @@
       <guid>https://vpspromos.com/vi/posts/racknerd-budget-kvm-vps-specials-coupon-win-30off.html</guid>
     </item>
     <item>
-      <title>Bí mật hạ tầng VPS từ LowEndBox &amp; LET: Giải pháp lưu trữ tối ưu</title>
-      <link>https://vpspromos.com/vi/posts/lowendbox-global-vps-deals-build-resilient-infrastructure-today.html</link>
-      <description>Khám phá chiến lược xây dựng hạ tầng VPS và giải pháp sao lưu từ chuyên gia LowEndBox &amp; LET. Nhận ngay ưu đãi đặc biệt khi đăng ký dịch vụ hôm nay.</description>
-      <guid>https://vpspromos.com/vi/posts/lowendbox-global-vps-deals-build-resilient-infrastructure-today.html</guid>
+      <title>LowEndBox VPS &amp; Cloud: Cẩm nang xây dựng hạ tầng số tối ưu chi phí</title>
+      <link>https://vpspromos.com/vi/posts/lowendbox-let-the-resilience-ladder-backups-snapshots-dr-shared-storage-h.html</link>
+      <description>Khám phá chiến lược tối ưu hóa hạ tầng VPS từ LowEndBox và WebPros. Nhận ngay ưu đãi đặc biệt khi đăng ký dịch vụ lưu trữ đám mây toàn cầu.</description>
+      <guid>https://vpspromos.com/vi/posts/lowendbox-let-the-resilience-ladder-backups-snapshots-dr-shared-storage-h.html</guid>
+    </item>
+    <item>
+      <title>Mã Giảm Giá Namecheap: Mua Tên Miền .COM, SSL &amp; Tặng Ẩn Whois Trọn Đời</title>
+      <link>https://vpspromos.com/vi/posts/namecheap-domain-registration-ssl-hosting-promo-deals.html</link>
+      <description>Cập nhật khuyến mãi mua tên miền .com, chuyển tên miền và chứng chỉ SSL giá rẻ tại Namecheap kèm miễn phí ẩn thông tin Whois trọn đời.</description>
+      <guid>https://vpspromos.com/vi/posts/namecheap-domain-registration-ssl-hosting-promo-deals.html</guid>
     </item>
     <item>
       <title>Ưu Đãi Hetzner Cloud VPS Đức: Nhận €20 Credit Miễn Phí + Server Singapore</title>
@@ -41,10 +65,22 @@
       <guid>https://vpspromos.com/vi/posts/azdigi-nvme-hosting-vps-vietnam-promo-up-to-40-off.html</guid>
     </item>
     <item>
-      <title>HostCry VPS Buffalo: RAM 4GB, Băng thông 5TB Giá Chỉ $7.99/Tháng</title>
+      <title>[LowEndBox &amp; LET] Khuyến mãi HostCry: 4GB VPS for Only $7.99/Month in Buffalo, NY!</title>
       <link>https://vpspromos.com/vi/posts/hostcry-vps-deal-4gb-ram-5tb-bandwidth-in-buffalo-for-7-99-mo.html</link>
-      <description>Săn ngay deal VPS HostCry tại Buffalo, NY cấu hình khủng RAM 4GB, 2 vCPU và băng thông 5TB chỉ $7.99/tháng. Đăng ký nhận ưu đãi giới hạn ngay hôm nay!</description>
+      <description>Cập nhật khuyến mãi LowEndBox &amp; LET (Ưu đãi hot) mới nhất. Xem hướng dẫn nhận ưu đãi VPS giá tốt nhất hôm nay.</description>
       <guid>https://vpspromos.com/vi/posts/hostcry-vps-deal-4gb-ram-5tb-bandwidth-in-buffalo-for-7-99-mo.html</guid>
+    </item>
+    <item>
+      <title>Kinsta Cloud: Tối ưu checkout Black Friday chốt đơn khủng</title>
+      <link>https://vpspromos.com/vi/posts/kinsta-cloud-special-offer-fix-slow-woocommerce-checkouts-today.html</link>
+      <description>Lưu lượng Black Friday tăng nhưng khách không mua? Khám phá cách Kinsta Cloud tối ưu hiệu năng website và WooCommerce giúp bạn chốt đơn thành công ngay.</description>
+      <guid>https://vpspromos.com/vi/posts/kinsta-cloud-special-offer-fix-slow-woocommerce-checkouts-today.html</guid>
+    </item>
+    <item>
+      <title>[Cloudways] Khuyến mãi Why Websites Crash on Black Friday, and What Actually Stops</title>
+      <link>https://vpspromos.com/vi/posts/cloudways-black-friday-deal-stop-website-crashes-save-big.html</link>
+      <description>Cập nhật khuyến mãi Cloudways (Ưu đãi hot) mới nhất. Xem hướng dẫn nhận ưu đãi Cloud giá tốt nhất hôm nay.</description>
+      <guid>https://vpspromos.com/vi/posts/cloudways-black-friday-deal-stop-website-crashes-save-big.html</guid>
     </item>
   </channel>
 </rss>
