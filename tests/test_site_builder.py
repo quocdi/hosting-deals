@@ -53,11 +53,48 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn('href="https://merchant.example.com/', page)
             self.assertNotIn('data-copy="SALE25"', page)
             self.assertNotIn('data-copy="SALE25"', home)
+            self.assertNotIn('posts/one-offer.html', home)
+            self.assertIn('No current offers are available.', home)
             self.assertIn('noindex,follow', page)
             self.assertIn('Read original source', page)
             feed = ET.fromstring((self.root / 'feed.xml').read_text())
             self.assertEqual([], feed.findall('./channel/item'))
             self.assertNotIn('one-offer.html', (self.root / 'sitemap.xml').read_text())
+
+    def test_homepage_counts_only_current_offers_and_keeps_held_urls(self):
+        self.build([
+            article(),
+            article(source_id='held', slug='held-offer', title='Unverified old price', status='needs_review'),
+            article(source_id='ended', slug='ended-offer', title='Expired promotion', status='expired'),
+        ])
+        for relative in ['index.html', 'en/index.html', 'vi/index.html']:
+            page = (self.root / relative).read_text()
+            self.assertIn('one-offer.html', page)
+            self.assertNotIn('held-offer.html', page)
+            self.assertNotIn('ended-offer.html', page)
+        self.assertIn('Showing 1 deals', (self.root / 'index.html').read_text())
+        self.assertIn('noindex,follow', (self.root / 'en/posts/held-offer.html').read_text())
+        self.assertIn('noindex,follow', (self.root / 'en/posts/ended-offer.html').read_text())
+
+    def test_verified_offer_shows_check_time_and_real_deadline_without_inventing_source_date(self):
+        self.build([article(source_published_at='', reviewed_at='2026-12-07T14:35:00+07:00',
+                            updated_at='2026-12-07T07:35:00Z', expires_at='2026-12-31T23:59:00+07:00')])
+        page = (self.root / 'en/posts/one-offer.html').read_text()
+        self.assertIn('Last checked: 2026-12-07 07:35 UTC', page)
+        self.assertIn('Offer ends: 2026-12-31 16:59 UTC', page)
+        self.assertNotIn('Source published: Not recorded', page)
+        self.assertIn('Updated: 2026-12-07', page)
+        self.assertIn('<lastmod>2026-12-07</lastmod>', (self.root / 'sitemap.xml').read_text())
+
+    def test_disabled_merchant_affiliate_is_not_reintroduced_by_optional_guides(self):
+        provider = Provider(id='racknerd', name='RackNerd', category='VPS', badge_color='#2563eb',
+                            feeds=[], affiliate_url='https://my.racknerd.com/aff.php?aff=22828')
+        provider.affiliate_enabled = False
+        self.settings.enable_editorial_guides = True
+        SiteBuilder(self.settings).build([], {'racknerd': provider})
+        self.assertEqual(provider.affiliate_url, 'https://my.racknerd.com/aff.php?aff=22828')
+        for path in self.root.rglob('*.html'):
+            self.assertNotIn('aff=22828', path.read_text(), str(path))
 
     def test_rendered_untrusted_html_urls_css_and_jsonld_cannot_execute(self):
         self.build([article(title='</script><script>alert(1)</script>',

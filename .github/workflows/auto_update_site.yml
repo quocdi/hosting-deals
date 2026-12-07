@@ -81,7 +81,8 @@ jobs:
           MAX_SOURCE_AGE_DAYS: ${{ vars.MAX_SOURCE_AGE_DAYS || '30' }}
           ENABLE_EDITORIAL_GUIDES: ${{ vars.ENABLE_EDITORIAL_GUIDES || 'false' }}
           ARTICLES_PER_RUN: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.count) || '4' }}
-          BUILD_ONLY: ${{ inputs.build_only || github.event_name == 'push' || github.event_name == 'pull_request' }}
+          # Main updates immediately refresh current offers; PR previews stay offline.
+          BUILD_ONLY: ${{ inputs.build_only || github.event_name == 'pull_request' }}
           DRY_RUN: ${{ inputs.dry_run || false }}
         shell: bash
         run: |

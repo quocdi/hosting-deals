@@ -45,7 +45,7 @@
     "category": "VPS",
     "badge_color": "#0d9488",
     "feeds": [
-      "https://www.scalahosting.com/blog/feed/"
+      "https://www.scalahosting.com/blog/wp-json/wp/v2/posts?per_page=5&_fields=id,date_gmt,modified_gmt,link,title,excerpt,content"
     ],
     "affiliate_url": "https://www.scalahosting.com/?ref=THAY_MA_CUA_BAN",
     "commission_note": "$50 - $200/đơn Cloud VPS kèm SPanel miễn phí",
@@ -87,6 +87,8 @@
       "https://blog.racknerd.com/feed/"
     ],
     "affiliate_url": "https://my.racknerd.com/aff.php?aff=22828",
+    "affiliate_enabled": false,
+    "affiliate_note": "Tạm ngừng sử dụng link trên VPSPromos chờ RackNerd xác nhận bằng văn bản rằng vpspromos.com và nội dung ưu đãi được chấp thuận. Mục 5 điều khoản hạn chế từ promo/coupon và ưu đãi tài chính trong tên miền, URL, tiêu đề và metadata: https://www.racknerd.com/affiliates-terms-of-service. Đây không phải thông báo tài khoản bị từ chối.",
     "commission_note": "VPS KVM siêu rẻ từ $11/năm (rất dễ viral & ra số lượng đơn lớn)",
     "signup_url": "https://my.racknerd.com/affiliates.php"
   },
@@ -125,7 +127,7 @@
     "category": "Cloud",
     "badge_color": "#b91c1c",
     "feeds": [
-      "https://www.hetzner.com/news/feed/"
+      "https://www.hetzner.com/blog/rss.xml"
     ],
     "affiliate_url": "https://hetzner.cloud/?ref=THAY_MA_CUA_BAN",
     "commission_note": "Cloud VPS Đức hiệu năng cao nhất châu Âu, thưởng credit Cloud €20+",
@@ -137,8 +139,12 @@
     "region": "Europe / Global",
     "category": "VPS",
     "badge_color": "#0369a1",
-    "feeds": [
-      "https://contabo.com/blog/feed/"
+    "feeds": [],
+    "disabled_feeds": [
+      {
+        "url": "https://contabo.com/blog/feed/",
+        "reason": "Tạm ngừng: nguồn trả HTTP 403 khi kiểm tra ngày 07/12/2026; chưa có nguồn công khai thay thế được xác minh."
+      }
     ],
     "affiliate_url": "https://www.contabo.com/?ref=THAY_MA_CUA_BAN",
     "commission_note": "VPS cấu hình RAM/NVMe cực lớn giá rẻ tại Đức, Mỹ, Singapore (CJ Affiliate)",
@@ -151,7 +157,7 @@
     "category": "Hosting",
     "badge_color": "#0891b2",
     "feeds": [
-      "https://blog.hawkhost.com/feed/"
+      "https://www.hawkhost.com/blog/index.xml"
     ],
     "affiliate_url": "https://my.hawkhost.com/aff.php?aff=THAY_MA_CUA_BAN",
     "commission_note": "Hoa hồng 40%, cụm server Singapore & Hong Kong cực nhanh về châu Á",
@@ -163,8 +169,12 @@
     "region": "Global",
     "category": "Tên miền",
     "badge_color": "#dc2626",
-    "feeds": [
-      "https://www.namecheap.com/blog/feed/"
+    "feeds": [],
+    "disabled_feeds": [
+      {
+        "url": "https://www.namecheap.com/blog/feed/",
+        "reason": "Tạm ngừng: RSS và REST công khai trả HTTP 403. Coupon dùng để nhận hoa hồng phải do chương trình Namecheap trên Impact đã được duyệt cấp; chưa có nguồn offer hợp lệ được cấu hình (07/12/2026)."
+      }
     ],
     "affiliate_url": "https://www.namecheap.com/?aff=THAY_MA_CUA_BAN",
     "commission_note": "Hoa hồng 20% - 35% Tên miền, SSL, Shared Hosting (Impact/CJ)",
@@ -176,9 +186,16 @@
     "region": "Vietnam",
     "category": "Hosting",
     "badge_color": "#1e40af",
-    "feeds": [
-      "https://azdigi.com/blog/tin-tuc/khuyen-mai/feed/",
-      "https://azdigi.com/blog/feed/"
+    "feeds": [],
+    "disabled_feeds": [
+      {
+        "url": "https://azdigi.com/blog/tin-tuc/khuyen-mai/feed/",
+        "reason": "Tạm ngừng: đường RSS cũ trả 404. Website mới dùng trang HTML https://azdigi.com/blog/category/khuyen-mai; cần adapter riêng trước khi bật lại (07/12/2026)."
+      },
+      {
+        "url": "https://azdigi.com/blog/feed/",
+        "reason": "Tạm ngừng: RSS cũ chuyển sang nội dung HTML của website mới. Chưa xác minh được RSS/REST thay thế; cần adapter cho https://azdigi.com/blog/category/khuyen-mai (07/12/2026)."
+      }
     ],
     "affiliate_url": "https://my.azdigi.com/aff.php?aff=THAY_MA_CUA_BAN",
     "commission_note": "Hoa hồng 10% - 30% trọn đời, thanh toán thẳng ngân hàng VN",
@@ -190,9 +207,16 @@
     "region": "Vietnam",
     "category": "Hosting",
     "badge_color": "#0284c7",
-    "feeds": [
-      "https://vietnix.vn/khuyen-mai/feed/",
-      "https://vietnix.vn/feed/"
+    "feeds": [],
+    "disabled_feeds": [
+      {
+        "url": "https://vietnix.vn/khuyen-mai/feed/",
+        "reason": "Tạm ngừng do vòng lặp chuyển hướng; trang công khai của Vietnix cũng trả HTTP 307 trỏ lại chính URL đang gọi. Chưa có nguồn thay thế được kiểm chứng (07/12/2026)."
+      },
+      {
+        "url": "https://vietnix.vn/feed/",
+        "reason": "Tạm ngừng do vòng lặp chuyển hướng; trang công khai của Vietnix cũng trả HTTP 307 trỏ lại chính URL đang gọi. Chưa có nguồn thay thế được kiểm chứng (07/12/2026)."
+      }
     ],
     "affiliate_url": "https://portal.vietnix.vn/aff.php?aff=THAY_MA_CUA_BAN",
     "commission_note": "Hoa hồng 20% - 30%, Hosting NVMe chống DDoS hàng đầu VN",
@@ -208,7 +232,16 @@
       "https://tino.vn/blog/wp-json/wp/v2/posts?categories=5384&per_page=5&_fields=id,date_gmt,modified_gmt,link,title,excerpt,content"
     ],
     "affiliate_url": "https://tino.vn/?affid=16082",
+    "affiliate_enabled": true,
+    "offer_pages": [
+      "https://tino.vn/hosting-gia-re",
+      "https://tino.vn/vps-gia-re"
+    ],
     "commission_note": "Dashboard: 30% hoa hồng trực tiếp; có hoa hồng gia hạn cho giao dịch đủ điều kiện.",
-    "signup_url": "https://tino.vn/partner"
+    "signup_url": "https://tino.vn/partner",
+    "affiliate_landing_urls": {
+      "https://tino.vn/hosting-gia-re": "https://tino.vn/hosting-gia-re?affid=16082",
+      "https://tino.vn/vps-gia-re": "https://tino.vn/vps-gia-re?affid=16082"
+    }
   }
 ]

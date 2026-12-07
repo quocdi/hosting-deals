@@ -36,7 +36,7 @@ class MarkupInspector(HTMLParser):
 
 
 class WriterTests(unittest.TestCase):
-    def test_publication_never_calls_ai_even_when_key_is_configured(self):
+    def test_feed_drafts_need_verification_and_never_call_ai_even_with_a_key(self):
         writer = SeoArticleWriter(Settings(gemini_api_key="secret-do-not-use"))
         with patch("src.seo_writer.http_post", side_effect=AssertionError("No paid network call")) as post:
             article = writer.write(candidate(), set())
@@ -45,6 +45,8 @@ class WriterTests(unittest.TestCase):
         self.assertEqual(article.coupon_code, "Save50")
         self.assertEqual(article.discount_label, "up to 50% off")
         self.assertEqual(article.provider_id, "example")
+        self.assertEqual((article.status, article.review_reason), ("needs_review", "unverified_source"))
+        self.assertEqual(article.reviewed_at, "")
 
     def test_missing_terms_are_unknown_not_automatically_applied(self):
         article = SeoArticleWriter(Settings()).write(

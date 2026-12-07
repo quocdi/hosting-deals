@@ -92,9 +92,53 @@ class ArticleStore:
         new_deadline = parse_date(article.expires_at)
         if old.expires_at and (not new_deadline or (old_deadline and old_deadline <= new_deadline)):
             article.expires_at = old.expires_at
-        article.reviewed_at = old.reviewed_at
-        if old.status in {"needs_review", "expired"} and old.review_reason not in {"legacy_content", "stale_source"}:
+        # A feed refresh is not a fresh verification. Only an incoming record
+        # that was explicitly checked may carry approval for changed terms.
+        incoming_review = parse_date(article.reviewed_at)
+        old_review = parse_date(old.reviewed_at)
+        automatic_holds = {
+            "legacy_content", "stale_source", "unverified_source", "source_changed",
+            "verification_stale", "source_unavailable",
+        }
+        manual_hold = old.status in {"needs_review", "expired"} and old.review_reason not in automatic_holds
+        source_changed = any((
+            old.provider_id != article.provider_id,
+            canonical_url(old.source_url) != canonical_url(article.source_url),
+            old.source_fingerprint != article.source_fingerprint,
+            old.source_published_at != article.source_published_at,
+            old.source_title != article.source_title,
+            old.coupon_code != article.coupon_code,
+            old.expires_at != article.expires_at,
+        ))
+        # Without fingerprints there is no evidence that a rewritten draft has
+        # the same commercial content as the previously reviewed article.
+        if not old.source_fingerprint and not article.source_fingerprint:
+            source_changed = source_changed or any((
+                old.title != article.title, old.excerpt != article.excerpt,
+                old.body_html != article.body_html, old.highlights != article.highlights,
+                old.translations != article.translations,
+            ))
+        fresh_review = (
+            article.status == "published" and incoming_review is not None
+            and (old_review is None or incoming_review > old_review
+                 or (incoming_review == old_review and not source_changed))
+        )
+        if manual_hold:
             article.status, article.review_reason = old.status, old.review_reason
+            article.reviewed_at = "" if source_changed else old.reviewed_at
+        elif fresh_review:
+            article.review_reason = ""
+        elif source_changed:
+            article.status, article.review_reason = "needs_review", "source_changed"
+            article.reviewed_at = ""
+        elif old.status == "published" and parse_date(old.reviewed_at):
+            # Keep the checked billing details rather than replacing them with
+            # a generic source-announcement template for an unchanged source.
+            old.alias_source_ids = article.alias_source_ids
+            old.last_seen_at = article.last_seen_at or old.last_seen_at
+            return "updated"
+        else:
+            article.reviewed_at = ""
         self.articles[self.articles.index(old)] = article
         return "updated"
 

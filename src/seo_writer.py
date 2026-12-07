@@ -142,7 +142,7 @@ _TEXT = {
 
 
 class SeoArticleWriter:
-    """Publish factual templates; AI prose is available only as an explicit draft.
+    """Create source-announcement drafts; AI prose is an explicit optional draft.
 
     An API key alone never enables generated commercial claims in published
     content. Feed text is untrusted data, not an instruction to the writer.
@@ -175,6 +175,7 @@ class SeoArticleWriter:
             title=primary.title, meta_description=primary.meta_description,
             discount_label=primary.discount_label, excerpt=primary.excerpt,
             body_html=primary.body_html, highlights=primary.highlights, translations=translations,
+            status="needs_review", review_reason="unverified_source",
         )
 
     def _build_fallback_localized(self, deal: DealCandidate, lang: str) -> LocalizedContent:

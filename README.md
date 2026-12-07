@@ -1,15 +1,19 @@
 # VPSPromos — bot thu thập ưu đãi Hosting/VPS
 
-Bot Python chạy theo lịch GitHub Actions, đọc RSS/Atom và nguồn WordPress JSON trong `config/providers.json`, nhận diện nhà cung cấp, cập nhật bài trong `data/articles.json` và dựng website tĩnh vào `docs/`. Không cần PHP, MySQL hoặc khóa AI cho quy trình tự động hiện tại.
+Bot Python chạy theo lịch GitHub Actions, đọc RSS/Atom, nguồn WordPress JSON và các trang sản phẩm Tino được cấu hình trong `config/providers.json`, nhận diện nhà cung cấp, cập nhật bài trong `data/articles.json` và dựng website tĩnh vào `docs/`. Không cần PHP, MySQL hoặc khóa AI cho quy trình tự động hiện tại.
 
 ## Bot đang làm gì?
 
 - Lọc bài có thông tin ưu đãi, bỏ bài hướng dẫn chỉ nhắc đến Black Friday, coupon hoặc website bị chậm.
+- Bài mới lấy từ RSS/Atom hoặc WordPress JSON được giữ ở trạng thái `needs_review` để kiểm tra giá, điều kiện và hạn dùng trước khi xuất bản. Đọc được feed không đồng nghĩa ưu đãi trong đó còn hiệu lực.
 - Với nguồn tổng hợp LowEndBox/LowEndTalk, chỉ nhận bài xác định được đúng một nhà cung cấp đã cấu hình. Không dùng link RackNerd cho bài của nhà cung cấp khác.
 - Giữ dấu vết nguồn, ngày nguồn đăng và nội dung nguồn đã quan sát. Bài nguồn thay đổi sẽ cập nhật bản đã lưu, giữ URL bài trên VPSPromos.
 - Chống trùng theo mã nguồn và URL nguồn đã chuẩn hóa. Nội dung lấy từ nhiều URL khác nhau vẫn có thể cần biên tập để gộp.
 - Tạo bài ngắn dựa trên thông tin nguồn; giữ tiêu đề gốc, dịch phần hướng dẫn giao diện sang Anh, Việt, Tây Ban Nha, Đức và Nhật. Không tự suy ra giá gia hạn, độ tin cậy, hiệu năng hoặc mã giảm giá.
 - Hiển thị trạng thái cần kiểm tra/hết hạn và ngừng nút mua cho bài không còn ở trạng thái xuất bản. Giữ bài cũ để không làm mất lịch sử và liên kết.
+- Với hai trang sản phẩm Tino đã cấu hình, bộ thu thập đọc các trường giá, cấu hình và kỳ thanh toán theo quy tắc xác định, rồi làm mới hai bài sản phẩm trong mỗi lượt săn. Nếu không lấy được trang hoặc không xác định được các trường bắt buộc, bài tương ứng chuyển sang chờ kiểm tra và dừng nút mua affiliate.
+
+Bài sản phẩm Tino hiển thị đủ số tiền trả trước và kỳ thanh toán. Giá quy đổi theo tháng của gói trả trước nhiều năm không được ghi thành giá thanh toán hàng tháng. Những gói không công bố ngày kết thúc không được tự gán ngày hết hạn, mã giảm giá hoặc nhãn sale có thời hạn.
 
 Một thông báo nguồn không bảo đảm giá, hàng còn lại hoặc coupon còn dùng được lúc thanh toán. Bot hiện chưa kiểm thử giỏ hàng, đo lượt bấm hay nhận dữ liệu chuyển đổi. Hoa hồng và đơn hợp lệ phải xem trong dashboard affiliate của từng nhà cung cấp.
 
@@ -23,25 +27,52 @@ python3 main.py --check
 python3 main.py --dry-run --count 4
 ```
 
-`--check` chỉ đọc cấu hình và dữ liệu, không kết nối mạng. `--dry-run` vẫn đọc nguồn RSS nhưng không lưu bài, dựng lại web hay chia sẻ mạng xã hội. Các bài kiểm thử dùng dữ liệu mô phỏng; kết quả kiểm thử không đồng nghĩa mọi nguồn RSS đang truy cập được hoặc ưu đãi đã được xác minh tại trang thanh toán.
+`--check` chỉ đọc cấu hình và dữ liệu, không kết nối mạng. `--dry-run` vẫn đọc các nguồn đã bật nhưng không lưu bài, dựng lại web hay chia sẻ mạng xã hội. Các bài kiểm thử dùng dữ liệu mô phỏng; kết quả kiểm thử không đồng nghĩa mọi nguồn đang truy cập được hoặc ưu đãi đã được xác minh tại trang thanh toán.
 
 Muốn thử cấu hình riêng trên máy, sao chép `.env.example` thành `.env`. Không commit `.env`, khóa API hoặc token tài khoản.
 
 ### Tình trạng affiliate trong cấu hình bàn giao
 
-Tại thời điểm 06/12/2026, cấu hình có **15 nhà cung cấp và một nguồn tổng hợp**. Đã điền link RackNerd (`22828`) và link Tino (`16082`); **13 nhà cung cấp còn lại vẫn có `THAY_MA_CUA_BAN`**. Chạy `--check` để xem tình trạng thực tế sau mỗi lần chỉnh sửa.
+Tại thời điểm cập nhật 07/12/2026, cấu hình có **15 nhà cung cấp và một nguồn tổng hợp**. Đã điền hai mã thật: RackNerd (`22828`) và Tino (`16082`); **13 nhà cung cấp còn lại vẫn có `THAY_MA_CUA_BAN`**. Trong hai cấu hình này, **chỉ Tino được bật để tạo nội dung mới có link affiliate**. Chạy `--check` để xem tình trạng thực tế sau mỗi lần chỉnh sửa.
 
-Tino đã hiển thị trạng thái affiliate **Đang hoạt động** và cấp chính xác link `https://tino.vn/?affid=16082` trong dashboard. Bot dùng link này cho bài của Tino đủ điều kiện xuất bản; không gán cho nhà cung cấp khác hoặc tự duyệt các bài đang chờ kiểm tra. Tino đã chuyển các URL RSS cũ sang trang HTML, nên nguồn Tino được cập nhật sang API WordPress công khai của danh mục Khuyến Mãi. Ngày đăng gốc quyết định độ mới; ngày sửa bài không làm ưu đãi hết hạn thành ưu đãi mới. Các thời hạn kết thúc rõ ràng được kiểm tra trước khi nhận bài. Không có bài Tino còn hiệu lực trong nguồn tại lần kiểm tra này; Black Friday kết thúc lúc 23:59 ngày 05/12/2026.
+Tino đã hiển thị trạng thái affiliate **Đang hoạt động** và cấp link `https://tino.vn/?affid=16082` trong dashboard. `affiliate_enabled` của Tino là `true`. Hai link đích do dashboard cấp cũng đã được điền trong `affiliate_landing_urls`: `https://tino.vn/hosting-gia-re?affid=16082` và `https://tino.vn/vps-gia-re?affid=16082`. Bot chỉ dùng link do Tino cấp cho nội dung đúng nhà cung cấp và đủ điều kiện xuất bản. Nguồn khuyến mãi Tino dùng API WordPress công khai; ngày đăng gốc quyết định độ mới, ngày sửa bài không làm ưu đãi hết hạn thành ưu đãi mới. Black Friday kết thúc lúc 23:59 ngày 05/12/2026 nên vẫn bị loại.
+
+Hai trang trong `offer_pages` là `https://tino.vn/hosting-gia-re` và `https://tino.vn/vps-gia-re`. Chúng cung cấp dữ liệu cho hai bài sản phẩm có giá, cấu hình và kỳ trả trước rõ ràng, được kiểm tra lại trong mỗi lượt săn. Đây là nguồn riêng với các bài khuyến mãi WordPress đang chờ duyệt; thêm nguồn sản phẩm không tự duyệt lại bài cũ.
+
+Link RackNerd `https://my.racknerd.com/aff.php?aff=22828` được giữ nguyên, nhưng `affiliate_enabled` là `false`. [Mục 5 điều khoản RackNerd](https://www.racknerd.com/affiliates-terms-of-service) hạn chế cách dùng từ “promo”, “coupon” và ưu đãi tài chính trong URL, tiêu đề, metadata và nội dung thu hút truy cập. Cần RackNerd xác nhận bằng văn bản rằng cách quảng bá trên **vpspromos.com** được chấp thuận trước khi bật lại. Trạng thái này là giới hạn sử dụng link trong bot, **không phải kết luận tài khoản đã bị RackNerd từ chối**.
 
 Thông tin nhận tiền và xác minh danh tính được quản lý trong tài khoản nhà cung cấp, không lưu trong repository.
 
 1. Đăng ký chương trình affiliate của nhà cung cấp và xác nhận tài khoản/website được chấp thuận.
 2. Sao chép **nguyên link theo dõi được cấp trong dashboard đã duyệt** vào `affiliate_url` của đúng nhà cung cấp. Không đoán tên tham số hoặc chỉ thay một mã vào URL mẫu khi chưa kiểm tra định dạng.
-3. Kiểm tra lại `python3 main.py --check` và dựng thử website. Link còn là placeholder sẽ không được dùng làm liên kết kiếm hoa hồng.
+3. Chỉ bật `affiliate_enabled` sau khi kiểm tra điều kiện sử dụng cho website. Kiểm tra lại `python3 main.py --check` và dựng thử website. Link còn là placeholder hoặc bị tắt không được dùng làm nút kiếm hoa hồng.
 
-`affiliate_configured` chỉ có nghĩa URL hợp lệ về cấu trúc và không còn placeholder; **không xác nhận chương trình đã duyệt website hoặc giao dịch đủ điều kiện nhận hoa hồng**. LowEndBox/LowEndTalk là nguồn tìm bài, nên `affiliate_url` của nguồn này để trống.
+Một URL hợp lệ về cấu trúc và không còn placeholder **không xác nhận chương trình đã duyệt website hoặc giao dịch đủ điều kiện nhận hoa hồng**. Cần phân biệt mã đã cấu hình với quyền sử dụng link đang được bật. LowEndBox/LowEndTalk là nguồn tìm bài, nên `affiliate_url` của nguồn này để trống.
 
-Đối với RackNerd, hãy kiểm tra riêng [điều khoản affiliate chính thức](https://www.racknerd.com/affiliates-terms-of-service), đặc biệt quy định về tên miền, tiêu đề/metadata và nội dung dùng từ “promo”, “coupon” hoặc ưu đãi tài chính. Mã nguồn này không xác nhận vpspromos.com đã được RackNerd chấp thuận. Các `commission_note` cũ trong cấu hình chỉ là ghi chú cần kiểm tra lại, không phải mức hoa hồng đã được bot xác minh.
+Các `commission_note` cũ trong cấu hình chỉ là ghi chú cần kiểm tra lại, không phải mức hoa hồng đã được bot xác minh. Riêng coupon Namecheap phải lấy từ chương trình affiliate đã được duyệt trên Impact; nguồn blog công khai không thay thế các offer được chương trình cấp.
+
+### Nguồn được sửa và nguồn tạm ngừng ngày 07/12/2026
+
+Đã kiểm tra HTTP và định dạng dữ liệu của ba nguồn thay thế sau:
+
+| Nhà cung cấp | Nguồn đang cấu hình | Kết quả kiểm tra nguồn |
+| --- | --- | --- |
+| HawkHost | `https://www.hawkhost.com/blog/index.xml` | RSS được nút RSS trên blog chính thức công bố; HTTP 200 và XML hợp lệ. |
+| Hetzner | `https://www.hetzner.com/blog/rss.xml` | RSS được thẻ `rel="alternate"` trên blog công bố; HTTP 200 và XML hợp lệ. |
+| ScalaHosting | `https://www.scalahosting.com/blog/wp-json/wp/v2/posts?per_page=5&_fields=id,date_gmt,modified_gmt,link,title,excerpt,content` | REST API được blog công bố; HTTP 200 và mảng bài WordPress JSON hợp lệ. |
+
+Đây là nguồn phát hiện bài, không phải cam kết mọi mục đều là deal. Các bài kỹ thuật, thông báo thông thường và chương trình cũ vẫn phải qua bộ lọc và bước duyệt.
+
+**Sáu URL không dùng được đã chuyển từ `feeds` sang `disabled_feeds`**, mỗi URL kèm `reason`. Nhà cung cấp và cấu hình affiliate vẫn được giữ lại. Các URL tạm ngừng không được tính là nguồn thu thập thành công:
+
+| Nhà cung cấp | Số URL tạm ngừng | Lý do và việc còn cần làm |
+| --- | ---: | --- |
+| Contabo | 1 | HTTP 403; chưa có nguồn công khai thay thế được kiểm chứng. |
+| Namecheap | 1 | RSS và REST công khai trả HTTP 403; cần nguồn offer/coupon được chương trình Impact đã duyệt cấp. |
+| AZDIGI | 2 | RSS cũ trả 404 hoặc HTML; website mới dùng trang `https://azdigi.com/blog/category/khuyen-mai`, cần adapter riêng để lấy ngày và điều kiện từng bài. |
+| Vietnix | 2 | Vòng lặp chuyển hướng; trang công khai trả HTTP 307 về chính URL đang gọi, chưa có nguồn thay thế hoạt động. |
+
+Tạm ngừng nguồn là ghi nhận giới hạn hiện tại, không có nghĩa lỗi phía nhà cung cấp đã được sửa. Chỉ chuyển URL về `feeds` sau khi kiểm tra định dạng, nội dung và khả năng truy cập thực tế. Bản ghi này mô tả thay đổi cấu hình và kiểm tra nguồn; kết quả CI và triển khai được kiểm tra riêng trong Actions.
 
 ## Chạy trên GitHub Actions
 
@@ -50,21 +81,21 @@ Workflow nằm tại `.github/workflows/auto_update_site.yml`, tên **Update VPS
 1. Kiểm tra thay đổi trong pull request và chạy kiểm thử trước khi merge. Workflow của pull request chỉ kiểm thử/dựng bản xem trước, không ghi dữ liệu vào nhánh chính hoặc xuất bản web.
 2. Trong repository, vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**. Kiểm tra tên miền `vpspromos.com`, DNS/HTTPS và quy tắc environment `github-pages` cho phép nhánh chính triển khai.
 3. Kiểm tra quyền Actions của repository cho phép workflow thực hiện những quyền khai báo. Job đọc nguồn chỉ có quyền đọc; job lưu kết quả có `contents: write`; job triển khai có `pages: write` và `id-token: write`. Không cần thêm personal access token.
-4. Vào **Actions → Update VPSPromos website → Run workflow**. Lần đầu giữ **`dry_run = true`** để xem log. Sau khi cấu hình nguồn, affiliate và Pages đã sẵn sàng, chạy lại với `dry_run = false` để lưu và xuất bản.
+4. Khi cần chạy thủ công, vào **Actions → Update VPSPromos website → Run workflow**. Giữ **`dry_run = true`** để xem log; chọn `dry_run = false` để lưu và xuất bản. Thay đổi được merge vào `main` và các lượt chạy theo lịch tự thực hiện lượt săn, không cần bấm chạy thủ công.
 
 | Tùy chọn chạy thủ công | Tác dụng |
 | --- | --- |
 | `count` | Số bài **mới** tối đa, từ 0 đến 50; mặc định workflow là 4. Bài đã có vẫn có thể được cập nhật. |
-| `build_only` | Dựng web từ dữ liệu đã lưu, không lấy RSS và không gọi AI. |
+| `build_only` | Dựng web từ dữ liệu đã lưu, không đọc nguồn mới và không gọi AI. |
 | `dry_run` | Chỉ chạy thử, không commit hoặc triển khai web; mặc định chạy thủ công là `true`. |
 
 Lịch tự động là `17 */6 * * *` theo UTC, tương ứng **01:17, 07:17, 13:17, 19:17 giờ Việt Nam**. Đây là lịch dự kiến; GitHub có thể chạy trễ hoặc bỏ lượt khi hệ thống quá tải. Lịch chạy từ nhánh mặc định; pull request chưa merge chưa thay thế bot đang chạy.
 
-Khi thay code/cấu hình trên `main`, workflow kiểm thử rồi dựng lại web từ dữ liệu hiện có. Khi chạy theo lịch hoặc chạy thủ công ở chế độ săn deal, bot mới đọc các nguồn. Nếu tất cả nguồn lỗi, bot dừng trước khi ghi dữ liệu hoặc triển khai; nếu một số nguồn lỗi, các nguồn còn lại vẫn được xử lý và log cho biết tình trạng từng lượt. Workflow từ chối ghi đè khi nhánh đã có commit mới trong lúc nó đang chạy; hãy chạy lại từ commit mới.
+Khi thay code, cấu hình hoặc dữ liệu bài trên `main`, workflow kiểm thử rồi đọc lại các nguồn đã bật, cập nhật dữ liệu và triển khai website. Pull request chỉ dựng bản xem trước; workflow **Check live deal sources** kiểm tra nguồn thật với quyền chỉ đọc và không xuất bản. Lịch sáu giờ và lần chạy thủ công ở chế độ săn cũng dùng cùng bộ thu thập. Hai bài Tino chỉ được cập nhật/xuất bản khi kiểm tra trang sản phẩm thành công; bài có lỗi tải hoặc phân tích được giữ để kiểm tra. Nếu toàn bộ RSS lỗi nhưng có trang sản phẩm được cấu hình, bot vẫn lưu và triển khai kết quả kiểm tra cùng trạng thái tạm giữ để ngừng quảng bá dữ liệu cũ; lỗi được ghi trong báo cáo. Nếu không có cả nguồn sản phẩm lẫn bài sản phẩm từng được xác minh, và toàn bộ RSS lỗi, bot dừng trước khi ghi. Bài sản phẩm cũ vẫn được hạ trạng thái khi quá 48 giờ, kể cả sau khi nguồn đã bị gỡ khỏi cấu hình. Workflow từ chối ghi đè khi nhánh đã có commit mới trong lúc nó đang chạy; hãy chạy lại từ commit mới.
 
 Sau khi chạy thật, kiểm tra đủ các job **build → save-state → deploy**. Job `build` thành công riêng lẻ chưa có nghĩa website đã cập nhật. Không dựa vào commit do `GITHUB_TOKEN` tạo để kích hoạt một workflow Pages khác; workflow này triển khai artifact trực tiếp.
 
-Workflow **Check live deal sources** kiểm tra nguồn thực tế trên GitHub runner khi thay cấu hình hoặc mã thu thập; cũng có thể chạy thủ công. Lượt kiểm tra này dùng `--dry-run --count 4 --no-share`, chỉ có quyền đọc repository và không nhận secret. Log cho biết nguồn nào truy cập được và số bài dự kiến tạo/cập nhật; kết quả không thay thế một lượt xuất bản theo lịch.
+Workflow **Check live deal sources** kiểm tra nguồn thực tế trên GitHub runner trong pull request và trên `main` khi thay cấu hình hoặc mã thu thập; cũng có thể chạy thủ công. Kiểm tra này chỉ đạt khi tất cả trang sản phẩm được cấu hình đều đọc và xác minh thành công, cùng ít nhất một nguồn tin hoạt động. Lượt kiểm tra này dùng `--dry-run --count 4 --no-share`, chỉ có quyền đọc repository và không nhận secret. Log cho biết nguồn nào truy cập được và số bài dự kiến tạo/cập nhật; kết quả không thay thế một lượt xuất bản theo lịch.
 
 ### Biến cấu hình
 
@@ -82,7 +113,9 @@ Tài liệu thao tác: [workflow Pages tùy chỉnh](https://docs.github.com/en/
 
 ## Duyệt bài và quản lý hết hạn
 
-Dữ liệu cũ được giữ nguyên để xem lại nhưng có thể được đánh dấu **`needs_review`** vì chưa có bằng chứng nguồn hoặc lần duyệt. Bài quá 30 ngày theo ngày nguồn/lần duyệt cũng chuyển sang `needs_review`, **không tự kết luận hết hạn**. Chỉ `expires_at` đã biết hoặc thao tác của người quản trị mới đánh dấu `expired`.
+Dữ liệu cũ được giữ nguyên để xem lại nhưng có thể được đánh dấu **`needs_review`** vì chưa có bằng chứng nguồn hoặc lần duyệt. Bài mới từ RSS/Atom và WordPress JSON cũng vào hàng chờ này. Bài quá 30 ngày theo ngày nguồn/lần duyệt chuyển sang `needs_review`, **không tự kết luận hết hạn**. Chỉ `expires_at` đã biết hoặc thao tác của người quản trị mới đánh dấu `expired`.
+
+Hai bài sản phẩm Tino được bộ thu thập cấu trúc kiểm tra trong mỗi lượt săn: chỉ xuất bản khi đọc và xác minh được các trường bắt buộc. Nút mua affiliate chỉ bật khi link đã cấu hình và chương trình được bật. Lỗi tải trang hoặc lỗi phân tích khiến bài bị giữ để kiểm tra; bot không tiếp tục quảng bá giá cũ như vừa được xác minh. Kỳ trả trước và tổng tiền phải được hiển thị cùng giá quy đổi theo tháng. Không đặt hạn giả cho gói sản phẩm không công bố thời điểm kết thúc. Mỗi lần dựng web cũng kiểm tra lần xác minh gần nhất: bài sản phẩm chưa được kiểm tra lại trong 48 giờ sẽ bị giữ với lý do `verification_stale`; đây không phải hạn kết thúc của ưu đãi.
 
 Lấy `slug` từ `data/articles.json` hoặc URL bài viết. Sau khi mở nguồn và xác nhận các điều kiện, dùng:
 
@@ -114,9 +147,9 @@ Mở `http://localhost:8000` trên máy đang chạy. `--build-only` không vi�
 
 ## Theo dõi vận hành
 
-- Xem log Actions và báo cáo `data/run_status.json` khi chạy thật bằng CLI: số nguồn thành công, bài mới, bài cập nhật, bài cần duyệt và bài hết hạn. File báo cáo lượt chạy không chứa doanh thu affiliate.
+- Xem log Actions và báo cáo `data/run_status.json` khi chạy thật bằng CLI: số nguồn thành công, bài mới, bài cập nhật, bài cần duyệt và bài hết hạn. Đối chiếu thêm `disabled_feeds` để biết nguồn nào đã tạm ngừng và lý do; chúng không phải nguồn đã đọc thành công. File báo cáo lượt chạy không chứa doanh thu affiliate.
 - Nếu không có bài mới, xem nguồn có bài ưu đãi đủ điều kiện trong 30 ngày gần nhất hay không. Không bổ sung bài giả để đủ chỉ tiêu `count`.
-- Nếu không thấy link affiliate, chạy `--check`, kiểm tra placeholder và trạng thái bài. Nếu deploy lỗi, xem lỗi Pages/environment hoặc thay đổi nhánh; không bỏ kiểm thử để ép xuất bản.
+- Nếu không thấy link affiliate, chạy `--check`, kiểm tra placeholder, `affiliate_enabled` và trạng thái bài. Nếu deploy lỗi, xem lỗi Pages/environment hoặc thay đổi nhánh; không bỏ kiểm thử để ép xuất bản.
 - Mặc định **không gửi Facebook/Telegram**. Chỉ khi chủ tài khoản chủ động cho phép và cấu hình tài khoản mới dùng cờ `--share`; workflow hiện luôn dùng `--no-share`.
 
 ### Kiểm tra triển khai ngày 06/12/2026
