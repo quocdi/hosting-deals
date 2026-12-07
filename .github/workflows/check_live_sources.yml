@@ -6,9 +6,13 @@ on:
     paths:
       - ".github/workflows/check_live_sources.yml"
       - "config/providers.json"
-      - "src/http_client.py"
-      - "src/scraper.py"
-      - "src/seo_writer.py"
+      - "src/**"
+      - "main.py"
+  pull_request:
+    paths:
+      - ".github/workflows/check_live_sources.yml"
+      - "config/providers.json"
+      - "src/**"
       - "main.py"
   workflow_dispatch:
 
@@ -17,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: vpspromos-live-source-check
+  group: vpspromos-live-source-check-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
   cancel-in-progress: true
 
 jobs:
@@ -40,7 +44,31 @@ jobs:
           PYTHONUNBUFFERED: "1"
           PYTHONDONTWRITEBYTECODE: "1"
           MAX_SOURCE_AGE_DAYS: ${{ vars.MAX_SOURCE_AGE_DAYS || '30' }}
-        run: python main.py --dry-run --count 4 --no-share
+        shell: bash
+        run: |
+          set -euo pipefail
+          python main.py --dry-run --count 4 --no-share | tee "$RUNNER_TEMP/vpspromos-source-check.log"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          output = (Path(os.environ["RUNNER_TEMP"]) / "vpspromos-source-check.log").read_text(encoding="utf-8")
+          # The final top-level JSON object is main's dry-run report; log lines precede it.
+          start = output.rfind("\n{")
+          report = json.loads(output[start + 1:] if start >= 0 else output)
+          providers = json.loads(Path("config/providers.json").read_text(encoding="utf-8"))
+          expected = len({url for p in providers if p["id"] == "tinohost" for url in p.get("offer_pages", [])})
+          official = report.get("official_offers", {})
+          if expected and not (official.get("pages_total") == expected
+                               and official.get("pages_ok") == expected
+                               and official.get("pages_failed") == 0
+                               and official.get("offers") == expected):
+              raise SystemExit("Official offer verification failed; do not approve new offer publication.")
+          feeds = report.get("feeds", {})
+          if feeds.get("feeds_total") and not feeds.get("feeds_ok"):
+              raise SystemExit("No active news feed was readable.")
+          PY
 
       - name: Verify tracked files are unchanged
         run: git diff --exit-code

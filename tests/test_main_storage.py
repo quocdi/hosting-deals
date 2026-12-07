@@ -296,6 +296,67 @@ class MainStorageTests(unittest.TestCase):
         self.assertEqual(self.run_bot(candidates=[candidate])[0], 0)
         self.assertEqual(ArticleStore(self.settings.articles_file).articles[0].expires_at, deadline)
 
+    def test_changed_source_cannot_reuse_the_previous_approval_timestamp(self):
+        old = self.article(reviewed_at=self.now.isoformat())
+        self.seed([old])
+        store = ArticleStore(self.settings.articles_file)
+        replacement = self.article(source_fingerprint="changed-price", reviewed_at=old.reviewed_at)
+        store.upsert(replacement)
+        current = store.articles[0]
+        self.assertEqual((current.status, current.review_reason), ("needs_review", "source_changed"))
+        self.assertEqual(current.reviewed_at, "")
+
+    def test_unchanged_feed_refresh_keeps_checked_billing_details(self):
+        old = self.article(reviewed_at=self.now.isoformat(),
+                           body_html="<p>Pay 1,287,000 VND in advance for 60 months.</p>")
+        self.seed([old])
+        store = ArticleStore(self.settings.articles_file)
+        replacement = self.article(source_id="second-source", title="Generic announcement",
+                                   body_html="<p>Read the announcement.</p>", status="needs_review",
+                                   review_reason="unverified_source", last_seen_at=self.today)
+        store.upsert(replacement)
+        current = store.articles[0]
+        self.assertEqual(current.status, "published")
+        self.assertEqual(current.body_html, old.body_html)
+        self.assertEqual(current.title, old.title)
+        self.assertEqual(current.reviewed_at, old.reviewed_at)
+        self.assertEqual(current.last_seen_at, self.today)
+        self.assertIn("second-source", current.alias_source_ids)
+
+    def test_changed_body_without_a_source_fingerprint_needs_a_new_review(self):
+        old = self.article(source_fingerprint="", reviewed_at=self.now.isoformat())
+        self.seed([old])
+        store = ArticleStore(self.settings.articles_file)
+        store.upsert(self.article(source_fingerprint="", body_html="<p>A different price.</p>"))
+        self.assertEqual(store.articles[0].status, "needs_review")
+        self.assertEqual(store.articles[0].reviewed_at, "")
+
+    def test_fresh_verification_can_lift_automatic_holds_without_extending_expiry(self):
+        for reason in ["unverified_source", "source_changed", "verification_stale", "source_unavailable"]:
+            with self.subTest(reason=reason):
+                deadline = (self.now + timedelta(days=1)).isoformat()
+                old = self.article(status="needs_review", review_reason=reason, expires_at=deadline,
+                                   reviewed_at=(self.now - timedelta(days=1)).isoformat())
+                self.seed([old])
+                store = ArticleStore(self.settings.articles_file)
+                replacement = self.article(source_fingerprint="freshly-checked", reviewed_at=self.now.isoformat(),
+                                           expires_at=(self.now + timedelta(days=10)).isoformat())
+                store.upsert(replacement)
+                current = store.articles[0]
+                self.assertEqual((current.status, current.review_reason), ("published", ""))
+                self.assertEqual(current.reviewed_at, self.now.isoformat())
+                self.assertEqual(current.expires_at, deadline)
+
+    def test_fresh_automatic_verification_cannot_lift_an_explicit_manual_hold(self):
+        old = self.article(status="needs_review", review_reason="manual_review",
+                           reviewed_at=(self.now - timedelta(days=1)).isoformat())
+        self.seed([old])
+        store = ArticleStore(self.settings.articles_file)
+        store.upsert(self.article(source_fingerprint="freshly-checked", reviewed_at=self.now.isoformat()))
+        current = store.articles[0]
+        self.assertEqual((current.status, current.review_reason), ("needs_review", "manual_review"))
+        self.assertEqual(current.reviewed_at, "")
+
 
 if __name__ == "__main__":
     unittest.main()

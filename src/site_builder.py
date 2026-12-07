@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import html
 import json
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -10,7 +11,35 @@ from .config import Settings
 from .evergreen import TABLE_UI, TOP_5_PICKS, build_evergreen_guides, format_month_year
 from .i18n import get_ui
 from .models import Provider, PublishedArticle
-from .safety import affiliate_ready, json_script, outbound_url, safe_color, safe_url, sanitize_html
+from .safety import affiliate_ready, json_script, outbound_url, parse_date, safe_color, safe_url, sanitize_html
+
+REVIEW_UI = {
+    "en": {
+        "checked_offer": "Offer details checked", "checked_at": "Last checked", "ends_at": "Offer ends",
+        "checked_terms_notice": "Price and listed terms were checked at the time shown. Confirm availability, the final charge and renewal price with the provider.",
+        "empty_offers": "No current offers are available. Check back for updates.",
+    },
+    "vi": {
+        "checked_offer": "Đã đối chiếu thông tin gói", "checked_at": "Đối chiếu gần nhất", "ends_at": "Ưu đãi kết thúc",
+        "checked_terms_notice": "Giá và điều kiện được đối chiếu vào thời điểm hiển thị. Xem tình trạng gói, tổng tiền thanh toán và giá gia hạn tại nhà cung cấp.",
+        "empty_offers": "Chưa có ưu đãi hiện hành. Hãy quay lại sau để xem cập nhật.",
+    },
+    "es": {
+        "checked_offer": "Condiciones de la oferta comprobadas", "checked_at": "Última comprobación", "ends_at": "Fin de la oferta",
+        "checked_terms_notice": "El precio y las condiciones se comprobaron en la fecha indicada. Confirma la disponibilidad, el importe final y la renovación con el proveedor.",
+        "empty_offers": "No hay ofertas vigentes disponibles. Vuelve más tarde para ver las novedades.",
+    },
+    "de": {
+        "checked_offer": "Angebotsdetails geprüft", "checked_at": "Zuletzt geprüft", "ends_at": "Angebotsende",
+        "checked_terms_notice": "Preis und Bedingungen wurden zum angegebenen Zeitpunkt geprüft. Bestätige Verfügbarkeit, Gesamtbetrag und Verlängerungspreis beim Anbieter.",
+        "empty_offers": "Derzeit sind keine aktuellen Angebote verfügbar. Schau später wieder vorbei.",
+    },
+    "ja": {
+        "checked_offer": "プランの条件を確認済み", "checked_at": "最終確認", "ends_at": "特典の終了日時",
+        "checked_terms_notice": "表示日時に価格と掲載条件を確認しました。提供元で利用可否、支払総額、更新料金をご確認ください。",
+        "empty_offers": "現在掲載できる特典はありません。後ほど最新情報をご確認ください。",
+    },
+}
 
 STYLE_CSS = """
 .source-note { background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:12px; margin:12px 0; font-size:.88rem; }
@@ -517,7 +546,13 @@ class SiteBuilder:
         articles: List[PublishedArticle],
         providers_map: Optional[Dict[str, Provider]] = None,
     ) -> Path:
-        pmap = providers_map or {}
+        # Disabled merchant programs must not leak through optional guide or
+        # comparison templates, which also receive the provider mapping.
+        pmap = {
+            key: provider if getattr(provider, "affiliate_enabled", True)
+            else replace(provider, affiliate_url="")
+            for key, provider in (providers_map or {}).items()
+        }
         (self.out_dir / "assets").mkdir(parents=True, exist_ok=True)
         (self.out_dir / ".nojekyll").write_text("", encoding="utf-8")
         (self.out_dir / "assets" / "style.css").write_text(STYLE_CSS, encoding="utf-8")
@@ -580,13 +615,24 @@ class SiteBuilder:
 
     @staticmethod
     def _source_note(article: PublishedArticle, ui: dict) -> str:
-        label = ui["status_" + article.status]
-        date = article.source_published_at or ui["date_unknown"]
+        checked = parse_date(article.reviewed_at) if article.status == "published" else None
+        label = ui["checked_offer"] if checked else ui["status_" + article.status]
+        details = [f'<strong>{html.escape(label)}</strong>']
+        if checked:
+            details.append(f'{html.escape(ui["checked_at"])}: {checked.strftime("%Y-%m-%d %H:%M UTC")}')
+        if article.source_published_at or not checked:
+            date = article.source_published_at or ui["date_unknown"]
+            details.append(f'{html.escape(ui["source_date"])}: {html.escape(date)}')
+        deadline = parse_date(article.expires_at)
+        if deadline:
+            details.append(f'{html.escape(ui["ends_at"])}: {deadline.strftime("%Y-%m-%d %H:%M UTC")}')
         link = safe_url(article.source_url)
         source_link = f'<a href="{html.escape(link)}" target="_blank" rel="nofollow noopener">{html.escape(ui["view_source"])}</a>' if link else ""
-        return (f'<div class="source-note" role="note"><strong>{html.escape(label)}</strong> · '
-                f'{html.escape(ui["source_date"])}: {html.escape(date)} · {source_link}'
-                f'<p>{html.escape(ui["source_terms_notice"])}</p></div>')
+        if source_link:
+            details.append(source_link)
+        notice = ui["checked_terms_notice"] if checked else ui["source_terms_notice"]
+        return (f'<div class="source-note" role="note">' + " · ".join(details)
+                + f'<p>{html.escape(notice)}</p></div>')
 
     def _render_lang_switcher(self, current_lang: str, target_pattern: str) -> str:
         """Render language switcher pills. target_pattern uses {lang}."""
@@ -656,7 +702,9 @@ class SiteBuilder:
         rows_html: List[str] = []
         for pick in TOP_5_PICKS:
             prov = providers_map.get(pick.provider_id)
-            raw_url = prov.affiliate_url if (prov and prov.affiliate_url) else "#"
+            raw_url = prov.affiliate_url if (
+                prov and getattr(prov, "affiliate_enabled", True) and affiliate_ready(prov.affiliate_url)
+            ) else "#"
             aff_url = self._clean_outbound_url(raw_url)
             best_for = pick.best_for.get(lang, pick.best_for["en"])
             price = pick.price_label.get(lang, pick.price_label["en"])
@@ -734,7 +782,7 @@ class SiteBuilder:
         providers_map: Dict[str, Provider],
         guides: List[Dict[str, str]],
     ) -> None:
-        ui = get_ui(lang)
+        ui = {**get_ui(lang), **REVIEW_UI.get(lang, REVIEW_UI["en"])}
         asset_prefix = "assets/" if is_root else "../assets/"
         post_prefix = f"{lang}/posts/" if is_root else "posts/"
         guide_prefix = f"{lang}/guides/" if is_root else "guides/"
@@ -746,10 +794,11 @@ class SiteBuilder:
         base_url = self.settings.site_base_url
         canonical = f"{base_url}/" if is_root else f"{base_url}/{lang}/"
 
-        # Current offers first; review/expired entries remain visible as historical records.
+        # Keep held/expired article URLs available as noindex records, while the
+        # storefront shows only offers that have cleared the publication gate.
         ordered_articles = sorted(
-            articles,
-            key=lambda x: (1 if x.status == "published" else 0, x.updated_at or x.published_at),
+            (article for article in articles if article.status == "published"),
+            key=lambda x: x.updated_at or x.published_at,
             reverse=True,
         )
 
@@ -776,7 +825,7 @@ class SiteBuilder:
         <h2><a href="{html.escape(post_href)}">{html.escape(loc.title)}</a></h2>
         <p class="card-excerpt">{html.escape(loc.excerpt)}</p>
         {coupon_box}
-        <div class="card-date">{html.escape(ui["label_category"])}: {html.escape(cat_label)} · {html.escape(ui["label_updated"])}: {html.escape(a.published_at)}</div>
+        <div class="card-date">{html.escape(ui["label_category"])}: {html.escape(cat_label)} · {html.escape(ui["label_updated"])}: {html.escape((a.updated_at or a.published_at)[:10])}</div>
         <div class="card-actions">
           <a class="btn-primary" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">{html.escape(cta_label)}</a>
           <a class="btn-secondary" href="{html.escape(post_href)}">{html.escape(ui["cta_details"])}</a>
@@ -845,12 +894,12 @@ class SiteBuilder:
         <button class="pill" type="button" data-cat="Tên miền">{html.escape(ui["cat_Tên miền"])}</button>
       </div>
       <div id="visibleCount" class="count-note" data-prefix="{html.escape(ui["showing_prefix"])}" data-suffix="{html.escape(ui["showing_suffix"])}">
-        {html.escape(ui["showing_prefix"])} {len(articles)} {html.escape(ui["showing_suffix"])}
+        {html.escape(ui["showing_prefix"])} {len(ordered_articles)} {html.escape(ui["showing_suffix"])}
       </div>
     </div>
 
     <section class="grid">
-      {"".join(cards_html)}
+      {"".join(cards_html) or '<p class="source-note">' + html.escape(ui["empty_offers"]) + '</p>'}
     </section>
   </main>
 
@@ -873,7 +922,7 @@ class SiteBuilder:
         all_articles: List[PublishedArticle],
         lang: str,
     ) -> None:
-        ui = get_ui(lang)
+        ui = {**get_ui(lang), **REVIEW_UI.get(lang, REVIEW_UI["en"])}
         loc = article.get_lang(lang, fallback=self.settings.default_lang)
         site_title = html.escape(self.settings.site_name)
         base_url = self.settings.site_base_url
@@ -963,7 +1012,7 @@ class SiteBuilder:
           <span class="region-badge">{html.escape(article.region)}</span>
           <span class="discount-badge">{html.escape(status_badge)}</span>
         </div>
-        <span class="card-date">{html.escape(ui["label_updated"])}: {html.escape(article.published_at)}</span>
+        <span class="card-date">{html.escape(ui["label_updated"])}: {html.escape((article.updated_at or article.published_at)[:10])}</span>
       </div>
       <h1>{html.escape(loc.title)}</h1>
       {source_note}
@@ -1067,7 +1116,9 @@ class SiteBuilder:
         top_pick = TOP_5_PICKS[0]
         top_prov = providers_map.get(top_pick.provider_id)
         top_url = self._clean_outbound_url(
-            top_prov.affiliate_url if (top_prov and top_prov.affiliate_url) else "#"
+            top_prov.affiliate_url if (
+                top_prov and getattr(top_prov, "affiliate_enabled", True) and affiliate_ready(top_prov.affiliate_url)
+            ) else "#"
         )
         year = datetime.now(timezone.utc).year
 
@@ -1165,7 +1216,7 @@ class SiteBuilder:
             for a in articles:
                 urls.append(
                     f"  <url><loc>{html.escape(base)}/{lang}/posts/{html.escape(a.slug)}.html</loc>"
-                    f"<lastmod>{html.escape(a.published_at)}</lastmod><priority>0.8</priority></url>"
+                    f"<lastmod>{html.escape((a.updated_at or a.published_at)[:10])}</lastmod><priority>0.8</priority></url>"
                 )
         xml = (
             '<?xml version="1.0" encoding="UTF-8"?>\n'

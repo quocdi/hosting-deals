@@ -30,6 +30,11 @@ class Provider:
     commission_note: str = ""
     signup_url: str = ""
     source_type: str = "provider"
+    affiliate_enabled: bool = True
+    affiliate_note: str = ""
+    affiliate_landing_urls: Dict[str, str] = field(default_factory=dict)
+    offer_pages: List[str] = field(default_factory=list)
+    disabled_feeds: List[Dict[str, str]] = field(default_factory=list)
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "Provider":
@@ -44,6 +49,11 @@ class Provider:
             commission_note=str(data.get("commission_note", "")),
             signup_url=str(data.get("signup_url", "")),
             source_type=str(data.get("source_type", "provider")),
+            affiliate_enabled=data.get("affiliate_enabled", True) is True,
+            affiliate_note=str(data.get("affiliate_note", "")),
+            affiliate_landing_urls=dict(data.get("affiliate_landing_urls") or {}),
+            offer_pages=list(data.get("offer_pages") or []),
+            disabled_feeds=list(data.get("disabled_feeds") or []),
         )
 
 
@@ -119,6 +129,7 @@ class PublishedArticle:
     status: str = "published"
     review_reason: str = ""
     reviewed_at: str = ""
+    verification_method: str = ""
     alias_source_ids: List[str] = field(default_factory=list)
 
     def get_lang(self, lang: str, fallback: str = "en") -> LocalizedContent:
@@ -178,5 +189,6 @@ class PublishedArticle:
             status=str(data.get("status", "published")),
             review_reason=str(data.get("review_reason", "")),
             reviewed_at=str(data.get("reviewed_at", "")),
+            verification_method=str(data.get("verification_method", "")),
             alias_source_ids=list(data.get("alias_source_ids") or []),
         )
