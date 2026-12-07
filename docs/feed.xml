@@ -4,6 +4,17 @@
     <title>Global Hosting &amp; VPS Deals</title>
     <link>https://vpspromos.com/en/</link>
     <description>Hosting and VPS offers collected from published sources. Check the price and terms with the provider.</description>
-
+    <item>
+      <title>Tino VPS 20 GB NVMe: 6,567,000 VND upfront for 60 months</title>
+      <link>https://vpspromos.com/en/posts/tino-vps-20gb-nvme-plan.html</link>
+      <description>Tino lists VPS 20 GB NVMe at a monthly equivalent of 109,450 VND, with 6,567,000 VND paid upfront for 60 months.</description>
+      <guid>https://vpspromos.com/en/posts/tino-vps-20gb-nvme-plan.html</guid>
+    </item>
+    <item>
+      <title>Tino WH Mini: 1,287,000 VND upfront for 60 months</title>
+      <link>https://vpspromos.com/en/posts/tino-wh-mini-hosting-plan.html</link>
+      <description>Tino lists WH Mini at a monthly equivalent of 21,450 VND, with 1,287,000 VND paid upfront for 60 months.</description>
+      <guid>https://vpspromos.com/en/posts/tino-wh-mini-hosting-plan.html</guid>
+    </item>
   </channel>
 </rss>

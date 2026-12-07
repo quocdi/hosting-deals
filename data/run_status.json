@@ -1,17 +1,74 @@
 {
-  "run_at": "2026-12-07T08:04:52.761534+00:00",
+  "run_at": "2026-12-07T13:28:26.396600+00:00",
   "mode": "hunt",
-  "created": 0,
+  "created": 4,
   "updated": 0,
   "unchanged": 3,
   "dry_run": false,
-  "feeds": {
-    "feeds_total": 19,
-    "feeds_ok": 10,
-    "feeds_failed": 9
+  "disabled_feeds": [
+    {
+      "provider": "contabo",
+      "url": "https://contabo.com/blog/feed/",
+      "reason": "Tạm ngừng: nguồn trả HTTP 403 khi kiểm tra ngày 07/12/2026; chưa có nguồn công khai thay thế được xác minh."
+    },
+    {
+      "provider": "namecheap",
+      "url": "https://www.namecheap.com/blog/feed/",
+      "reason": "Tạm ngừng: RSS và REST công khai trả HTTP 403. Coupon dùng để nhận hoa hồng phải do chương trình Namecheap trên Impact đã được duyệt cấp; chưa có nguồn offer hợp lệ được cấu hình (07/12/2026)."
+    },
+    {
+      "provider": "azdigi",
+      "url": "https://azdigi.com/blog/tin-tuc/khuyen-mai/feed/",
+      "reason": "Tạm ngừng: đường RSS cũ trả 404. Website mới dùng trang HTML https://azdigi.com/blog/category/khuyen-mai; cần adapter riêng trước khi bật lại (07/12/2026)."
+    },
+    {
+      "provider": "azdigi",
+      "url": "https://azdigi.com/blog/feed/",
+      "reason": "Tạm ngừng: RSS cũ chuyển sang nội dung HTML của website mới. Chưa xác minh được RSS/REST thay thế; cần adapter cho https://azdigi.com/blog/category/khuyen-mai (07/12/2026)."
+    },
+    {
+      "provider": "vietnix",
+      "url": "https://vietnix.vn/khuyen-mai/feed/",
+      "reason": "Tạm ngừng do vòng lặp chuyển hướng; trang công khai của Vietnix cũng trả HTTP 307 trỏ lại chính URL đang gọi. Chưa có nguồn thay thế được kiểm chứng (07/12/2026)."
+    },
+    {
+      "provider": "vietnix",
+      "url": "https://vietnix.vn/feed/",
+      "reason": "Tạm ngừng do vòng lặp chuyển hướng; trang công khai của Vietnix cũng trả HTTP 307 trỏ lại chính URL đang gọi. Chưa có nguồn thay thế được kiểm chứng (07/12/2026)."
+    }
+  ],
+  "official_offers": {
+    "pages_total": 2,
+    "pages_ok": 2,
+    "pages_failed": 0,
+    "offers": 2,
+    "unavailable_source_urls": [],
+    "errors": [],
+    "checked_articles": [
+      {
+        "source_id": "official_tinohost_wh_mini",
+        "source_url": "https://tino.vn/hosting-gia-re",
+        "title": "Tino WH Mini: 1,287,000 VND upfront for 60 months",
+        "reviewed_at": "2026-12-07T13:28:26.396600+00:00",
+        "source_fingerprint": "f9c7fe87151308b27ebfead53c8174078aad56e136c115360511dc72a9b900c5"
+      },
+      {
+        "source_id": "official_tinohost_vps_20gb_nvme",
+        "source_url": "https://tino.vn/vps-gia-re",
+        "title": "Tino VPS 20 GB NVMe: 6,567,000 VND upfront for 60 months",
+        "reviewed_at": "2026-12-07T13:28:26.396600+00:00",
+        "source_fingerprint": "3e335509c592884582f85acfc156ddbb7b8c4a006c7aecee302505f14b0bc0c2"
+      }
+    ]
   },
-  "articles": 16,
-  "published": 0,
-  "needs_review": 16,
+  "withdrawn_after_check": 0,
+  "feeds": {
+    "feeds_total": 13,
+    "feeds_ok": 13,
+    "feeds_failed": 0
+  },
+  "articles": 20,
+  "published": 2,
+  "needs_review": 18,
   "expired": 0
 }
