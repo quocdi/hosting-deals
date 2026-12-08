@@ -120,12 +120,45 @@ class SiteTests(unittest.TestCase):
         self.assertIn('noindex,follow', archived.read_text())
         self.assertNotIn('WIN-30OFF', archived.read_text())
 
-    def test_default_no_coupon_is_unknown_not_automatic(self):
+    def test_missing_coupon_has_no_empty_box_or_automatic_discount_claim(self):
         self.build([article(coupon_code='')])
-        page = (self.root / 'index.html').read_text()
-        self.assertIn('No coupon code supplied by source', page)
-        self.assertNotIn('Auto-applied', page)
-        self.assertNotIn('No code needed', page)
+        for relative in ['index.html', 'en/index.html', 'en/posts/one-offer.html']:
+            page = (self.root / relative).read_text()
+            self.assertNotIn('class="coupon-row"', page)
+            self.assertNotIn('data-copy=', page)
+            self.assertNotIn('Auto-applied', page)
+            self.assertNotIn('No code needed', page)
+
+    def test_affiliate_notice_is_near_published_offer_links_only(self):
+        for status, affiliate, expected in [
+            ('published', 'https://merchant.example.com/?aff=123', True),
+            ('published', '', False),
+            ('published', 'https://merchant.example.com/?ref=THAY_MA_CUA_BAN', False),
+            ('needs_review', 'https://merchant.example.com/?aff=123', False),
+            ('expired', 'https://merchant.example.com/?aff=123', False),
+        ]:
+            with self.subTest(status=status, affiliate=affiliate):
+                self.build([article(status=status, affiliate_url=affiliate)])
+                for relative in ['index.html', 'en/index.html', 'en/posts/one-offer.html']:
+                    page = (self.root / relative).read_text()
+                    self.assertEqual(expected, 'class="affiliate-notice"' in page)
+                    if expected:
+                        notice = page.split('class="affiliate-notice"', 1)[1].split('</p>', 1)[0]
+                        self.assertIn('editorial-policy.html', notice)
+                        self.assertIn('eligible purchase', notice)
+                        self.assertLess(page.index('class="affiliate-notice"'),
+                                        page.index('href="https://merchant.example.com/?aff=123"'))
+
+    def test_article_author_uses_brand_and_real_about_page_in_all_languages(self):
+        self.settings.site_name = 'VPSPromos'
+        self.build([article()])
+        for lang in self.settings.languages:
+            page = (self.root / lang / 'posts/one-offer.html').read_text()
+            raw = page.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0]
+            author = json.loads(raw)['author']
+            self.assertEqual('Organization', author['@type'])
+            self.assertEqual('VPSPromos', author['name'])
+            self.assertEqual(f'https://vpspromos.com/{lang}/about.html', author['url'])
 
     def test_placeholder_affiliate_never_appears_in_published_html(self):
         self.build([article(affiliate_url='https://merchant.example.com/?ref=THAY_MA_CUA_BAN')])
