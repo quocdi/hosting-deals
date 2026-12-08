@@ -17,6 +17,14 @@ Bài sản phẩm Tino hiển thị đủ số tiền trả trước và kỳ th
 
 Một thông báo nguồn không bảo đảm giá, hàng còn lại hoặc coupon còn dùng được lúc thanh toán. Bot hiện chưa kiểm thử giỏ hàng, đo lượt bấm hay nhận dữ liệu chuyển đổi. Hoa hồng và đơn hợp lệ phải xem trong dashboard affiliate của từng nhà cung cấp.
 
+## Thông tin công khai trên website
+
+Mỗi bản ngôn ngữ có bốn trang thật: `/{lang}/about.html` (giới thiệu), `/{lang}/editorial-policy.html` (biên tập và tiếp thị liên kết), `/{lang}/privacy.html` (quyền riêng tư), `/{lang}/contact.html` (liên hệ và đính chính). Các trang có liên kết ở chân trang, canonical, hreflang và URL trong sitemap. Nội dung nằm trong `src/info_pages.py`; hãy cập nhật nội dung và `INFO_UPDATED_AT` khi thay đổi cách vận hành hoặc xử lý dữ liệu.
+
+Kênh góp ý là [GitHub Issues công khai của repository](https://github.com/quocdi/hosting-deals/issues). Không công khai email, số điện thoại, thông tin thanh toán hoặc tên cá nhân trong các trang này. Người góp ý được nhắc không gửi mật khẩu, mã xác minh hay thông tin đơn hàng riêng tư. Vấn đề mua hàng và tài khoản dịch vụ cần liên hệ trực tiếp nhà cung cấp.
+
+Trang chủ dùng tiêu đề mô tả ưu đãi và điều kiện giá; thông báo affiliate xuất hiện cạnh link affiliate của bài đang xuất bản. Bài không có coupon không hiện ô coupon trống và không được tự nhận là “không cần mã”. Tìm kiếm không có kết quả sẽ hiển thị thông báo cùng nút xóa tìm kiếm và đặt lại danh mục. Những trang thông tin này giải thích cách website hoạt động, không bảo đảm một chương trình affiliate sẽ xét duyệt website.
+
 ## Kiểm tra trước khi đưa lên web
 
 Chạy trong thư mục repository với **Python 3.11+ trên Linux/macOS**. Bot dùng thư viện chuẩn Python; không cần cài thêm gói. Windows có thể dùng WSL hoặc chạy trên GitHub Actions vì chức năng khóa tiến trình dùng `fcntl`.

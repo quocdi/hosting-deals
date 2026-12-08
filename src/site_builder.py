@@ -10,6 +10,7 @@ from typing import Dict, List, Optional
 from .config import Settings
 from .evergreen import TABLE_UI, TOP_5_PICKS, build_evergreen_guides, format_month_year
 from .i18n import get_ui
+from .info_pages import CONTACT_URL, INFO_PAGE_SLUGS, INFO_UPDATED_AT, InfoPage, get_info_pages
 from .models import Provider, PublishedArticle
 from .safety import affiliate_ready, json_script, outbound_url, parse_date, safe_color, safe_url, sanitize_html
 
@@ -42,8 +43,17 @@ REVIEW_UI = {
 }
 
 STYLE_CSS = """
+[hidden] { display: none !important; }
 .source-note { background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:12px; margin:12px 0; font-size:.88rem; }
 .source-note p { margin:6px 0 0; color:#475569; }
+.affiliate-notice { color:#475569; font-size:.84rem; margin:10px 0; }
+.affiliate-notice a { text-decoration:underline; }
+.footer-links { display:flex; flex-wrap:wrap; gap:8px 22px; margin:12px 0; }
+.container.info-wrap { max-width:900px; padding-top:32px; padding-bottom:32px; }
+.info-wrap .article-main { width:100%; }
+.info-updated { color:#475569; font-size:.88rem; margin:12px 0; }
+.no-results { padding:24px; margin:12px 0 28px; text-align:center; border:1px solid #e2e8f0; border-radius:14px; background:#fff; }
+.no-results p { margin-bottom:14px; }
 :root {
   --bg: #f8fafc;
   --surface: #ffffff;
@@ -501,6 +511,8 @@ APP_JS = """
   const pills = document.querySelectorAll(".pill[data-cat]");
   const cards = document.querySelectorAll(".card[data-cat]");
   const countEl = document.getElementById("visibleCount");
+  const noResults = document.getElementById("noResults");
+  const resetButton = document.getElementById("resetFilters");
   const prefix = countEl ? (countEl.getAttribute("data-prefix") || "") : "";
   const suffix = countEl ? (countEl.getAttribute("data-suffix") || "") : "";
   let activeCat = "all";
@@ -518,18 +530,35 @@ APP_JS = """
       if (visible) shown++;
     });
     if (countEl) countEl.textContent = (prefix + " " + shown + " " + suffix).trim();
+    if (noResults) noResults.hidden = cards.length === 0 || shown !== 0;
   }
 
   pills.forEach((p) => {
     p.addEventListener("click", () => {
-      pills.forEach((x) => x.classList.remove("active"));
+      pills.forEach((x) => {
+        x.classList.remove("active");
+        x.setAttribute("aria-pressed", "false");
+      });
       p.classList.add("active");
+      p.setAttribute("aria-pressed", "true");
       activeCat = p.getAttribute("data-cat") || "all";
       applyFilter();
     });
   });
 
   if (searchInput) searchInput.addEventListener("input", applyFilter);
+  if (resetButton) resetButton.addEventListener("click", () => {
+    if (searchInput) searchInput.value = "";
+    activeCat = "all";
+    pills.forEach((p) => {
+      const selected = p.getAttribute("data-cat") === "all";
+      p.classList.toggle("active", selected);
+      p.setAttribute("aria-pressed", String(selected));
+    });
+    applyFilter();
+    if (searchInput) searchInput.focus();
+  });
+  applyFilter();
 })();
 """.strip()
 
@@ -577,6 +606,8 @@ class SiteBuilder:
                 self._write_article(article, articles, lang)
             for guide in guides:
                 self._write_guide(guide, guides, articles, lang, pmap)
+            for info_page in get_info_pages(lang, self.settings.site_name):
+                self._write_info_page(info_page, lang)
             self._write_rss([a for a in articles if a.status == "published"], lang, self.out_dir / lang / "feed.xml")
 
         # Write root index.html + root feed.xml in default_lang
@@ -601,10 +632,10 @@ class SiteBuilder:
             title = html.escape(guide["title"])
             page = f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow">
-<title>{title}</title><link rel="stylesheet" href="../../assets/style.css?v=4"></head>
+<title>{title}</title><link rel="stylesheet" href="../../assets/style.css?v=5"></head>
 <body><main class="container article-wrap"><article class="article-main"><h1>{title}</h1>
 <p>{html.escape(ui["guide_review_notice"])}</p><p><a href="../index.html">{html.escape(ui["footer_back"])}</a></p>
-</article></main></body></html>'''
+</article></main>{self._render_footer(lang, "../")}</body></html>'''
             (self.out_dir / lang / "guides" / f'{guide["slug"]}.html').write_text(page, encoding="utf-8")
 
     @staticmethod
@@ -665,12 +696,7 @@ class SiteBuilder:
     @staticmethod
     def _render_coupon_box(coupon_code: str, ui: dict) -> str:
         if not coupon_code:
-            return (
-                '<div class="coupon-row">'
-                f'<span class="coupon-code">{html.escape(ui["no_code_label"])}</span>'
-                f'<span style="font-size:0.78rem;color:#16a34a;font-weight:700;">{html.escape(ui["no_code_badge"])}</span>'
-                "</div>"
-            )
+            return ""
         safe = html.escape(coupon_code)
         return (
             f'<div class="coupon-row">'
@@ -678,6 +704,99 @@ class SiteBuilder:
             f'<button class="btn-copy" type="button" data-copy="{safe}">{html.escape(ui["copy_btn"])}</button>'
             f"</div>"
         )
+
+    def _render_footer(self, lang: str, page_prefix: str = "") -> str:
+        """Link to the locale's real pages from any nesting level."""
+        ui = get_ui(lang)
+        links = "".join(
+            f'<a href="{html.escape(page_prefix + slug)}.html">{html.escape(ui["nav_" + slug])}</a>'
+            for slug in INFO_PAGE_SLUGS
+        )
+        return f'''<footer>
+    <div class="container">
+      <p><strong>{html.escape(self.settings.site_name)}</strong> © {datetime.now(timezone.utc).year} · <a href="{html.escape(page_prefix)}index.html">{html.escape(ui["footer_back"])}</a></p>
+      <nav class="footer-links" aria-label="{html.escape(ui["footer_navigation"])}">{links}</nav>
+      <p>{html.escape(ui["footer_note"])}</p>
+    </div>
+  </footer>'''
+
+    @staticmethod
+    def _render_affiliate_disclosure(article: PublishedArticle, ui: dict, policy_href: str) -> str:
+        if article.status != "published" or not affiliate_ready(article.affiliate_url):
+            return ""
+        return (
+            '<p class="affiliate-notice">'
+            f'{html.escape(ui["affiliate_notice"])} '
+            f'<a href="{html.escape(policy_href)}">{html.escape(ui["affiliate_policy_link"])}</a></p>'
+        )
+
+    def _write_info_page(self, info_page: InfoPage, lang: str) -> None:
+        ui = get_ui(lang)
+        site_title = html.escape(self.settings.site_name)
+        filename = f"{info_page.slug}.html"
+        canonical = f"{self.settings.site_base_url}/{lang}/{filename}"
+        sections = "\n".join(
+            f'<section><h2>{html.escape(heading)}</h2>'
+            + "".join(f'<p>{html.escape(paragraph)}</p>' for paragraph in paragraphs)
+            + '</section>'
+            for heading, paragraphs in info_page.sections
+        )
+        contact_link = (
+            f'<p><a class="btn-primary" href="{CONTACT_URL}" target="_blank" rel="noopener">'
+            f'{html.escape(ui["contact_action"])}</a></p>'
+            if info_page.slug == "contact" else ""
+        )
+        schema = {
+            "@context": "https://schema.org",
+            "@type": {"about": "AboutPage", "contact": "ContactPage"}.get(info_page.slug, "WebPage"),
+            "name": info_page.title,
+            "description": info_page.description,
+            "url": canonical,
+            "inLanguage": lang,
+            "dateModified": INFO_UPDATED_AT,
+            "publisher": {
+                "@type": "Organization",
+                "name": self.settings.site_name,
+                "url": f"{self.settings.site_base_url}/{lang}/about.html",
+            },
+        }
+        page = f'''<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{html.escape(info_page.title)} | {site_title}</title>
+  <meta name="description" content="{html.escape(info_page.description)}">
+  <link rel="canonical" href="{html.escape(canonical)}">
+{self._render_hreflang_tags(filename)}
+  <meta property="og:title" content="{html.escape(info_page.title)}">
+  <meta property="og:description" content="{html.escape(info_page.description)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{html.escape(canonical)}">
+  <script type="application/ld+json">{json_script(json.dumps(schema, ensure_ascii=False))}</script>
+  <link rel="stylesheet" href="../assets/style.css?v=5">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">⚡ {site_title}</a>
+      <div class="nav-right">
+        <nav class="nav-links"><a href="index.html">{html.escape(ui["nav_home"])}</a><a href="feed.xml">RSS</a></nav>
+        {self._render_lang_switcher(lang, f"../{{lang}}/{filename}")}
+      </div>
+    </div>
+  </header>
+  <main class="container info-wrap">
+    <article class="article-main">
+      <h1>{html.escape(info_page.title)}</h1>
+      <p class="info-updated">{html.escape(ui["policy_updated"])}: <time datetime="{INFO_UPDATED_AT}">{INFO_UPDATED_AT}</time></p>
+      <div class="article-body">{sections}{contact_link}</div>
+    </article>
+  </main>
+  {self._render_footer(lang)}
+</body>
+</html>'''
+        (self.out_dir / lang / filename).write_text(page, encoding="utf-8")
 
     @staticmethod
     def _clean_outbound_url(affiliate_url: str, source_url: str = "") -> str:
@@ -786,6 +905,7 @@ class SiteBuilder:
         asset_prefix = "assets/" if is_root else "../assets/"
         post_prefix = f"{lang}/posts/" if is_root else "posts/"
         guide_prefix = f"{lang}/guides/" if is_root else "guides/"
+        page_prefix = f"{lang}/" if is_root else ""
         home_href = "index.html"
         rss_href = f"{lang}/feed.xml" if is_root else "feed.xml"
         lang_pattern = "{lang}/index.html" if is_root else "../{lang}/index.html"
@@ -811,6 +931,7 @@ class SiteBuilder:
             outbound = self._article_outbound(a)
             badge = loc.discount_label if a.status == "published" else ui["status_" + a.status]
             coupon_box = self._render_coupon_box(a.coupon_code, ui) if a.status == "published" else ""
+            disclosure = self._render_affiliate_disclosure(a, ui, f"{page_prefix}editorial-policy.html")
             cta_label = ui["cta_get_deal"] if a.status == "published" else ui["view_source"]
             cards_html.append(
                 f"""
@@ -826,6 +947,7 @@ class SiteBuilder:
         <p class="card-excerpt">{html.escape(loc.excerpt)}</p>
         {coupon_box}
         <div class="card-date">{html.escape(ui["label_category"])}: {html.escape(cat_label)} · {html.escape(ui["label_updated"])}: {html.escape((a.updated_at or a.published_at)[:10])}</div>
+        {disclosure}
         <div class="card-actions">
           <a class="btn-primary" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">{html.escape(cta_label)}</a>
           <a class="btn-secondary" href="{html.escape(post_href)}">{html.escape(ui["cta_details"])}</a>
@@ -835,7 +957,6 @@ class SiteBuilder:
 
         site_title = html.escape(self.settings.site_name)
         tagline = html.escape(ui["hero_tagline"])
-        year = datetime.now(timezone.utc).year
         impact_meta = (
             f"  <meta name='impact-site-verification' value='{html.escape(self.settings.impact_site_verification)}'>\n"
             if self.settings.impact_site_verification
@@ -856,7 +977,7 @@ class SiteBuilder:
   <meta property="og:description" content="{tagline}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{html.escape(canonical)}">
-  <link rel="stylesheet" href="{asset_prefix}style.css?v=4">
+  <link rel="stylesheet" href="{asset_prefix}style.css?v=5">
 </head>
 <body data-copied-prefix="{html.escape(ui["copied_toast"])}">
   <header class="topbar">
@@ -877,7 +998,7 @@ class SiteBuilder:
       <h1>{html.escape(ui["hero_title"])}</h1>
       <p>{tagline}</p>
       <div class="search-bar">
-        <input id="searchInput" type="search" placeholder="{html.escape(ui["search_placeholder"])}" aria-label="Search">
+        <input id="searchInput" type="search" placeholder="{html.escape(ui["search_placeholder"])}" aria-label="{html.escape(ui["search_label"])}">
         <span>{html.escape(ui["search_btn"])}</span>
       </div>
     </div>
@@ -887,11 +1008,11 @@ class SiteBuilder:
     {top5_html}
     <div class="filters">
       <div class="pill-group">
-        <button class="pill active" type="button" data-cat="all">{html.escape(ui["filter_all"])}</button>
-        <button class="pill" type="button" data-cat="Hosting">{html.escape(ui["cat_Hosting"])}</button>
-        <button class="pill" type="button" data-cat="VPS">{html.escape(ui["cat_VPS"])}</button>
-        <button class="pill" type="button" data-cat="Cloud">{html.escape(ui["cat_Cloud"])}</button>
-        <button class="pill" type="button" data-cat="Tên miền">{html.escape(ui["cat_Tên miền"])}</button>
+        <button class="pill active" type="button" data-cat="all" aria-pressed="true">{html.escape(ui["filter_all"])}</button>
+        <button class="pill" type="button" data-cat="Hosting" aria-pressed="false">{html.escape(ui["cat_Hosting"])}</button>
+        <button class="pill" type="button" data-cat="VPS" aria-pressed="false">{html.escape(ui["cat_VPS"])}</button>
+        <button class="pill" type="button" data-cat="Cloud" aria-pressed="false">{html.escape(ui["cat_Cloud"])}</button>
+        <button class="pill" type="button" data-cat="Tên miền" aria-pressed="false">{html.escape(ui["cat_Tên miền"])}</button>
       </div>
       <div id="visibleCount" class="count-note" data-prefix="{html.escape(ui["showing_prefix"])}" data-suffix="{html.escape(ui["showing_suffix"])}">
         {html.escape(ui["showing_prefix"])} {len(ordered_articles)} {html.escape(ui["showing_suffix"])}
@@ -901,16 +1022,15 @@ class SiteBuilder:
     <section class="grid">
       {"".join(cards_html) or '<p class="source-note">' + html.escape(ui["empty_offers"]) + '</p>'}
     </section>
+    <section id="noResults" class="no-results" role="status" aria-live="polite" hidden>
+      <p>{html.escape(ui["no_results"])}</p>
+      <button id="resetFilters" class="btn-secondary" type="button">{html.escape(ui["reset_filters"])}</button>
+    </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <p><strong>{site_title}</strong> © {year}.</p>
-      <p style="margin-top:6px;">{html.escape(ui["footer_note"])}</p>
-    </div>
-  </footer>
+  {self._render_footer(lang, page_prefix)}
   <div id="toast" class="toast"></div>
-  <script src="{asset_prefix}app.js?v=3"></script>
+  <script src="{asset_prefix}app.js?v=4"></script>
 </body>
 </html>
 """
@@ -948,7 +1068,10 @@ class SiteBuilder:
                 "description": loc.meta_description,
                 "datePublished": article.published_at,
                 "dateModified": article.updated_at or article.published_at,
-                "author": {"@type": "Organization", "name": ui["site_title"]},
+                "author": {
+                    "@type": "Organization", "name": self.settings.site_name,
+                    "url": f"{base_url}/{lang}/about.html",
+                },
                 "mainEntityOfPage": canonical,
             },
             ensure_ascii=False,
@@ -964,12 +1087,11 @@ class SiteBuilder:
         outbound = self._article_outbound(article)
         source_note = self._source_note(article, ui)
         coupon_box = self._render_coupon_box(article.coupon_code, ui) if article.status == "published" else ""
+        disclosure = self._render_affiliate_disclosure(article, ui, "../editorial-policy.html")
         status_badge = loc.discount_label if article.status == "published" else ui["status_" + article.status]
         if article.status != "published":
             cta_title = ui["status_" + article.status]
             cta_go = cta_bottom_btn = ui["view_source"]
-        year = datetime.now(timezone.utc).year
-
         page = f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -985,7 +1107,7 @@ class SiteBuilder:
   <meta property="og:url" content="{html.escape(canonical)}">
   {robots_meta}
   <script type="application/ld+json">{json_ld}</script>
-  <link rel="stylesheet" href="../../assets/style.css?v=4">
+  <link rel="stylesheet" href="../../assets/style.css?v=5">
 </head>
 <body data-copied-prefix="{html.escape(ui["copied_toast"])}">
   <header class="topbar">
@@ -1021,6 +1143,7 @@ class SiteBuilder:
         <h3>{html.escape(cta_title)}</h3>
         <p style="margin-bottom:12px;color:#334155;">{html.escape(ui["cta_box_sub"])}</p>
         {coupon_box}
+        {disclosure}
         <div style="margin-top:14px;">
           <a class="btn-primary" style="width:100%;padding:13px;" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">
             {html.escape(cta_go)}
@@ -1034,6 +1157,7 @@ class SiteBuilder:
 
       <div class="cta-box" style="margin-top:28px;">
         <h3>{html.escape(ui["cta_bottom_title"])}</h3>
+        {disclosure}
         <a class="btn-primary" style="width:100%;padding:13px;margin-top:8px;" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">
           {html.escape(cta_bottom_btn)}
         </a>
@@ -1046,6 +1170,7 @@ class SiteBuilder:
         {highlights_html}
       </ul>
       {coupon_box}
+      {disclosure}
       <a class="btn-primary" href="{html.escape(outbound)}" target="_blank" rel="nofollow sponsored noopener">
         {html.escape(ui["sidebar_cta"] if article.status == "published" else ui["view_source"])}
       </a>
@@ -1057,14 +1182,9 @@ class SiteBuilder:
     </aside>
   </main>
 
-  <footer>
-    <div class="container">
-      <p><strong>{site_title}</strong> © {year} · <a href="../index.html">{html.escape(ui["footer_back"])}</a></p>
-      <p>{html.escape(ui["footer_note"])}</p>
-    </div>
-  </footer>
+  {self._render_footer(lang, "../")}
   <div id="toast" class="toast"></div>
-  <script src="../../assets/app.js?v=3"></script>
+  <script src="../../assets/app.js?v=4"></script>
 </body>
 </html>
 """
@@ -1107,7 +1227,10 @@ class SiteBuilder:
                 "description": guide["meta_description"],
                 "datePublished": today,
                 "dateModified": today,
-                "author": {"@type": "Organization", "name": ui["site_title"]},
+                "author": {
+                    "@type": "Organization", "name": self.settings.site_name,
+                    "url": f"{base_url}/{lang}/about.html",
+                },
                 "mainEntityOfPage": canonical,
             },
             ensure_ascii=False,
@@ -1120,8 +1243,6 @@ class SiteBuilder:
                 top_prov and getattr(top_prov, "affiliate_enabled", True) and affiliate_ready(top_prov.affiliate_url)
             ) else "#"
         )
-        year = datetime.now(timezone.utc).year
-
         page = f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -1136,7 +1257,7 @@ class SiteBuilder:
   <meta property="og:type" content="article">
   <meta property="og:url" content="{html.escape(canonical)}">
   <script type="application/ld+json">{json_ld}</script>
-  <link rel="stylesheet" href="../../assets/style.css?v=4">
+  <link rel="stylesheet" href="../../assets/style.css?v=5">
 </head>
 <body data-copied-prefix="{html.escape(ui["copied_toast"])}">
   <header class="topbar">
@@ -1181,14 +1302,9 @@ class SiteBuilder:
     </aside>
   </main>
 
-  <footer>
-    <div class="container">
-      <p><strong>{site_title}</strong> © {year} · <a href="../index.html">{html.escape(ui["footer_back"])}</a></p>
-      <p style="margin-top:6px;">{html.escape(ui["footer_note"])}</p>
-    </div>
-  </footer>
+  {self._render_footer(lang, "../")}
   <div id="toast" class="toast"></div>
-  <script src="../../assets/app.js?v=3"></script>
+  <script src="../../assets/app.js?v=4"></script>
 </body>
 </html>
 """
@@ -1208,6 +1324,11 @@ class SiteBuilder:
             urls.append(
                 f"  <url><loc>{html.escape(base)}/{lang}/</loc><lastmod>{today}</lastmod><priority>0.95</priority></url>"
             )
+            for slug in INFO_PAGE_SLUGS:
+                urls.append(
+                    f"  <url><loc>{html.escape(base)}/{lang}/{slug}.html</loc>"
+                    f"<lastmod>{INFO_UPDATED_AT}</lastmod><priority>0.5</priority></url>"
+                )
             for g in guides:
                 urls.append(
                     f"  <url><loc>{html.escape(base)}/{lang}/guides/{html.escape(g['slug'])}.html</loc>"
