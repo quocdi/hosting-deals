@@ -1,7 +1,7 @@
 {
-  "run_at": "2026-12-08T14:36:33.198062+00:00",
+  "run_at": "2026-12-08T18:21:11.395003+00:00",
   "mode": "hunt",
-  "created": 0,
+  "created": 1,
   "updated": 0,
   "unchanged": 9,
   "dry_run": false,
@@ -49,14 +49,14 @@
         "source_id": "official_tinohost_wh_mini",
         "source_url": "https://tino.vn/hosting-gia-re",
         "title": "Tino WH Mini: 1,287,000 VND upfront for 60 months",
-        "reviewed_at": "2026-12-08T14:36:33.198062+00:00",
+        "reviewed_at": "2026-12-08T18:21:11.395003+00:00",
         "source_fingerprint": "f9c7fe87151308b27ebfead53c8174078aad56e136c115360511dc72a9b900c5"
       },
       {
         "source_id": "official_tinohost_vps_20gb_nvme",
         "source_url": "https://tino.vn/vps-gia-re",
         "title": "Tino VPS 20 GB NVMe: 6,567,000 VND upfront for 60 months",
-        "reviewed_at": "2026-12-08T14:36:33.198062+00:00",
+        "reviewed_at": "2026-12-08T18:21:11.395003+00:00",
         "source_fingerprint": "3e335509c592884582f85acfc156ddbb7b8c4a006c7aecee302505f14b0bc0c2"
       }
     ]
@@ -67,8 +67,8 @@
     "feeds_ok": 13,
     "feeds_failed": 0
   },
-  "articles": 22,
+  "articles": 23,
   "published": 2,
-  "needs_review": 20,
+  "needs_review": 21,
   "expired": 0
 }
