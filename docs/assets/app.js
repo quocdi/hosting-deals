@@ -24,6 +24,8 @@
   const pills = document.querySelectorAll(".pill[data-cat]");
   const cards = document.querySelectorAll(".card[data-cat]");
   const countEl = document.getElementById("visibleCount");
+  const noResults = document.getElementById("noResults");
+  const resetButton = document.getElementById("resetFilters");
   const prefix = countEl ? (countEl.getAttribute("data-prefix") || "") : "";
   const suffix = countEl ? (countEl.getAttribute("data-suffix") || "") : "";
   let activeCat = "all";
@@ -41,16 +43,33 @@
       if (visible) shown++;
     });
     if (countEl) countEl.textContent = (prefix + " " + shown + " " + suffix).trim();
+    if (noResults) noResults.hidden = cards.length === 0 || shown !== 0;
   }
 
   pills.forEach((p) => {
     p.addEventListener("click", () => {
-      pills.forEach((x) => x.classList.remove("active"));
+      pills.forEach((x) => {
+        x.classList.remove("active");
+        x.setAttribute("aria-pressed", "false");
+      });
       p.classList.add("active");
+      p.setAttribute("aria-pressed", "true");
       activeCat = p.getAttribute("data-cat") || "all";
       applyFilter();
     });
   });
 
   if (searchInput) searchInput.addEventListener("input", applyFilter);
+  if (resetButton) resetButton.addEventListener("click", () => {
+    if (searchInput) searchInput.value = "";
+    activeCat = "all";
+    pills.forEach((p) => {
+      const selected = p.getAttribute("data-cat") === "all";
+      p.classList.toggle("active", selected);
+      p.setAttribute("aria-pressed", String(selected));
+    });
+    applyFilter();
+    if (searchInput) searchInput.focus();
+  });
+  applyFilter();
 })();

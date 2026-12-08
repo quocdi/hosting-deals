@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name='impact-site-verification' value='13ed14d2-c048-4fa3-9c06-965ba332b812'>
-  <title>VPSPromos.com — Die besten Webhosting-, VPS-, Cloud- &amp; Domain-Gutscheine</title>
+  <title>VPSPromos.com — Hosting- und VPS-Angebote mit klaren Preisen und Zahlungszeiträumen</title>
   <meta name="description" content="Hosting- und VPS-Angebote aus veröffentlichten Quellen. Prüfe Preise und Bedingungen beim Anbieter.">
   <link rel="canonical" href="https://vpspromos.com/de/">
   <link rel="alternate" hreflang="en" href="https://vpspromos.com/en/">
@@ -18,7 +18,7 @@
   <meta property="og:description" content="Hosting- und VPS-Angebote aus veröffentlichten Quellen. Prüfe Preise und Bedingungen beim Anbieter.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vpspromos.com/de/">
-  <link rel="stylesheet" href="../assets/style.css?v=4">
+  <link rel="stylesheet" href="../assets/style.css?v=5">
 </head>
 <body data-copied-prefix="Gutscheincode kopiert: ">
   <header class="topbar">
@@ -36,10 +36,10 @@
 
   <section class="hero">
     <div class="container">
-      <h1>Die besten Webhosting-, VPS-, Cloud- &amp; Domain-Gutscheine</h1>
+      <h1>Hosting- und VPS-Angebote mit klaren Preisen und Zahlungszeiträumen</h1>
       <p>Hosting- und VPS-Angebote aus veröffentlichten Quellen. Prüfe Preise und Bedingungen beim Anbieter.</p>
       <div class="search-bar">
-        <input id="searchInput" type="search" placeholder="Suche nach Hetzner, Contabo, Cloudways, Hostinger, Vultr..." aria-label="Search">
+        <input id="searchInput" type="search" placeholder="Tarife, Anbieter oder Ausstattung suchen…" aria-label="Angebote suchen">
         <span>🔍 Suchen</span>
       </div>
     </div>
@@ -49,11 +49,11 @@
     
     <div class="filters">
       <div class="pill-group">
-        <button class="pill active" type="button" data-cat="all">Alle</button>
-        <button class="pill" type="button" data-cat="Hosting">Hosting</button>
-        <button class="pill" type="button" data-cat="VPS">VPS</button>
-        <button class="pill" type="button" data-cat="Cloud">Cloud</button>
-        <button class="pill" type="button" data-cat="Tên miền">Domains</button>
+        <button class="pill active" type="button" data-cat="all" aria-pressed="true">Alle</button>
+        <button class="pill" type="button" data-cat="Hosting" aria-pressed="false">Hosting</button>
+        <button class="pill" type="button" data-cat="VPS" aria-pressed="false">VPS</button>
+        <button class="pill" type="button" data-cat="Cloud" aria-pressed="false">Cloud</button>
+        <button class="pill" type="button" data-cat="Tên miền" aria-pressed="false">Domains</button>
       </div>
       <div id="visibleCount" class="count-note" data-prefix="Angezeigt:" data-suffix="Angebote">
         Angezeigt: 2 Angebote
@@ -72,8 +72,9 @@
         </div>
         <h2><a href="posts/tino-vps-20gb-nvme-plan.html">Tino VPS 20 GB NVMe: 6.567.000 VND Vorauszahlung für 60 Monate</a></h2>
         <p class="card-excerpt">Tino nennt für VPS 20 GB NVMe rechnerisch 109.450 VND pro Monat bei einer Vorauszahlung von 6.567.000 VND für 60 Monate.</p>
-        <div class="coupon-row"><span class="coupon-code">Kein Gutscheincode in der Quelle</span><span style="font-size:0.78rem;color:#16a34a;font-weight:700;">Bedingungen prüfen</span></div>
+        
         <div class="card-date">Kategorie: VPS · Aktualisiert: 2026-12-08</div>
+        <p class="affiliate-notice">Affiliate-Link: Bei einem berechtigten Kauf können wir eine Provision erhalten. <a href="editorial-policy.html">So funktionieren Affiliate-Links</a></p>
         <div class="card-actions">
           <a class="btn-primary" href="https://tino.vn/vps-gia-re?affid=16082" target="_blank" rel="nofollow sponsored noopener">Zum Deal →</a>
           <a class="btn-secondary" href="posts/tino-vps-20gb-nvme-plan.html">Details</a>
@@ -89,23 +90,29 @@
         </div>
         <h2><a href="posts/tino-wh-mini-hosting-plan.html">Tino WH Mini: 1.287.000 VND Vorauszahlung für 60 Monate</a></h2>
         <p class="card-excerpt">Tino nennt für WH Mini rechnerisch 21.450 VND pro Monat bei einer Vorauszahlung von 1.287.000 VND für 60 Monate.</p>
-        <div class="coupon-row"><span class="coupon-code">Kein Gutscheincode in der Quelle</span><span style="font-size:0.78rem;color:#16a34a;font-weight:700;">Bedingungen prüfen</span></div>
+        
         <div class="card-date">Kategorie: Hosting · Aktualisiert: 2026-12-08</div>
+        <p class="affiliate-notice">Affiliate-Link: Bei einem berechtigten Kauf können wir eine Provision erhalten. <a href="editorial-policy.html">So funktionieren Affiliate-Links</a></p>
         <div class="card-actions">
           <a class="btn-primary" href="https://tino.vn/hosting-gia-re?affid=16082" target="_blank" rel="nofollow sponsored noopener">Zum Deal →</a>
           <a class="btn-secondary" href="posts/tino-wh-mini-hosting-plan.html">Details</a>
         </div>
       </article>
     </section>
+    <section id="noResults" class="no-results" role="status" aria-live="polite" hidden>
+      <p>Keine Angebote passen zu deiner Suche und Kategorie.</p>
+      <button id="resetFilters" class="btn-secondary" type="button">Suche löschen und alle Angebote zeigen</button>
+    </section>
   </main>
 
   <footer>
     <div class="container">
-      <p><strong>VPSPromos.com</strong> © 2026.</p>
-      <p style="margin-top:6px;">Einige Links sind Affiliate-Links. Für berechtigte Käufe können wir eine Provision erhalten. Preise und Bedingungen legt der Anbieter fest.</p>
+      <p><strong>VPSPromos.com</strong> © 2026 · <a href="index.html">Zur Startseite</a></p>
+      <nav class="footer-links" aria-label="Informationen zur Website"><a href="about.html">Über uns</a><a href="editorial-policy.html">Redaktion &amp; Affiliate-Links</a><a href="privacy.html">Datenschutz</a><a href="contact.html">Kontakt &amp; Korrekturen</a></nav>
+      <p>Einige Links sind Affiliate-Links. Für berechtigte Käufe können wir eine Provision erhalten. Preise und Bedingungen legt der Anbieter fest.</p>
     </div>
   </footer>
   <div id="toast" class="toast"></div>
-  <script src="../assets/app.js?v=3"></script>
+  <script src="../assets/app.js?v=4"></script>
 </body>
 </html>

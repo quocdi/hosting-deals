@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name='impact-site-verification' value='13ed14d2-c048-4fa3-9c06-965ba332b812'>
-  <title>VPSPromos.com — 最新レンタルサーバー・VPS・クラウド・ドメイン割引クーポン</title>
+  <title>VPSPromos.com — 価格と支払期間がわかるHosting・VPSプラン情報</title>
   <meta name="description" content="公開された情報源からHosting・VPSの特典を収集。価格と条件は提供元で確認してください。">
   <link rel="canonical" href="https://vpspromos.com/ja/">
   <link rel="alternate" hreflang="en" href="https://vpspromos.com/en/">
@@ -18,7 +18,7 @@
   <meta property="og:description" content="公開された情報源からHosting・VPSの特典を収集。価格と条件は提供元で確認してください。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vpspromos.com/ja/">
-  <link rel="stylesheet" href="../assets/style.css?v=4">
+  <link rel="stylesheet" href="../assets/style.css?v=5">
 </head>
 <body data-copied-prefix="クーポンをコピーしました: ">
   <header class="topbar">
@@ -36,10 +36,10 @@
 
   <section class="hero">
     <div class="container">
-      <h1>最新レンタルサーバー・VPS・クラウド・ドメイン割引クーポン</h1>
+      <h1>価格と支払期間がわかるHosting・VPSプラン情報</h1>
       <p>公開された情報源からHosting・VPSの特典を収集。価格と条件は提供元で確認してください。</p>
       <div class="search-bar">
-        <input id="searchInput" type="search" placeholder="Cloudways, Vultr, Hostinger, RackNerd, Hetzner などを検索..." aria-label="Search">
+        <input id="searchInput" type="search" placeholder="プラン、提供元、仕様を検索…" aria-label="特典を検索">
         <span>🔍 検索</span>
       </div>
     </div>
@@ -49,11 +49,11 @@
     
     <div class="filters">
       <div class="pill-group">
-        <button class="pill active" type="button" data-cat="all">すべて</button>
-        <button class="pill" type="button" data-cat="Hosting">ホスティング</button>
-        <button class="pill" type="button" data-cat="VPS">VPS</button>
-        <button class="pill" type="button" data-cat="Cloud">クラウド</button>
-        <button class="pill" type="button" data-cat="Tên miền">ドメイン</button>
+        <button class="pill active" type="button" data-cat="all" aria-pressed="true">すべて</button>
+        <button class="pill" type="button" data-cat="Hosting" aria-pressed="false">ホスティング</button>
+        <button class="pill" type="button" data-cat="VPS" aria-pressed="false">VPS</button>
+        <button class="pill" type="button" data-cat="Cloud" aria-pressed="false">クラウド</button>
+        <button class="pill" type="button" data-cat="Tên miền" aria-pressed="false">ドメイン</button>
       </div>
       <div id="visibleCount" class="count-note" data-prefix="表示中:" data-suffix="件のセール">
         表示中: 2 件のセール
@@ -72,8 +72,9 @@
         </div>
         <h2><a href="posts/tino-vps-20gb-nvme-plan.html">Tino VPS 20 GB NVMe：60か月分を一括払い、6,567,000 VND</a></h2>
         <p class="card-excerpt">TinoのVPS 20 GB NVMeは、60か月分の6,567,000 VNDを前払いする場合、月額換算で109,450 VNDと掲載されています。</p>
-        <div class="coupon-row"><span class="coupon-code">情報源にクーポンの記載なし</span><span style="font-size:0.78rem;color:#16a34a;font-weight:700;">条件を確認</span></div>
+        
         <div class="card-date">カテゴリー: VPS · 更新日: 2026-12-08</div>
+        <p class="affiliate-notice">アフィリエイトリンク：対象となる購入により報酬を受け取る場合があります。 <a href="editorial-policy.html">アフィリエイトリンクの仕組み</a></p>
         <div class="card-actions">
           <a class="btn-primary" href="https://tino.vn/vps-gia-re?affid=16082" target="_blank" rel="nofollow sponsored noopener">お得に申し込む →</a>
           <a class="btn-secondary" href="posts/tino-vps-20gb-nvme-plan.html">詳細を見る</a>
@@ -89,23 +90,29 @@
         </div>
         <h2><a href="posts/tino-wh-mini-hosting-plan.html">Tino WH Mini：60か月分を一括払い、1,287,000 VND</a></h2>
         <p class="card-excerpt">TinoのWH Miniは、60か月分の1,287,000 VNDを前払いする場合、月額換算で21,450 VNDと掲載されています。</p>
-        <div class="coupon-row"><span class="coupon-code">情報源にクーポンの記載なし</span><span style="font-size:0.78rem;color:#16a34a;font-weight:700;">条件を確認</span></div>
+        
         <div class="card-date">カテゴリー: ホスティング · 更新日: 2026-12-08</div>
+        <p class="affiliate-notice">アフィリエイトリンク：対象となる購入により報酬を受け取る場合があります。 <a href="editorial-policy.html">アフィリエイトリンクの仕組み</a></p>
         <div class="card-actions">
           <a class="btn-primary" href="https://tino.vn/hosting-gia-re?affid=16082" target="_blank" rel="nofollow sponsored noopener">お得に申し込む →</a>
           <a class="btn-secondary" href="posts/tino-wh-mini-hosting-plan.html">詳細を見る</a>
         </div>
       </article>
     </section>
+    <section id="noResults" class="no-results" role="status" aria-live="polite" hidden>
+      <p>検索語とカテゴリに一致する特典はありません。</p>
+      <button id="resetFilters" class="btn-secondary" type="button">検索を解除してすべての特典を表示</button>
+    </section>
   </main>
 
   <footer>
     <div class="container">
-      <p><strong>VPSPromos.com</strong> © 2026.</p>
-      <p style="margin-top:6px;">一部のリンクはアフィリエイトリンクです。対象の購入により報酬を受け取る場合があります。価格と条件は提供元が定めます。</p>
+      <p><strong>VPSPromos.com</strong> © 2026 · <a href="index.html">ホームへ戻る</a></p>
+      <nav class="footer-links" aria-label="サイト情報"><a href="about.html">このサイトについて</a><a href="editorial-policy.html">編集・アフィリエイト方針</a><a href="privacy.html">プライバシー</a><a href="contact.html">お問い合わせ・訂正</a></nav>
+      <p>一部のリンクはアフィリエイトリンクです。対象の購入により報酬を受け取る場合があります。価格と条件は提供元が定めます。</p>
     </div>
   </footer>
   <div id="toast" class="toast"></div>
-  <script src="../assets/app.js?v=3"></script>
+  <script src="../assets/app.js?v=4"></script>
 </body>
 </html>

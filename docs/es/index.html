@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name='impact-site-verification' value='13ed14d2-c048-4fa3-9c06-965ba332b812'>
-  <title>VPSPromos.com — Mejores Cupones y Ofertas de Hosting, VPS, Cloud y Dominios</title>
+  <title>VPSPromos.com — Ofertas de hosting y VPS con precios y plazos de pago claros</title>
   <meta name="description" content="Ofertas de hosting y VPS recopiladas de fuentes publicadas. Consulta precios y condiciones con el proveedor.">
   <link rel="canonical" href="https://vpspromos.com/es/">
   <link rel="alternate" hreflang="en" href="https://vpspromos.com/en/">
@@ -18,7 +18,7 @@
   <meta property="og:description" content="Ofertas de hosting y VPS recopiladas de fuentes publicadas. Consulta precios y condiciones con el proveedor.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vpspromos.com/es/">
-  <link rel="stylesheet" href="../assets/style.css?v=4">
+  <link rel="stylesheet" href="../assets/style.css?v=5">
 </head>
 <body data-copied-prefix="Cupón copiado: ">
   <header class="topbar">
@@ -36,10 +36,10 @@
 
   <section class="hero">
     <div class="container">
-      <h1>Mejores Cupones y Ofertas de Hosting, VPS, Cloud y Dominios</h1>
+      <h1>Ofertas de hosting y VPS con precios y plazos de pago claros</h1>
       <p>Ofertas de hosting y VPS recopiladas de fuentes publicadas. Consulta precios y condiciones con el proveedor.</p>
       <div class="search-bar">
-        <input id="searchInput" type="search" placeholder="Buscar Cloudways, Hostinger, Vultr, RackNerd, Hetzner..." aria-label="Search">
+        <input id="searchInput" type="search" placeholder="Buscar planes, proveedores o características…" aria-label="Buscar ofertas">
         <span>🔍 Buscar</span>
       </div>
     </div>
@@ -49,11 +49,11 @@
     
     <div class="filters">
       <div class="pill-group">
-        <button class="pill active" type="button" data-cat="all">Todos</button>
-        <button class="pill" type="button" data-cat="Hosting">Hosting</button>
-        <button class="pill" type="button" data-cat="VPS">VPS</button>
-        <button class="pill" type="button" data-cat="Cloud">Cloud</button>
-        <button class="pill" type="button" data-cat="Tên miền">Dominios</button>
+        <button class="pill active" type="button" data-cat="all" aria-pressed="true">Todos</button>
+        <button class="pill" type="button" data-cat="Hosting" aria-pressed="false">Hosting</button>
+        <button class="pill" type="button" data-cat="VPS" aria-pressed="false">VPS</button>
+        <button class="pill" type="button" data-cat="Cloud" aria-pressed="false">Cloud</button>
+        <button class="pill" type="button" data-cat="Tên miền" aria-pressed="false">Dominios</button>
       </div>
       <div id="visibleCount" class="count-note" data-prefix="Mostrando" data-suffix="ofertas">
         Mostrando 2 ofertas
@@ -72,8 +72,9 @@
         </div>
         <h2><a href="posts/tino-vps-20gb-nvme-plan.html">Tino VPS 20 GB NVMe: 6.567.000 VND por adelantado por 60 meses</a></h2>
         <p class="card-excerpt">Tino anuncia VPS 20 GB NVMe por el equivalente de 109.450 VND al mes, al pagar 6.567.000 VND por adelantado por 60 meses.</p>
-        <div class="coupon-row"><span class="coupon-code">La fuente no indica un cupón</span><span style="font-size:0.78rem;color:#16a34a;font-weight:700;">Ver condiciones</span></div>
+        
         <div class="card-date">Categoría: VPS · Actualizado: 2026-12-08</div>
+        <p class="affiliate-notice">Enlace de afiliado: podemos recibir una comisión por una compra que cumpla los requisitos. <a href="editorial-policy.html">Cómo funcionan los enlaces de afiliado</a></p>
         <div class="card-actions">
           <a class="btn-primary" href="https://tino.vn/vps-gia-re?affid=16082" target="_blank" rel="nofollow sponsored noopener">Ver Oferta →</a>
           <a class="btn-secondary" href="posts/tino-vps-20gb-nvme-plan.html">Detalles</a>
@@ -89,23 +90,29 @@
         </div>
         <h2><a href="posts/tino-wh-mini-hosting-plan.html">Tino WH Mini: 1.287.000 VND por adelantado por 60 meses</a></h2>
         <p class="card-excerpt">Tino anuncia WH Mini por el equivalente de 21.450 VND al mes, al pagar 1.287.000 VND por adelantado por 60 meses.</p>
-        <div class="coupon-row"><span class="coupon-code">La fuente no indica un cupón</span><span style="font-size:0.78rem;color:#16a34a;font-weight:700;">Ver condiciones</span></div>
+        
         <div class="card-date">Categoría: Hosting · Actualizado: 2026-12-08</div>
+        <p class="affiliate-notice">Enlace de afiliado: podemos recibir una comisión por una compra que cumpla los requisitos. <a href="editorial-policy.html">Cómo funcionan los enlaces de afiliado</a></p>
         <div class="card-actions">
           <a class="btn-primary" href="https://tino.vn/hosting-gia-re?affid=16082" target="_blank" rel="nofollow sponsored noopener">Ver Oferta →</a>
           <a class="btn-secondary" href="posts/tino-wh-mini-hosting-plan.html">Detalles</a>
         </div>
       </article>
     </section>
+    <section id="noResults" class="no-results" role="status" aria-live="polite" hidden>
+      <p>Ninguna oferta coincide con tu búsqueda y categoría.</p>
+      <button id="resetFilters" class="btn-secondary" type="button">Borrar búsqueda y mostrar todas las ofertas</button>
+    </section>
   </main>
 
   <footer>
     <div class="container">
-      <p><strong>VPSPromos.com</strong> © 2026.</p>
-      <p style="margin-top:6px;">Algunos enlaces son de afiliado. Podemos recibir una comisión por compras que cumplan los requisitos. El proveedor establece precios y condiciones.</p>
+      <p><strong>VPSPromos.com</strong> © 2026 · <a href="index.html">Volver al inicio</a></p>
+      <nav class="footer-links" aria-label="Información del sitio"><a href="about.html">Acerca de</a><a href="editorial-policy.html">Política editorial y de afiliación</a><a href="privacy.html">Privacidad</a><a href="contact.html">Contacto y correcciones</a></nav>
+      <p>Algunos enlaces son de afiliado. Podemos recibir una comisión por compras que cumplan los requisitos. El proveedor establece precios y condiciones.</p>
     </div>
   </footer>
   <div id="toast" class="toast"></div>
-  <script src="../assets/app.js?v=3"></script>
+  <script src="../assets/app.js?v=4"></script>
 </body>
 </html>

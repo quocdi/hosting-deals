@@ -1,5 +1,14 @@
+[hidden] { display: none !important; }
 .source-note { background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:12px; margin:12px 0; font-size:.88rem; }
 .source-note p { margin:6px 0 0; color:#475569; }
+.affiliate-notice { color:#475569; font-size:.84rem; margin:10px 0; }
+.affiliate-notice a { text-decoration:underline; }
+.footer-links { display:flex; flex-wrap:wrap; gap:8px 22px; margin:12px 0; }
+.container.info-wrap { max-width:900px; padding-top:32px; padding-bottom:32px; }
+.info-wrap .article-main { width:100%; }
+.info-updated { color:#475569; font-size:.88rem; margin:12px 0; }
+.no-results { padding:24px; margin:12px 0 28px; text-align:center; border:1px solid #e2e8f0; border-radius:14px; background:#fff; }
+.no-results p { margin-bottom:14px; }
 :root {
   --bg: #f8fafc;
   --surface: #ffffff;
