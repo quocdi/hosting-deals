@@ -1,9 +1,9 @@
 {
-  "run_at": "2026-12-15T13:55:30.016693+00:00",
+  "run_at": "2026-12-16T08:31:58.455888+00:00",
   "mode": "hunt",
   "created": 0,
   "updated": 0,
-  "unchanged": 7,
+  "unchanged": 8,
   "dry_run": false,
   "disabled_feeds": [
     {
@@ -58,11 +58,11 @@
     ],
     "checked_articles": []
   },
-  "withdrawn_after_check": 2,
+  "withdrawn_after_check": 0,
   "feeds": {
     "feeds_total": 13,
-    "feeds_ok": 11,
-    "feeds_failed": 2
+    "feeds_ok": 12,
+    "feeds_failed": 1
   },
   "articles": 23,
   "published": 0,
