@@ -4,6 +4,17 @@
     <title>Ofertas Hosting y VPS Globales</title>
     <link>https://vpspromos.com/es/</link>
     <description>Ofertas de hosting y VPS recopiladas de fuentes publicadas. Consulta precios y condiciones con el proveedor.</description>
-
+    <item>
+      <title>Tino VPS 20 GB NVMe: 6.567.000 VND por adelantado por 60 meses</title>
+      <link>https://vpspromos.com/es/posts/tino-vps-20gb-nvme-plan.html</link>
+      <description>Tino anuncia VPS 20 GB NVMe por el equivalente de 109.450 VND al mes, al pagar 6.567.000 VND por adelantado por 60 meses.</description>
+      <guid>https://vpspromos.com/es/posts/tino-vps-20gb-nvme-plan.html</guid>
+    </item>
+    <item>
+      <title>Tino WH Mini: 1.287.000 VND por adelantado por 60 meses</title>
+      <link>https://vpspromos.com/es/posts/tino-wh-mini-hosting-plan.html</link>
+      <description>Tino anuncia WH Mini por el equivalente de 21.450 VND al mes, al pagar 1.287.000 VND por adelantado por 60 meses.</description>
+      <guid>https://vpspromos.com/es/posts/tino-wh-mini-hosting-plan.html</guid>
+    </item>
   </channel>
 </rss>
