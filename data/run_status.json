@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-20T12:11:20.999938+00:00",
+  "run_at": "2026-12-20T14:32:46.758104+00:00",
   "mode": "hunt",
   "created": 0,
   "updated": 0,
@@ -49,14 +49,14 @@
         "source_id": "official_tinohost_wh_mini",
         "source_url": "https://tino.vn/hosting-gia-re",
         "title": "Tino WH Mini: 1,287,000 VND upfront for 60 months",
-        "reviewed_at": "2026-12-20T12:11:20.999938+00:00",
+        "reviewed_at": "2026-12-20T14:32:46.758104+00:00",
         "source_fingerprint": "f9c7fe87151308b27ebfead53c8174078aad56e136c115360511dc72a9b900c5"
       },
       {
         "source_id": "official_tinohost_vps_20gb_nvme",
         "source_url": "https://tino.vn/vps-gia-re",
         "title": "Tino VPS 20 GB NVMe: 6,567,000 VND upfront for 60 months",
-        "reviewed_at": "2026-12-20T12:11:20.999938+00:00",
+        "reviewed_at": "2026-12-20T14:32:46.758104+00:00",
         "source_fingerprint": "3e335509c592884582f85acfc156ddbb7b8c4a006c7aecee302505f14b0bc0c2"
       }
     ]
@@ -65,10 +65,117 @@
   "feeds": {
     "feeds_total": 13,
     "feeds_ok": 12,
-    "feeds_failed": 1
+    "feeds_failed": 1,
+    "results": [
+      {
+        "provider": "cloudways",
+        "feed_index": 1,
+        "url": "https://www.cloudways.com/blog/feed/",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 0
+      },
+      {
+        "provider": "kinsta",
+        "feed_index": 1,
+        "url": "https://kinsta.com/blog/feed/",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 0
+      },
+      {
+        "provider": "liquidweb",
+        "feed_index": 1,
+        "url": "https://www.liquidweb.com/blog/feed/",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 0
+      },
+      {
+        "provider": "scalahosting",
+        "feed_index": 1,
+        "url": "https://www.scalahosting.com/blog/wp-json/wp/v2/posts",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 0
+      },
+      {
+        "provider": "hostinger",
+        "feed_index": 1,
+        "url": "https://www.hostinger.com/blog/feed",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 0
+      },
+      {
+        "provider": "chemicloud",
+        "feed_index": 1,
+        "url": "https://chemicloud.com/blog/feed/",
+        "status": "failed",
+        "http_status": 415,
+        "error_stage": "http",
+        "error_type": "RuntimeError"
+      },
+      {
+        "provider": "racknerd",
+        "feed_index": 1,
+        "url": "https://blog.racknerd.com/feed/",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 0
+      },
+      {
+        "provider": "lowendbox",
+        "feed_index": 1,
+        "url": "https://lowendbox.com/feed/",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 3
+      },
+      {
+        "provider": "lowendbox",
+        "feed_index": 2,
+        "url": "https://lowendtalk.com/categories/offers.rss",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 0
+      },
+      {
+        "provider": "vultr",
+        "feed_index": 1,
+        "url": "https://blogs.vultr.com/rss.xml",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 0
+      },
+      {
+        "provider": "hetzner",
+        "feed_index": 1,
+        "url": "https://www.hetzner.com/blog/rss.xml",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 0
+      },
+      {
+        "provider": "hawkhost",
+        "feed_index": 1,
+        "url": "https://www.hawkhost.com/blog/index.xml",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 2
+      },
+      {
+        "provider": "tinohost",
+        "feed_index": 1,
+        "url": "https://tino.vn/blog/wp-json/wp/v2/posts",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 0
+      }
+    ]
   },
   "articles": 24,
   "published": 2,
-  "needs_review": 22,
-  "expired": 0
+  "needs_review": 21,
+  "expired": 1
 }
