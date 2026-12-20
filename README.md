@@ -156,9 +156,18 @@ Mở `http://localhost:8000` trên máy đang chạy. `--build-only` không vi�
 ## Theo dõi vận hành
 
 - Xem log Actions và báo cáo `data/run_status.json` khi chạy thật bằng CLI: số nguồn thành công, bài mới, bài cập nhật, bài cần duyệt và bài hết hạn. Đối chiếu thêm `disabled_feeds` để biết nguồn nào đã tạm ngừng và lý do; chúng không phải nguồn đã đọc thành công. File báo cáo lượt chạy không chứa doanh thu affiliate.
+- `feeds.results` ghi từng URL thực sự được thử: `provider`, `feed_index` (vị trí bắt đầu từ 1 trong cấu hình), `url`, `status`, `http_status` và số ứng viên `candidates` nếu đọc thành công. Lỗi có `error_stage` (`fetch`, `http` hoặc `parse`) và `error_type`; mã HTTP là `null` khi chưa nhận được phản hồi. URL báo cáo bỏ query/fragment/thông tin đăng nhập và giới hạn 500 ký tự; đối chiếu `provider` + `feed_index` với cấu hình để phân biệt các nguồn cùng đường dẫn. Log lỗi không chép nội dung phản hồi từ xa hoặc thông báo ngoại lệ thô. Một nguồn lỗi vẫn được đếm là thất bại và được thử lại ở lượt săn tiếp theo.
 - Nếu không có bài mới, xem nguồn có bài ưu đãi đủ điều kiện trong 30 ngày gần nhất hay không. Không bổ sung bài giả để đủ chỉ tiêu `count`.
 - Nếu không thấy link affiliate, chạy `--check`, kiểm tra placeholder, `affiliate_enabled` và trạng thái bài. Nếu deploy lỗi, xem lỗi Pages/environment hoặc thay đổi nhánh; không bỏ kiểm thử để ép xuất bản.
 - Mặc định **không gửi Facebook/Telegram**. Chỉ khi chủ tài khoản chủ động cho phép và cấu hình tài khoản mới dùng cờ `--share`; workflow hiện luôn dùng `--no-share`.
+
+### Rà soát nguồn và nội dung ngày 20/12/2026
+
+RSS ChemiCloud trả HTTP 415 trong lượt chạy lúc 12:11 UTC, trong khi lượt trước lúc 04:57 UTC vẫn đọc đủ 13 nguồn. Chưa có bằng chứng về địa chỉ RSS thay thế. Nguồn được giữ trong cấu hình để kiểm tra lại; việc bổ sung chẩn đoán không có nghĩa lỗi phía nguồn đã được sửa. Xem kết quả mới nhất trong `data/run_status.json`, không dùng kết quả kiểm thử giả lập làm bằng chứng nguồn đang hoạt động.
+
+`data/editorial_reviews.json` lưu quyết định, lý do và nguồn đối chiếu cho 22 bài chờ duyệt tại thời điểm rà soát. Chiến dịch HawkHost Cyber Monday được chuyển sang `expired` vì [thông báo chính thức](https://www.hawkhost.com/blog/2026-11-30-hawk-host-cyber-monday-sale/) ghi kết thúc ngày 07/12/2026; không suy đoán giờ hoặc múi giờ để tạo `expires_at`. 21 bài còn lại tiếp tục `needs_review`, gồm thông báo cũ, giveaway, nguồn giáo dục không chứng minh ưu đãi và nội dung thiếu điều kiện. Không bài nào được xuất bản thêm trong lượt rà soát này.
+
+Các lý do riêng trong bản rà soát là quyết định biên tập thủ công: lượt nhập nguồn sau giữ trạng thái cần kiểm tra/hết hạn, kể cả khi nội dung nguồn thay đổi. Chỉ duyệt lại sau khi xác minh và sửa nội dung. Nhật ký rà soát là bản ghi tại thời điểm kiểm tra, không thay thế trạng thái hiện tại trong `data/articles.json` và không chứng minh hoa hồng hay chương trình affiliate đã được duyệt.
 
 ### Kiểm tra triển khai ngày 06/12/2026
 

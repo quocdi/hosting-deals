@@ -1,0 +1,156 @@
+{
+  "reviewed_at": "2026-12-20T14:30:09.792694+00:00",
+  "basis_commit": "00256fcab3328261ec90870e260076b6bf6913e3",
+  "scope": "Editorial review of the 22 held articles; this is not affiliate approval, a commission report or a checkout verification.",
+  "summary": {
+    "reviewed": 22,
+    "published_by_this_review": 0,
+    "held": 21,
+    "expired": 1
+  },
+  "reasons": {
+    "giveaway_roundup": "The draft mixes giveaways with hosting offers and overlaps other RackNerd announcements. Review the exact current plans and rewrite as one focused hosting offer. This does not establish that every underlying offer has expired.",
+    "offer_terms_incomplete": "The official current campaign announcement was found, but the draft omits billing and renewal conditions. Product-page and checkout availability were not verified. Keep held for a factual rewrite; affiliate participation is not established.",
+    "historical_offer_unverified": "The advertised prices and coupons from this earlier campaign have not been confirmed as available now. No unsupported expiry date is assigned.",
+    "source_campaign_ended": "The official HawkHost Cyber Monday announcement states an end date of December 7, 2026. Mark this campaign expired. The source does not specify an exact ending time or timezone, so expires_at remains empty.",
+    "legacy_claims_unverified": "The legacy draft contains promotional or product claims that have not all been verified against current official terms. Review specific plans, billing and renewal conditions before publication.",
+    "coupon_unverified": "The WIN-30OFF coupon, starting price and recurring-discount claims have not been verified against current official terms.",
+    "non_offer_source": "The source is an educational article and does not substantiate the promotion in the draft. Remove unsupported discounts and automatic-activation claims before considering a separate guide.",
+    "referral_offer_unverified": "The draft promises automatic EUR 20 credit, but no issued referral link or verified current eligibility terms are recorded.",
+    "merchant_mapping_required": "The draft describes HostCry but is stored under the LowEndBox aggregator. Verify the merchant and official offer, then correct the provider mapping before publication."
+  },
+  "records": [
+    {
+      "slug": "bonus-code-win-an-asus-rog-xbox-handheld-apple-airpods-pro-3-and-more-from",
+      "status": "needs_review",
+      "review_reason": "giveaway_roundup",
+      "source_url": "https://lowendbox.com/blog/bonus-code-win-an-asus-rog-xbox-handheld-apple-airpods-pro-3-and-more-from-racknerd-get-a-1gb-vps-for-only-21-99-year/"
+    },
+    {
+      "slug": "year-end-sale-2026-everything-you-need-to-promote-chemicloud",
+      "status": "needs_review",
+      "review_reason": "offer_terms_incomplete",
+      "source_url": "https://chemicloud.com/blog/affiliates-promotions/"
+    },
+    {
+      "slug": "hawkhost-hawk-host-early-black-friday-week-sale-80-discounts",
+      "status": "needs_review",
+      "review_reason": "historical_offer_unverified",
+      "source_url": "https://www.hawkhost.com/blog/2026-11-17-hawk-host-early-black-friday-week-sale/"
+    },
+    {
+      "slug": "hawkhost-hawk-host-black-friday-week-sale-80-discounts",
+      "status": "needs_review",
+      "review_reason": "historical_offer_unverified",
+      "source_url": "https://www.hawkhost.com/blog/2026-11-23-hawk-host-black-friday-week-sale/"
+    },
+    {
+      "slug": "hawkhost-hawk-host-cyber-monday-sale-80-discounts",
+      "status": "expired",
+      "review_reason": "source_campaign_ended",
+      "source_url": "https://www.hawkhost.com/blog/2026-11-30-hawk-host-cyber-monday-sale/"
+    },
+    {
+      "slug": "bonus-code-win-an-asus-rog-xbox-handheld-apple-airpods-pro-3-and-tons-more",
+      "status": "needs_review",
+      "review_reason": "giveaway_roundup",
+      "source_url": "https://lowendbox.com/blog/bonus-code-win-an-asus-rog-xbox-handheld-apple-airpods-pro-3-and-tons-more-from-racknerd-get-a-1gb-vps-for-only-21-99-year/"
+    },
+    {
+      "slug": "racknerds-black-friday-takeover-new-deals-new-tech-adminbolt-hosting",
+      "status": "needs_review",
+      "review_reason": "giveaway_roundup",
+      "source_url": "https://lowendtalk.com/discussion/223558/racknerd-s-black-friday-takeover-new-deals-new-tech-adminbolt-hosting-hundreds-of-giveaways"
+    },
+    {
+      "slug": "cyber-monday-racknerd-deals-still-available-kvm-vps-from-15-98-year",
+      "status": "needs_review",
+      "review_reason": "historical_offer_unverified",
+      "source_url": "https://lowendbox.com/blog/cyber-monday-racknerd-deals-still-available-kvm-vps-from-15-98-year-adminbolt-hosting-from-9-49-year-the-new-ctrl-panel-and-hundreds-of-giveaways/"
+    },
+    {
+      "slug": "giveaway-racknerds-massive-christmas-2026-giveaway-has-started-win-an-asus",
+      "status": "needs_review",
+      "review_reason": "giveaway_roundup",
+      "source_url": "https://lowendbox.com/blog/giveaway-racknerds-massive-christmas-2026-giveaway-has-started-win-an-asus-rog-xbox-handheld-apple-airpods-pro-3-and-tons-more-get-a-1gb-vps-for-only-15-98-year/"
+    },
+    {
+      "slug": "racknerd-amd-ryzen-nvme-vps-specials-high-speed-deals",
+      "status": "needs_review",
+      "review_reason": "legacy_claims_unverified",
+      "source_url": "https://www.racknerd.com/"
+    },
+    {
+      "slug": "racknerd-cpanel-shared-hosting-deals-litespeed-free-ssl",
+      "status": "needs_review",
+      "review_reason": "legacy_claims_unverified",
+      "source_url": "https://www.racknerd.com/shared-hosting"
+    },
+    {
+      "slug": "vultr-cloud-vps-global-locations-tokyo-singapore-promo",
+      "status": "needs_review",
+      "review_reason": "legacy_claims_unverified",
+      "source_url": "https://www.vultr.com/"
+    },
+    {
+      "slug": "cloudways-managed-cloud-hosting-promo-free-trial-discount",
+      "status": "needs_review",
+      "review_reason": "legacy_claims_unverified",
+      "source_url": "https://www.cloudways.com/en/"
+    },
+    {
+      "slug": "hostinger-wordpress-vps-hosting-up-to-75-off-free-domain",
+      "status": "needs_review",
+      "review_reason": "legacy_claims_unverified",
+      "source_url": "https://www.hostinger.com/"
+    },
+    {
+      "slug": "racknerd-budget-kvm-vps-specials-coupon-win-30off",
+      "status": "needs_review",
+      "review_reason": "coupon_unverified",
+      "source_url": "https://www.racknerd.com/"
+    },
+    {
+      "slug": "lowendbox-let-the-resilience-ladder-backups-snapshots-dr-shared-storage-h",
+      "status": "needs_review",
+      "review_reason": "non_offer_source",
+      "source_url": "https://lowendbox.com/blog/the-resilience-ladder-backups-snapshots-dr-shared-storage-ha-and-when-each-is-worth-the-cost/"
+    },
+    {
+      "slug": "namecheap-domain-registration-ssl-hosting-promo-deals",
+      "status": "needs_review",
+      "review_reason": "legacy_claims_unverified",
+      "source_url": "https://www.namecheap.com/promos/coupons/"
+    },
+    {
+      "slug": "hetzner-cloud-vps-europe-20-euro-credit-server-auction",
+      "status": "needs_review",
+      "review_reason": "referral_offer_unverified",
+      "source_url": "https://www.hetzner.com/cloud"
+    },
+    {
+      "slug": "azdigi-nvme-hosting-vps-vietnam-promo-up-to-40-off",
+      "status": "needs_review",
+      "review_reason": "legacy_claims_unverified",
+      "source_url": "https://azdigi.com/blog/tin-tuc/khuyen-mai/"
+    },
+    {
+      "slug": "hostcry-vps-deal-4gb-ram-5tb-bandwidth-in-buffalo-for-7-99-mo",
+      "status": "needs_review",
+      "review_reason": "merchant_mapping_required",
+      "source_url": "https://lowendbox.com/blog/hostcry-4gb-vps-for-only-7-99-month-in-buffalo-ny-big-bandwidth-too/"
+    },
+    {
+      "slug": "kinsta-cloud-special-offer-fix-slow-woocommerce-checkouts-today",
+      "status": "needs_review",
+      "review_reason": "non_offer_source",
+      "source_url": "https://kinsta.com/blog/your-black-friday-campaign/"
+    },
+    {
+      "slug": "cloudways-black-friday-deal-stop-website-crashes-save-big",
+      "status": "needs_review",
+      "review_reason": "non_offer_source",
+      "source_url": "https://www.cloudways.com/blog/black-friday-website-crash/"
+    }
+  ]
+}
