@@ -387,6 +387,16 @@ def parse_feed_xml(
     return deals
 
 
+def _feed_report_url(url: str) -> str:
+    """Keep a bounded source label without query values or credentials."""
+    try:
+        host, _ = _public_target(url)
+        parsed = urlsplit(url)
+        return urlunsplit(("https", host, parsed.path or "/", "", ""))[:500]
+    except (TypeError, ValueError):
+        return "[invalid feed URL]"
+
+
 def hunt_new_deals(
     providers: List[Provider],
     seen_ids: Set[str],
@@ -399,29 +409,45 @@ def hunt_new_deals(
     found: List[DealCandidate] = []
     local_seen: Set[str] = set() if include_seen else set(seen_ids)
     if stats is not None:
-        stats.update(feeds_total=0, feeds_ok=0, feeds_failed=0)
+        stats.update(feeds_total=0, feeds_ok=0, feeds_failed=0, results=[])
     if max_per_provider < 1:
         return found
 
     for provider in providers:
         provider_count = 0
-        for feed_url in provider.feeds:
+        for feed_index, feed_url in enumerate(provider.feeds, start=1):
             if provider_count >= max_per_provider:
                 break
             if stats is not None:
                 stats["feeds_total"] += 1
+            result = {"provider": provider.id, "feed_index": feed_index,
+                      "url": _feed_report_url(feed_url), "status": "failed", "http_status": None}
+            stage = "fetch"
             try:
                 resp = http_get(feed_url, timeout=18, public_only=True)
+                result["http_status"] = resp.status_code
+                stage = "http"
                 resp.raise_for_status()
+                stage = "parse"
                 parsed = parse_feed_xml(resp.text, provider, feed_url, known_providers=providers, max_age_days=max_age_days)
                 parsed.sort(key=lambda deal: deal.published_at, reverse=True)
+                result.update(status="ok", candidates=len(parsed))
                 if stats is not None:
                     stats["feeds_ok"] += 1
             except Exception as exc:
+                # Remote error bodies and exception messages can contain HTML,
+                # request URLs or tokens. Persist only the response status and
+                # failure category; the source remains eligible next run.
+                result.update(error_stage=stage, error_type=type(exc).__name__[:80])
                 if stats is not None:
                     stats["feeds_failed"] += 1
-                logger.warning("Bỏ qua feed %s (%s): %s", provider.name, feed_url, exc)
+                logger.warning("Bỏ qua feed %s (%s, #%s): stage=%s HTTP=%s type=%s",
+                               provider.name, result["url"], feed_index, stage,
+                               result["http_status"], result["error_type"])
                 continue
+            finally:
+                if stats is not None:
+                    stats["results"].append(result)
 
             for deal in parsed:
                 if deal.source_id in local_seen:

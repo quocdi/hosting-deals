@@ -151,10 +151,60 @@ class ScraperTests(unittest.TestCase):
             self.assertEqual(hunt_new_deals([RACKNERD], {deal.source_id}, stats=stats), [])
             self.assertEqual(len(hunt_new_deals([RACKNERD], {deal.source_id}, include_seen=True, stats=stats)), 1)
             self.assertTrue(fetch.call_args.kwargs["public_only"])
-        self.assertEqual(stats, {"feeds_total": 1, "feeds_ok": 1, "feeds_failed": 0})
+        self.assertEqual(stats, {
+            "feeds_total": 1, "feeds_ok": 1, "feeds_failed": 0,
+            "results": [{"provider": "racknerd", "feed_index": 1,
+                         "url": RACKNERD.feeds[0], "status": "ok", "http_status": 200,
+                         "candidates": 1}],
+        })
         with patch("src.scraper.http_get", side_effect=RuntimeError("offline fixture")):
             self.assertEqual(hunt_new_deals([RACKNERD], set(), stats=stats), [])
-        self.assertEqual(stats, {"feeds_total": 1, "feeds_ok": 0, "feeds_failed": 1})
+        self.assertEqual(stats, {
+            "feeds_total": 1, "feeds_ok": 0, "feeds_failed": 1,
+            "results": [{"provider": "racknerd", "feed_index": 1,
+                         "url": RACKNERD.feeds[0], "status": "failed", "http_status": None,
+                         "error_stage": "fetch", "error_type": "RuntimeError"}],
+        })
+
+    def test_hunt_records_http_rejection_without_hiding_healthy_sources(self):
+        secret = "do-not-persist-this-token"
+        rejected = provider("chemicloud", "ChemiCloud", f"https://chemicloud.com/blog/feed/?token={secret}#private")
+        date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        responses = [HttpResponse(415, f"<html>Unsupported media type {secret}</html>", {}),
+                     HttpResponse(200, rss(date=date, link="https://blog.racknerd.com/sale/"), {})]
+        stats = {}
+        with patch("src.scraper.http_get", side_effect=responses), self.assertLogs("src.scraper", level="WARNING") as logs:
+            deals = hunt_new_deals([rejected, RACKNERD], set(), stats=stats)
+        self.assertEqual([deal.provider.id for deal in deals], ["racknerd"])
+        self.assertEqual((stats["feeds_total"], stats["feeds_ok"], stats["feeds_failed"]), (2, 1, 1))
+        self.assertEqual(stats["results"][0], {
+            "provider": "chemicloud", "feed_index": 1, "url": "https://chemicloud.com/blog/feed/",
+            "status": "failed", "http_status": 415, "error_stage": "http", "error_type": "RuntimeError",
+        })
+        self.assertEqual(stats["results"][1]["status"], "ok")
+        self.assertNotIn(secret, json.dumps(stats) + " ".join(logs.output))
+        self.assertNotIn("<html>", " ".join(logs.output))
+
+    def test_hunt_distinguishes_bad_feed_content_from_transport_failure(self):
+        stats = {}
+        with patch("src.scraper.http_get", return_value=HttpResponse(200, "<rss>not closed", {})):
+            self.assertEqual(hunt_new_deals([RACKNERD], set(), stats=stats), [])
+        result = stats["results"][0]
+        self.assertEqual(result["http_status"], 200)
+        self.assertEqual((result["status"], result["error_stage"], result["error_type"]),
+                         ("failed", "parse", "ParseError"))
+        self.assertEqual(stats["feeds_failed"], 1)
+
+    def test_hunt_diagnostics_do_not_echo_credentials_or_exception_messages(self):
+        source = provider("invalid", "Invalid source", "https://user:private-password@feed.example/feed?token=private-token")
+        stats = {}
+        with patch("src.scraper.http_get", side_effect=ValueError(source.feeds[0])), self.assertLogs("src.scraper", level="WARNING") as logs:
+            self.assertEqual(hunt_new_deals([source], set(), stats=stats), [])
+        self.assertEqual(stats["results"][0]["url"], "[invalid feed URL]")
+        self.assertEqual(stats["results"][0]["error_stage"], "fetch")
+        diagnostic = json.dumps(stats) + " ".join(logs.output)
+        for secret in ("private-password", "private-token", "user:"):
+            self.assertNotIn(secret, diagnostic)
 
     def test_wordpress_reuses_source_validation_and_decodes_rendered_fields(self):
         deal = self.parse(wordpress(), source=TINO)[0]
@@ -214,7 +264,12 @@ class ScraperTests(unittest.TestCase):
         stats = {}
         with patch("src.scraper.http_get", return_value=HttpResponse(200, payload, {"Content-Type": "application/json"})):
             self.assertEqual(len(hunt_new_deals([TINO], set(), stats=stats)), 1)
-        self.assertEqual(stats, {"feeds_total": 1, "feeds_ok": 1, "feeds_failed": 0})
+        self.assertEqual(stats, {
+            "feeds_total": 1, "feeds_ok": 1, "feeds_failed": 0,
+            "results": [{"provider": "tinohost", "feed_index": 1,
+                         "url": "https://tino.vn/blog/wp-json/wp/v2/posts", "status": "ok",
+                         "http_status": 200, "candidates": 1}],
+        })
 
 
 if __name__ == "__main__":
