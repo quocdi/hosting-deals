@@ -68,16 +68,17 @@ Các `commission_note` cũ trong cấu hình chỉ là ghi chú cần kiểm tra
 | HawkHost | `https://www.hawkhost.com/blog/index.xml` | RSS được nút RSS trên blog chính thức công bố; HTTP 200 và XML hợp lệ. |
 | Hetzner | `https://www.hetzner.com/blog/rss.xml` | RSS được thẻ `rel="alternate"` trên blog công bố; HTTP 200 và XML hợp lệ. |
 | ScalaHosting | `https://www.scalahosting.com/blog/wp-json/wp/v2/posts?per_page=5&_fields=id,date_gmt,modified_gmt,link,title,excerpt,content` | REST API được blog công bố; HTTP 200 và mảng bài WordPress JSON hợp lệ. |
+| AZDIGI | `https://azdigi.com/blog/category/khuyen-mai` | Adapter HTML Astro đọc trực tiếp các thẻ `PromotionPostCard` SSR (ngày đăng, URL, hạn `promoteEndDate` và tự lọc thẻ `Đã hết hạn`). |
 
 Đây là nguồn phát hiện bài, không phải cam kết mọi mục đều là deal. Các bài kỹ thuật, thông báo thông thường và chương trình cũ vẫn phải qua bộ lọc và bước duyệt.
 
-**Sáu URL không dùng được đã chuyển từ `feeds` sang `disabled_feeds`**, mỗi URL kèm `reason`. Nhà cung cấp và cấu hình affiliate vẫn được giữ lại. Các URL tạm ngừng không được tính là nguồn thu thập thành công:
+**Sáu URL cũ không dùng được đã chuyển từ `feeds` sang `disabled_feeds`**, mỗi URL kèm `reason`. Nhà cung cấp và cấu hình affiliate vẫn được giữ lại. Các URL tạm ngừng không được tính là nguồn thu thập thành công:
 
 | Nhà cung cấp | Số URL tạm ngừng | Lý do và việc còn cần làm |
 | --- | ---: | --- |
 | Contabo | 1 | HTTP 403; chưa có nguồn công khai thay thế được kiểm chứng. |
 | Namecheap | 1 | RSS và REST công khai trả HTTP 403; cần nguồn offer/coupon được chương trình Impact đã duyệt cấp. |
-| AZDIGI | 2 | RSS cũ trả 404 hoặc HTML; website mới dùng trang `https://azdigi.com/blog/category/khuyen-mai`, cần adapter riêng để lấy ngày và điều kiện từng bài. |
+| AZDIGI | 2 | Hai URL RSS cũ trả 404; đã thay bằng adapter HTML Astro cho `https://azdigi.com/blog/category/khuyen-mai`. |
 | Vietnix | 2 | Vòng lặp chuyển hướng; trang công khai trả HTTP 307 về chính URL đang gọi, chưa có nguồn thay thế hoạt động. |
 
 Tạm ngừng nguồn là ghi nhận giới hạn hiện tại, không có nghĩa lỗi phía nhà cung cấp đã được sửa. Chỉ chuyển URL về `feeds` sau khi kiểm tra định dạng, nội dung và khả năng truy cập thực tế. Bản ghi này mô tả thay đổi cấu hình và kiểm tra nguồn; kết quả CI và triển khai được kiểm tra riêng trong Actions.

@@ -8,6 +8,7 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import List, Set
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
@@ -287,6 +288,128 @@ def _tino_deadline(summary: str) -> str | None:
     return (explicit_times[0] if explicit_times else deadlines[0]).astimezone(timezone.utc).isoformat()
 
 
+def _decode_astro_prop(value, depth: int = 0):
+    """Unwrap Astro island serialized prop tuples ([0, value] / [1, items])."""
+    if depth > 12:
+        raise ValueError("Astro props nesting limit exceeded")
+    if isinstance(value, list) and len(value) == 2 and isinstance(value[0], int):
+        tag, inner = value
+        if tag == 1 and isinstance(inner, list):
+            return [_decode_astro_prop(item, depth + 1) for item in inner]
+        return _decode_astro_prop(inner, depth + 1)
+    if isinstance(value, dict):
+        return {key: _decode_astro_prop(val, depth + 1) for key, val in value.items()}
+    return value
+
+
+class _AzdigiPromoParser(HTMLParser):
+    """Extract Astro PromotionPostCard islands from AZDIGI's promotion HTML page."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.islands: List[dict] = []
+        self._current: dict | None = None
+        self._island_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "astro-island":
+            return
+        if self._current is not None:
+            self._island_depth += 1
+            return
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        self._current = {
+            "component_url": attr_map.get("component-url", ""),
+            "props_raw": attr_map.get("props", ""),
+            "text_parts": [],
+        }
+        self._island_depth = 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() != "astro-island" or self._current is None:
+            return
+        self._island_depth -= 1
+        if self._island_depth <= 0:
+            self.islands.append(self._current)
+            self._current = None
+            self._island_depth = 0
+
+    def handle_data(self, data: str) -> None:
+        if self._current is not None:
+            self._current["text_parts"].append(data)
+
+
+def _normalize_iso_timestamp(raw_value: str) -> str | None:
+    """Normalize an explicit ISO timestamp to UTC; return None if invalid."""
+    text = raw_value.strip()
+    if not text:
+        return ""
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).isoformat()
+
+
+def _azdigi_html_entries(payload: str, feed_url: str) -> ET.Element:
+    """Adapt AZDIGI's Astro SSR promotion listing page to the feed validation path."""
+    parser = _AzdigiPromoParser()
+    parser.feed(payload)
+    parser.close()
+    root = ET.Element("feed")
+    cards_found = 0
+    for island in parser.islands[:100]:
+        props_raw = island["props_raw"]
+        if not props_raw:
+            continue
+        try:
+            decoded = _decode_astro_prop(json.loads(props_raw))
+        except (json.JSONDecodeError, ValueError):
+            continue
+        if not isinstance(decoded, dict):
+            continue
+        post = decoded.get("post")
+        post_url = decoded.get("postUrl")
+        if not isinstance(post, dict) or not isinstance(post_url, str) or not post_url.strip():
+            continue
+        cards_found += 1
+        title = post.get("title")
+        published = post.get("date")
+        excerpt = post.get("excerpt") or ""
+        end_raw = decoded.get("promoteEndDate")
+        if not isinstance(title, str) or not title.strip() or not isinstance(published, str) or not published.strip():
+            continue
+        if not isinstance(excerpt, str):
+            excerpt = ""
+        link = urljoin(feed_url, post_url.strip())
+        if _host(link) != _host(feed_url):
+            continue
+        expires_at = ""
+        if isinstance(end_raw, str) and end_raw.strip():
+            normalized_end = _normalize_iso_timestamp(end_raw)
+            if normalized_end is None:
+                continue
+            expires_at = normalized_end
+        else:
+            card_text = " ".join(island["text_parts"]).lower()
+            if "đã hết hạn" in card_text or "đã kết thúc" in card_text:
+                continue
+        entry = ET.SubElement(root, "entry")
+        for tag, value in (
+            ("title", title),
+            ("link", link),
+            ("published", published),
+            ("content", excerpt),
+            ("expires", expires_at),
+        ):
+            ET.SubElement(entry, tag).text = value
+    if cards_found == 0:
+        raise ValueError("AZDIGI promotion page contains no promotion cards")
+    return root
+
+
 def parse_feed_xml(
     xml_text: str,
     provider: Provider,
@@ -297,7 +420,7 @@ def parse_feed_xml(
     now: datetime | None = None,
 ) -> List[DealCandidate]:
     deals: List[DealCandidate] = []
-    if len(xml_text.encode("utf-8")) > MAX_FEED_BYTES or re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", xml_text, re.I):
+    if len(xml_text.encode("utf-8")) > MAX_FEED_BYTES or re.search(r"<!\s*ENTITY\b", xml_text, re.I):
         raise ValueError("Feed is oversized or contains XML entities")
     if max_age_days < 0:
         raise ValueError("max_age_days must be nonnegative")
@@ -307,7 +430,19 @@ def parse_feed_xml(
     today = now.astimezone(timezone.utc).date()
     payload = xml_text.lstrip("\ufeff \t\r\n")
     is_wordpress = payload.startswith(("[", "{"))
-    root = _wordpress_entries(payload, feed_url) if is_wordpress else ET.fromstring(payload)
+    is_azdigi_html = (
+        provider.id == "azdigi"
+        and _host(feed_url) == "azdigi.com"
+        and bool(re.match(r"^(?:<!doctype\s+html\b|<html\b)", payload, re.I))
+    )
+    if not is_wordpress and not is_azdigi_html and re.search(r"<!\s*DOCTYPE\b", xml_text, re.I):
+        raise ValueError("Feed is oversized or contains XML entities")
+    if is_wordpress:
+        root = _wordpress_entries(payload, feed_url)
+    elif is_azdigi_html:
+        root = _azdigi_html_entries(payload, feed_url)
+    else:
+        root = ET.fromstring(payload)
 
     entries = [
         elem for elem in root.iter() if _local_tag(elem.tag) in ("item", "entry")
@@ -317,6 +452,7 @@ def parse_feed_xml(
         title = ""
         link = ""
         summary = ""
+        explicit_expires = ""
         dates = {}
 
         for child in entry:
@@ -329,6 +465,8 @@ def parse_feed_xml(
                 link = href or text
             elif tag in ("description", "summary", "content", "encoded") and len(text) > len(summary):
                 summary = text
+            elif tag == "expires" and not explicit_expires:
+                explicit_expires = text
             elif tag in ("pubdate", "published", "updated", "date"):
                 dates[tag] = text
 
@@ -349,12 +487,17 @@ def parse_feed_xml(
         if published_date > today or published_date < today - timedelta(days=max_age_days):
             continue
 
-        # Preserve the complete normalized JSON body in the candidate so the
+        # Preserve the complete normalized JSON/HTML body in the candidate so the
         # source fingerprint detects revised terms beyond an RSS-sized excerpt.
         clean_summary = strip_html(summary)
-        if not is_wordpress:
+        if not is_wordpress and not is_azdigi_html:
             clean_summary = clean_summary[:900]
-        expires_at = _tino_deadline(clean_summary) if is_wordpress and provider.id == "tinohost" else ""
+        if is_wordpress and provider.id == "tinohost":
+            expires_at = _tino_deadline(clean_summary)
+        elif is_azdigi_html:
+            expires_at = explicit_expires or _tino_deadline(clean_summary)
+        else:
+            expires_at = ""
         if expires_at is None or (expires_at and datetime.fromisoformat(expires_at) <= now):
             continue
         if not is_promo_post(title, clean_summary, feed_url):
