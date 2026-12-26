@@ -101,7 +101,45 @@ jobs:
         if: ${{ !inputs.dry_run }}
         run: |
           test -s docs/index.html
+          test -s docs/404.html
+          test -s docs/favicon.ico
+          test -s docs/assets/favicon.svg
+          test -s docs/robots.txt
+          test -s docs/sitemap.xml
           python -m json.tool data/articles.json > /dev/null
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          for xml_path in ("docs/sitemap.xml", "docs/feed.xml"):
+              ET.fromstring(Path(xml_path).read_text(encoding="utf-8"))
+          PY
+
+      - name: Write workflow run summary
+        if: ${{ !inputs.dry_run && hashFiles('data/run_status.json') != '' }}
+        shell: bash
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+
+          status = json.loads(Path("data/run_status.json").read_text(encoding="utf-8"))
+          official = status.get("official_offers", {})
+          feeds = status.get("feeds", {})
+          print("## VPSPromos Run Summary")
+          print()
+          print(f"- **Run at (UTC):** `{status.get('run_at', 'n/a')}` (`{status.get('mode', 'n/a')}`)")
+          print(f"- **Articles:** {status.get('articles', 0)} total · **{status.get('published', 0)} published** · {status.get('needs_review', 0)} needs review · {status.get('expired', 0)} expired")
+          print(f"- **Changes:** +{status.get('created', 0)} created · {status.get('updated', 0)} updated · {status.get('unchanged', 0)} unchanged")
+          if official:
+              print(f"- **Official pages:** {official.get('pages_ok', 0)}/{official.get('pages_total', 0)} OK (failed: {official.get('pages_failed', 0)})")
+          if feeds:
+              print(f"- **Active feeds:** {feeds.get('feeds_ok', 0)}/{feeds.get('feeds_total', 0)} OK (failed: {feeds.get('feeds_failed', 0)})")
+              failed = [r for r in feeds.get("results", []) if r.get("status") != "ok"]
+              if failed:
+                  print("\n### Failed feeds")
+                  for item in failed:
+                      print(f"- `{item.get('provider')}` #{item.get('feed_index')}: HTTP `{item.get('http_status')}` ({item.get('error_stage')}/{item.get('error_type')})")
+          PY
 
       - name: Upload website preview and Pages artifact
         if: ${{ !inputs.dry_run }}

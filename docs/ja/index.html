@@ -13,23 +13,30 @@
   <link rel="alternate" hreflang="de" href="https://vpspromos.com/de/">
   <link rel="alternate" hreflang="ja" href="https://vpspromos.com/ja/">
   <link rel="alternate" hreflang="x-default" href="https://vpspromos.com/">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta name="theme-color" content="#1e3a8a">
   <link rel="alternate" type="application/rss+xml" title="VPSPromos.com" href="https://vpspromos.com/ja/feed.xml">
+  <meta property="og:site_name" content="VPSPromos.com">
   <meta property="og:title" content="VPSPromos.com">
   <meta property="og:description" content="公開された情報源からHosting・VPSの特典を収集。価格と条件は提供元で確認してください。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vpspromos.com/ja/">
-  <link rel="stylesheet" href="../assets/style.css?v=5">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "VPSPromos.com", "url": "https://vpspromos.com/ja/", "inLanguage": "ja", "description": "公開された情報源からHosting・VPSの特典を収集。価格と条件は提供元で確認してください。"}</script>
+  <link rel="stylesheet" href="../assets/style.css?v=6">
 </head>
 <body data-copied-prefix="クーポンをコピーしました: ">
+  <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="index.html">⚡ VPSPromos.com</a>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⚡</span> VPSPromos.com</a>
       <div class="nav-right">
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="メインナビゲーション">
           <a href="index.html">ホーム</a>
           <a href="feed.xml">RSS</a>
         </nav>
-        <div class="lang-switcher"><a class="lang-pill" href="../en/index.html" title="English">🇺🇸 EN</a><a class="lang-pill" href="../vi/index.html" title="Tiếng Việt">🇻🇳 VI</a><a class="lang-pill" href="../es/index.html" title="Español">🇪🇸 ES</a><a class="lang-pill" href="../de/index.html" title="Deutsch">🇩🇪 DE</a><a class="lang-pill active" href="../ja/index.html" title="日本語">🇯🇵 JA</a></div>
+        <nav class="lang-switcher" aria-label="言語を選択"><a class="lang-pill" href="../en/index.html" title="English">🇺🇸 EN</a><a class="lang-pill" href="../vi/index.html" title="Tiếng Việt">🇻🇳 VI</a><a class="lang-pill" href="../es/index.html" title="Español">🇪🇸 ES</a><a class="lang-pill" href="../de/index.html" title="Deutsch">🇩🇪 DE</a><a class="lang-pill active" href="../ja/index.html" title="日本語" aria-current="page">🇯🇵 JA</a></nav>
       </div>
     </div>
   </header>
@@ -40,32 +47,166 @@
       <p>公開された情報源からHosting・VPSの特典を収集。価格と条件は提供元で確認してください。</p>
       <div class="search-bar">
         <input id="searchInput" type="search" placeholder="プラン、提供元、仕様を検索…" aria-label="特典を検索">
+        <button id="clearSearch" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button>
         <span>🔍 検索</span>
       </div>
+      <div class="hero-stats"><span class="hero-stat"><strong>9</strong> 確認済み特典</span><span class="hero-stat"><strong>7</strong> 提供元</span><span class="hero-stat"><strong>4</strong> カテゴリ</span></div>
     </div>
   </section>
 
-  <main class="container">
+  <main id="main-content" class="container">
     
     <div class="filters">
       <div class="pill-group">
-        <button class="pill active" type="button" data-cat="all" aria-pressed="true">すべて</button>
-        <button class="pill" type="button" data-cat="Hosting" aria-pressed="false">ホスティング</button>
-        <button class="pill" type="button" data-cat="VPS" aria-pressed="false">VPS</button>
-        <button class="pill" type="button" data-cat="Cloud" aria-pressed="false">クラウド</button>
-        <button class="pill" type="button" data-cat="Tên miền" aria-pressed="false">ドメイン</button>
+        <button class="pill active" type="button" data-cat="all" aria-pressed="true">すべて <span class="pill-count">9</span></button>
+        <button class="pill" type="button" data-cat="Hosting" aria-pressed="false">ホスティング <span class="pill-count">3</span></button>
+        <button class="pill" type="button" data-cat="VPS" aria-pressed="false">VPS <span class="pill-count">2</span></button>
+        <button class="pill" type="button" data-cat="Cloud" aria-pressed="false">クラウド <span class="pill-count">2</span></button>
+        <button class="pill" type="button" data-cat="Tên miền" aria-pressed="false">ドメイン <span class="pill-count">2</span></button>
       </div>
-      <div id="visibleCount" class="count-note" data-prefix="表示中:" data-suffix="件のセール">
-        表示中: 2 件のセール
+      <div class="filter-right">
+        <select id="sortSelect" class="sort-select" aria-label="特典の並び替え">
+          <option value="latest">更新日順</option>
+          <option value="provider">提供元 (A–Z)</option>
+        </select>
+        <div id="visibleCount" class="count-note" aria-live="polite" data-prefix="表示中:" data-suffix="件のセール" data-suffix-singular="件のセール">
+          表示中: 9 件のセール
+        </div>
       </div>
     </div>
 
-    <section class="grid">
+    <section id="offersGrid" class="grid">
       
-      <article class="card" data-cat="VPS" data-search="Tino VPS 20 GB NVMe：60か月分を一括払い、6,567,000 VND Tino Vietnam VPS  TinoのVPS 20 GB NVMeは、60か月分の6,567,000 VNDを前払いする場合、月額換算で109,450 VNDと掲載されています。">
+      <article class="card" style="--card-accent:#0f766e" data-cat="Tên miền" data-provider="Tino" data-updated="2026-12-26T14:25:00+00:00" data-search="Tino ベトナムドメイン：.ap.vn初年度無料、.io.vn 50,001 VND、.vn 450,000 VND Tino Vietnam ドメイン  VNNIC公式レジストラTinoのベトナムドメイン料金：.ap.vn初年度無料（更新30,000 VND）、.io.vn 50,001 VND、.com.vn 350,000 VND、.vn 450,000 VND。">
         <div class="card-meta">
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <span class="provider-badge" style="background:#0f766e">Tino</span>
+            <span class="provider-badge" style="background:#0f766e"><span class="provider-mark" aria-hidden="true">T</span>Tino</span>
+            <span class="region-badge">Vietnam</span>
+          </div>
+          <span class="discount-badge">.ap.vn初年度無料・更新価格明示</span>
+        </div>
+        <h2><a href="posts/tino-vietnam-domain-pricing.html">Tino ベトナムドメイン：.ap.vn初年度無料、.io.vn 50,001 VND、.vn 450,000 VND</a></h2>
+        <p class="card-excerpt">VNNIC公式レジストラTinoのベトナムドメイン料金：.ap.vn初年度無料（更新30,000 VND）、.io.vn 50,001 VND、.com.vn 350,000 VND、.vn 450,000 VND。</p>
+        
+        <div class="card-date">カテゴリー: ドメイン · 更新日: 2026-12-26</div>
+        <p class="affiliate-notice">アフィリエイトリンク：対象となる購入により報酬を受け取る場合があります。 <a href="editorial-policy.html">アフィリエイトリンクの仕組み</a></p>
+        <div class="card-actions">
+          <a class="btn-primary" href="https://tino.vn/?affid=16082" target="_blank" rel="nofollow sponsored noopener">お得に申し込む →</a>
+          <a class="btn-secondary" href="posts/tino-vietnam-domain-pricing.html">詳細を見る</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#0891b2" data-cat="Hosting" data-provider="HawkHost" data-updated="2026-12-26T14:25:00+00:00" data-search="HawkHost ホリデーセール2026：1〜3年Webホスティングが初回最大80%割引 HawkHost Global / Asia ホスティング launchholiday2026_1y HawkHost公式ホリデーセール。1〜3年の新規ホスティング契約が初回割引対象。Launch 1年プランは初年度一括$22.97（月額換算$1.91）。">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#0891b2"><span class="provider-mark" aria-hidden="true">H</span>HawkHost</span>
+            <span class="region-badge">Global / Asia</span>
+          </div>
+          <span class="discount-badge">初回最大80%割引・2027/01/01まで</span>
+        </div>
+        <h2><a href="posts/hawkhost-hawk-host-holiday-sale-80-discounts.html">HawkHost ホリデーセール2026：1〜3年Webホスティングが初回最大80%割引</a></h2>
+        <p class="card-excerpt">HawkHost公式ホリデーセール。1〜3年の新規ホスティング契約が初回割引対象。Launch 1年プランは初年度一括$22.97（月額換算$1.91）。</p>
+        <div class="coupon-row"><span class="coupon-code">launchholiday2026_1y</span><button class="btn-copy" type="button" data-copy="launchholiday2026_1y">コピー</button></div>
+        <div class="card-date">カテゴリー: ホスティング · 更新日: 2026-12-26</div>
+        
+        <div class="card-actions">
+          <a class="btn-primary" href="https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/" target="_blank" rel="nofollow sponsored noopener">お得に申し込む →</a>
+          <a class="btn-secondary" href="posts/hawkhost-hawk-host-holiday-sale-80-discounts.html">詳細を見る</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#1d4ed8" data-cat="VPS" data-provider="Vultr" data-updated="2026-12-26T14:25:00+00:00" data-search="Vultr 公式プロモコード：最大$300クラウドクレジットまたは初回入金最大$100上乗せ Vultr Global VPS FLY300VULTR Vultr公式の新規アカウント向けコード：FLY300VULTR（$300）、250VULTRFLY（$250）、FLYTWOHUNDRED（$200）、VULTRMATCH（初回入金同額最大$100）。">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#1d4ed8"><span class="provider-mark" aria-hidden="true">V</span>Vultr</span>
+            <span class="region-badge">Global</span>
+          </div>
+          <span class="discount-badge">最大$300クレジット・新規限定</span>
+        </div>
+        <h2><a href="posts/vultr-cloud-vps-global-locations-tokyo-singapore-promo.html">Vultr 公式プロモコード：最大$300クラウドクレジットまたは初回入金最大$100上乗せ</a></h2>
+        <p class="card-excerpt">Vultr公式の新規アカウント向けコード：FLY300VULTR（$300）、250VULTRFLY（$250）、FLYTWOHUNDRED（$200）、VULTRMATCH（初回入金同額最大$100）。</p>
+        <div class="coupon-row"><span class="coupon-code">FLY300VULTR</span><button class="btn-copy" type="button" data-copy="FLY300VULTR">コピー</button></div>
+        <div class="card-date">カテゴリー: VPS · 更新日: 2026-12-26</div>
+        
+        <div class="card-actions">
+          <a class="btn-primary" href="https://www.vultr.com/coupons/" target="_blank" rel="nofollow sponsored noopener">お得に申し込む →</a>
+          <a class="btn-secondary" href="posts/vultr-cloud-vps-global-locations-tokyo-singapore-promo.html">詳細を見る</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#2563eb" data-cat="Cloud" data-provider="Cloudways" data-updated="2026-12-26T14:25:00+00:00" data-search="Cloudways 年末キャンペーン2026：コード WELCOME27 で3か月間40%割引 Cloudways Global クラウド WELCOME27 Cloudways公式プロモページにてコード WELCOME27 で3か月間40%割引（Flexible月額$6.60〜、4か月目以降は通常料金$11〜）。契約期間の縛りなし。">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#2563eb"><span class="provider-mark" aria-hidden="true">C</span>Cloudways</span>
+            <span class="region-badge">Global</span>
+          </div>
+          <span class="discount-badge">3か月間40%割引・WELCOME27</span>
+        </div>
+        <h2><a href="posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html">Cloudways 年末キャンペーン2026：コード WELCOME27 で3か月間40%割引</a></h2>
+        <p class="card-excerpt">Cloudways公式プロモページにてコード WELCOME27 で3か月間40%割引（Flexible月額$6.60〜、4か月目以降は通常料金$11〜）。契約期間の縛りなし。</p>
+        <div class="coupon-row"><span class="coupon-code">WELCOME27</span><button class="btn-copy" type="button" data-copy="WELCOME27">コピー</button></div>
+        <div class="card-date">カテゴリー: クラウド · 更新日: 2026-12-26</div>
+        
+        <div class="card-actions">
+          <a class="btn-primary" href="https://www.cloudways.com/en/promo-code.php" target="_blank" rel="nofollow sponsored noopener">お得に申し込む →</a>
+          <a class="btn-secondary" href="posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html">詳細を見る</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#7c3aed" data-cat="Hosting" data-provider="Hostinger" data-updated="2026-12-26T14:25:00+00:00" data-search="Hostinger 公式クーポン：コード COUPONSPAGE でホスティング最大80%割引 Hostinger Global ホスティング COUPONSPAGE Hostinger公式クーポンページのコード COUPONSPAGE により、Premium月額換算$2.84、Unlimited月額換算$3.79（50 GB NVMe）。全プラン一括前払い・VAT別。">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#7c3aed"><span class="provider-mark" aria-hidden="true">H</span>Hostinger</span>
+            <span class="region-badge">Global</span>
+          </div>
+          <span class="discount-badge">最大80%割引・COUPONSPAGE</span>
+        </div>
+        <h2><a href="posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html">Hostinger 公式クーポン：コード COUPONSPAGE でホスティング最大80%割引</a></h2>
+        <p class="card-excerpt">Hostinger公式クーポンページのコード COUPONSPAGE により、Premium月額換算$2.84、Unlimited月額換算$3.79（50 GB NVMe）。全プラン一括前払い・VAT別。</p>
+        <div class="coupon-row"><span class="coupon-code">COUPONSPAGE</span><button class="btn-copy" type="button" data-copy="COUPONSPAGE">コピー</button></div>
+        <div class="card-date">カテゴリー: ホスティング · 更新日: 2026-12-26</div>
+        
+        <div class="card-actions">
+          <a class="btn-primary" href="https://www.hostinger.com/coupons" target="_blank" rel="nofollow sponsored noopener">お得に申し込む →</a>
+          <a class="btn-secondary" href="posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html">詳細を見る</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#dc2626" data-cat="Tên miền" data-provider="Namecheap" data-updated="2026-12-26T14:25:00+00:00" data-search="Namecheap 2026年12月公式クーポン：コード WRAPDOM でドメイン登録・移管割引 Namecheap Global ドメイン WRAPDOM Namecheap公式12月クーポン（2026年12月31日まで）：コード WRAPDOM で初年度ドメイン登録・移管割引（.COM $11.88+$0.20、.ORG $8.28+$0.20）。">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#dc2626"><span class="provider-mark" aria-hidden="true">N</span>Namecheap</span>
+            <span class="region-badge">Global</span>
+          </div>
+          <span class="discount-badge">WRAPDOM・2026/12/31まで</span>
+        </div>
+        <h2><a href="posts/namecheap-domain-registration-ssl-hosting-promo-deals.html">Namecheap 2026年12月公式クーポン：コード WRAPDOM でドメイン登録・移管割引</a></h2>
+        <p class="card-excerpt">Namecheap公式12月クーポン（2026年12月31日まで）：コード WRAPDOM で初年度ドメイン登録・移管割引（.COM $11.88+$0.20、.ORG $8.28+$0.20）。</p>
+        <div class="coupon-row"><span class="coupon-code">WRAPDOM</span><button class="btn-copy" type="button" data-copy="WRAPDOM">コピー</button></div>
+        <div class="card-date">カテゴリー: ドメイン · 更新日: 2026-12-26</div>
+        
+        <div class="card-actions">
+          <a class="btn-primary" href="https://www.namecheap.com/promos/coupons/" target="_blank" rel="nofollow sponsored noopener">お得に申し込む →</a>
+          <a class="btn-secondary" href="posts/namecheap-domain-registration-ssl-hosting-promo-deals.html">詳細を見る</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#b91c1c" data-cat="Cloud" data-provider="Hetzner" data-updated="2026-12-26T14:25:00+00:00" data-search="Hetzner Cloud CPX02：月額€4.99（時給€0.0080・VAT別）、EU転送量20 TB込み Hetzner Europe / DE クラウド  Hetzner Cloud公式のCPX02（1 vCPU AMD）は月額上限€4.99（時間€0.0080・VAT別）、EU転送量20 TB込み、長期前払い不要。">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#b91c1c"><span class="provider-mark" aria-hidden="true">H</span>Hetzner</span>
+            <span class="region-badge">Europe / DE</span>
+          </div>
+          <span class="discount-badge">月額€4.99・時間課金</span>
+        </div>
+        <h2><a href="posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html">Hetzner Cloud CPX02：月額€4.99（時給€0.0080・VAT別）、EU転送量20 TB込み</a></h2>
+        <p class="card-excerpt">Hetzner Cloud公式のCPX02（1 vCPU AMD）は月額上限€4.99（時間€0.0080・VAT別）、EU転送量20 TB込み、長期前払い不要。</p>
+        
+        <div class="card-date">カテゴリー: クラウド · 更新日: 2026-12-26</div>
+        
+        <div class="card-actions">
+          <a class="btn-primary" href="https://www.hetzner.com/cloud/" target="_blank" rel="nofollow sponsored noopener">お得に申し込む →</a>
+          <a class="btn-secondary" href="posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html">詳細を見る</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#0f766e" data-cat="VPS" data-provider="Tino" data-updated="2026-12-26T12:59:11.919064+00:00" data-search="Tino VPS 20 GB NVMe：60か月分を一括払い、6,567,000 VND Tino Vietnam VPS  TinoのVPS 20 GB NVMeは、60か月分の6,567,000 VNDを前払いする場合、月額換算で109,450 VNDと掲載されています。">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#0f766e"><span class="provider-mark" aria-hidden="true">T</span>Tino</span>
             <span class="region-badge">Vietnam</span>
           </div>
           <span class="discount-badge">45%割引・60か月分前払い</span>
@@ -80,10 +221,10 @@
           <a class="btn-secondary" href="posts/tino-vps-20gb-nvme-plan.html">詳細を見る</a>
         </div>
       </article>
-      <article class="card" data-cat="Hosting" data-search="Tino WH Mini：60か月分を一括払い、1,287,000 VND Tino Vietnam ホスティング  TinoのWH Miniは、60か月分の1,287,000 VNDを前払いする場合、月額換算で21,450 VNDと掲載されています。">
+      <article class="card" style="--card-accent:#0f766e" data-cat="Hosting" data-provider="Tino" data-updated="2026-12-26T12:59:11.919064+00:00" data-search="Tino WH Mini：60か月分を一括払い、1,287,000 VND Tino Vietnam ホスティング  TinoのWH Miniは、60か月分の1,287,000 VNDを前払いする場合、月額換算で21,450 VNDと掲載されています。">
         <div class="card-meta">
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <span class="provider-badge" style="background:#0f766e">Tino</span>
+            <span class="provider-badge" style="background:#0f766e"><span class="provider-mark" aria-hidden="true">T</span>Tino</span>
             <span class="region-badge">Vietnam</span>
           </div>
           <span class="discount-badge">45%割引・60か月分前払い</span>
@@ -112,7 +253,7 @@
       <p>一部のリンクはアフィリエイトリンクです。対象の購入により報酬を受け取る場合があります。価格と条件は提供元が定めます。</p>
     </div>
   </footer>
-  <div id="toast" class="toast"></div>
-  <script src="../assets/app.js?v=4"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/app.js?v=5"></script>
 </body>
 </html>

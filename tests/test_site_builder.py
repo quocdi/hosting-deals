@@ -72,9 +72,27 @@ class SiteTests(unittest.TestCase):
             self.assertIn('one-offer.html', page)
             self.assertNotIn('held-offer.html', page)
             self.assertNotIn('ended-offer.html', page)
-        self.assertIn('Showing 1 deals', (self.root / 'index.html').read_text())
+        self.assertIn('Showing 1 deal\n', (self.root / 'index.html').read_text())
         self.assertIn('noindex,follow', (self.root / 'en/posts/held-offer.html').read_text())
         self.assertIn('noindex,follow', (self.root / 'en/posts/ended-offer.html').read_text())
+
+    def test_favicon_custom_404_rss_pubdate_and_orphan_post_cleanup(self):
+        orphan = self.root / 'en/posts/removed-stale-slug.html'
+        orphan.parent.mkdir(parents=True, exist_ok=True)
+        orphan.write_text('stale', encoding='utf-8')
+        self.build([article(), article(source_id='s2', slug='second-offer', category='Cloud', title='Second offer')])
+        self.assertFalse(orphan.exists())
+        ico = (self.root / 'favicon.ico').read_bytes()
+        self.assertTrue(ico.startswith(b'\x00\x00\x01\x00\x01\x00'))
+        self.assertIn(b'\x89PNG\r\n\x1a\n', ico)
+        self.assertIn('<svg', (self.root / 'assets/favicon.svg').read_text())
+        not_found = (self.root / '404.html').read_text()
+        self.assertIn('noindex,follow', not_found)
+        self.assertIn('<base href="/">', not_found)
+        self.assertIn('vi/index.html', not_found)
+        self.assertIn('Showing 2 deals', (self.root / 'index.html').read_text())
+        feed = ET.fromstring((self.root / 'en/feed.xml').read_text())
+        self.assertTrue(feed.find('./channel/item/pubDate') is not None)
 
     def test_verified_offer_shows_check_time_and_real_deadline_without_inventing_source_date(self):
         self.build([article(source_published_at='', reviewed_at='2026-12-07T14:35:00+07:00',

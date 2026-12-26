@@ -1,6 +1,108 @@
 {
-  "total": 26,
+  "total": 27,
   "articles": [
+    {
+      "source_id": "checked_tinohost_domains",
+      "slug": "tino-vietnam-domain-pricing",
+      "provider_id": "tinohost",
+      "provider_name": "Tino",
+      "region": "Vietnam",
+      "badge_color": "#0f766e",
+      "category": "Tên miền",
+      "coupon_code": "",
+      "affiliate_url": "https://tino.vn/?affid=16082",
+      "source_url": "https://tino.vn/ten-mien",
+      "published_at": "2026-12-26",
+      "title": "Tino Vietnam Domains: .ap.vn free 1st year, .io.vn 50,001 VND, .vn 450,000 VND",
+      "meta_description": "Checked on Tino's official domain page: .ap.vn free first year (30,000 VND renewal), .io.vn 50,001 VND, .com.vn 350,000 VND, .vn 450,000 VND with listed renewal prices.",
+      "discount_label": ".ap.vn free 1st yr · Listed renewals",
+      "excerpt": "Tino (official VNNIC registrar) lists Vietnam domains with transparent renewal rates: .ap.vn free 1st year (30,000 VND renewal), .io.vn 50,001 VND, .com.vn 350,000 VND, .vn 450,000 VND.",
+      "body_html": "<p>Tino's official domain registration page publishes first-year and renewal prices for Vietnamese domain extensions as an official VNNIC registrar.</p><h2>Checked Vietnamese TLD pricing</h2><table><thead><tr><th>Extension</th><th>1st-year registration</th><th>Listed renewal</th></tr></thead><tbody><tr><td>.ap.vn</td><td>Free 1st year</td><td>30,000 VND</td></tr><tr><td>.io.vn</td><td>50,001 VND</td><td>50,001 VND</td></tr><tr><td>.ad.vn</td><td>150,000 VND</td><td>150,000 VND</td></tr><tr><td>.com.vn</td><td>350,000 VND</td><td>350,000 VND</td></tr><tr><td>.vn</td><td>450,000 VND</td><td>450,000 VND</td></tr></tbody></table><p>Tino lists free WHOIS privacy and fixed renewal rates across 51 extensions. Confirm applicable VAT, VNNIC identity verification requirements, and final checkout total with Tino.</p><p><a href=\"https://tino.vn/ten-mien\">Official Tino domain page</a></p>",
+      "highlights": [
+        ".ap.vn: Free 1st year · Renewal 30,000 VND/year.",
+        ".io.vn: 50,001 VND/year (renewal 50,001 VND) · .ad.vn: 150,000 VND.",
+        ".com.vn: 350,000 VND/year · .vn: 450,000 VND/year (listed fixed renewals).",
+        "Official VNNIC registrar with free WHOIS privacy; confirm VAT & eligibility at checkout."
+      ],
+      "translations": {
+        "en": {
+          "title": "Tino Vietnam Domains: .ap.vn free 1st year, .io.vn 50,001 VND, .vn 450,000 VND",
+          "meta_description": "Checked on Tino's official domain page: .ap.vn free first year (30,000 VND renewal), .io.vn 50,001 VND, .com.vn 350,000 VND, .vn 450,000 VND with listed renewal prices.",
+          "discount_label": ".ap.vn free 1st yr · Listed renewals",
+          "excerpt": "Tino (official VNNIC registrar) lists Vietnam domains with transparent renewal rates: .ap.vn free 1st year (30,000 VND renewal), .io.vn 50,001 VND, .com.vn 350,000 VND, .vn 450,000 VND.",
+          "body_html": "<p>Tino's official domain registration page publishes first-year and renewal prices for Vietnamese domain extensions as an official VNNIC registrar.</p><h2>Checked Vietnamese TLD pricing</h2><table><thead><tr><th>Extension</th><th>1st-year registration</th><th>Listed renewal</th></tr></thead><tbody><tr><td>.ap.vn</td><td>Free 1st year</td><td>30,000 VND</td></tr><tr><td>.io.vn</td><td>50,001 VND</td><td>50,001 VND</td></tr><tr><td>.ad.vn</td><td>150,000 VND</td><td>150,000 VND</td></tr><tr><td>.com.vn</td><td>350,000 VND</td><td>350,000 VND</td></tr><tr><td>.vn</td><td>450,000 VND</td><td>450,000 VND</td></tr></tbody></table><p>Tino lists free WHOIS privacy and fixed renewal rates across 51 extensions. Confirm applicable VAT, VNNIC identity verification requirements, and final checkout total with Tino.</p><p><a href=\"https://tino.vn/ten-mien\">Official Tino domain page</a></p>",
+          "highlights": [
+            ".ap.vn: Free 1st year · Renewal 30,000 VND/year.",
+            ".io.vn: 50,001 VND/year (renewal 50,001 VND) · .ad.vn: 150,000 VND.",
+            ".com.vn: 350,000 VND/year · .vn: 450,000 VND/year (listed fixed renewals).",
+            "Official VNNIC registrar with free WHOIS privacy; confirm VAT & eligibility at checkout."
+          ]
+        },
+        "vi": {
+          "title": "Tên miền Việt Nam tại Tino: .ap.vn miễn phí năm đầu, .io.vn 50.001đ, .vn 450.000đ",
+          "meta_description": "Đối chiếu trang tên miền chính thức Tino: .ap.vn miễn phí năm đầu (gia hạn 30.000đ), .io.vn 50.001đ, .com.vn 350.000đ, .vn 450.000đ, công khai giá gia hạn.",
+          "discount_label": ".ap.vn 0đ năm đầu · Rõ giá gia hạn",
+          "excerpt": "Tino (nhà đăng ký chính thức VNNIC) công khai giá đăng ký và gia hạn tên miền VN: .ap.vn miễn phí năm đầu (gia hạn 30.000đ), .io.vn 50.001đ, .com.vn 350.000đ, .vn 450.000đ.",
+          "body_html": "<p>Trang đăng ký tên miền chính thức của Tino (nhà đăng ký chính thức VNNIC) niêm yết rõ giá đăng ký năm đầu và giá gia hạn cố định cho các đuôi tên miền Việt Nam.</p><h2>Bảng giá tên miền Việt Nam đã đối chiếu</h2><table><thead><tr><th>Đuôi tên miền</th><th>Đăng ký năm đầu</th><th>Giá gia hạn niêm yết</th></tr></thead><tbody><tr><td>.ap.vn</td><td>Miễn phí năm đầu</td><td>30.000đ</td></tr><tr><td>.io.vn</td><td>50.001đ</td><td>50.001đ</td></tr><tr><td>.ad.vn</td><td>150.000đ</td><td>150.000đ</td></tr><tr><td>.com.vn</td><td>350.000đ</td><td>350.000đ</td></tr><tr><td>.vn</td><td>450.000đ</td><td>450.000đ</td></tr></tbody></table><p>Trang dịch vụ ghi hỗ trợ ẩn WHOIS miễn phí và hỗ trợ 24/7 trên 51 đuôi tên miền. Kiểm tra thuế VAT, quy định hồ sơ tên miền .vn và tổng thanh toán cuối cùng tại Tino.</p><p><a href=\"https://tino.vn/ten-mien\">Trang tên miền chính thức của Tino</a></p>",
+          "highlights": [
+            ".ap.vn: Miễn phí năm đầu · Gia hạn 30.000đ/năm.",
+            ".io.vn: 50.001đ (gia hạn 50.001đ) · .ad.vn: 150.000đ (gia hạn 150.000đ).",
+            ".com.vn: 350.000đ (gia hạn 350.000đ) · .vn: 450.000đ (gia hạn 450.000đ).",
+            "Nhà đăng ký chính thức VNNIC, miễn phí ẩn WHOIS; kiểm tra VAT và điều kiện đăng ký tại bước thanh toán."
+          ]
+        },
+        "es": {
+          "title": "Dominios en Vietnam con Tino: .ap.vn gratis 1.er año, .io.vn 50.001 VND, .vn 450.000 VND",
+          "meta_description": "Página oficial de dominios de Tino: .ap.vn gratis el primer año (renovación 30.000 VND), .io.vn 50.001 VND, .com.vn 350.000 VND y .vn 450.000 VND.",
+          "discount_label": ".ap.vn gratis 1.er año · Renovación clara",
+          "excerpt": "Tino (registrador oficial VNNIC) publica precios transparentes: .ap.vn gratis el primer año (renovación 30.000 VND), .io.vn 50.001 VND, .com.vn 350.000 VND, .vn 450.000 VND.",
+          "body_html": "<p>La página oficial de dominios de Tino (registrador oficial VNNIC) muestra precios claros de registro y renovación:</p><ul><li>.ap.vn: gratis el 1.er año (renovación 30.000 VND).</li><li>.io.vn: 50.001 VND (renovación 50.001 VND); .ad.vn: 150.000 VND.</li><li>.com.vn: 350.000 VND; .vn: 450.000 VND.</li></ul><p>Incluye privacidad WHOIS gratuita. Confirma impuestos y requisitos de registro en la web de Tino.</p><p><a href=\"https://tino.vn/ten-mien\">Página oficial de dominios de Tino</a></p>",
+          "highlights": [
+            ".ap.vn: 1.er año gratis · Renovación 30.000 VND.",
+            ".io.vn: 50.001 VND (renovación 50.001 VND) · .ad.vn: 150.000 VND.",
+            ".com.vn: 350.000 VND · .vn: 450.000 VND (renovación fija indicada).",
+            "Registrador oficial VNNIC con privacidad WHOIS gratuita; confirma impuestos al pagar."
+          ]
+        },
+        "de": {
+          "title": "Tino Vietnam-Domains: .ap.vn 1. Jahr kostenlos, .io.vn 50.001 VND, .vn 450.000 VND",
+          "meta_description": "Offizielle Tino-Domainseite: .ap.vn im 1. Jahr kostenlos (Verlängerung 30.000 VND), .io.vn 50.001 VND, .com.vn 350.000 VND, .vn 450.000 VND.",
+          "discount_label": ".ap.vn 1. Jahr gratis · Feste Verlängerung",
+          "excerpt": "Tino (offizieller VNNIC-Registrar) nennt klare Verlängerungspreise: .ap.vn 1. Jahr kostenlos (30.000 VND Verlängerung), .io.vn 50.001 VND, .com.vn 350.000 VND, .vn 450.000 VND.",
+          "body_html": "<p>Die offizielle Domainseite von Tino (offizieller VNNIC-Registrar) führt Erstjahres- und Verlängerungspreise direkt nebeneinander auf:</p><ul><li>.ap.vn: 1. Jahr kostenlos (Verlängerung 30.000 VND).</li><li>.io.vn: 50.001 VND (Verlängerung 50.001 VND); .ad.vn: 150.000 VND.</li><li>.com.vn: 350.000 VND; .vn: 450.000 VND.</li></ul><p>Kostenloser WHOIS-Schutz inklusive. Prüfe Steuern und Registrierungsanforderungen direkt bei Tino.</p><p><a href=\"https://tino.vn/ten-mien\">Offizielle Tino-Domainseite</a></p>",
+          "highlights": [
+            ".ap.vn: 1. Jahr kostenlos · Verlängerung 30.000 VND.",
+            ".io.vn: 50.001 VND (Verlängerung 50.001 VND) · .ad.vn: 150.000 VND.",
+            ".com.vn: 350.000 VND · .vn: 450.000 VND (genannte Festpreise).",
+            "Offizieller VNNIC-Registrar mit kostenlosem WHOIS-Schutz; MwSt. an der Kasse prüfen."
+          ]
+        },
+        "ja": {
+          "title": "Tino ベトナムドメイン：.ap.vn初年度無料、.io.vn 50,001 VND、.vn 450,000 VND",
+          "meta_description": "Tino公式ドメイン料金確認済み：.ap.vn初年度無料（更新30,000 VND）、.io.vn 50,001 VND、.com.vn 350,000 VND、.vn 450,000 VND。",
+          "discount_label": ".ap.vn初年度無料・更新価格明示",
+          "excerpt": "VNNIC公式レジストラTinoのベトナムドメイン料金：.ap.vn初年度無料（更新30,000 VND）、.io.vn 50,001 VND、.com.vn 350,000 VND、.vn 450,000 VND。",
+          "body_html": "<p>VNNIC公式レジストラであるTinoの公式ドメインページでは、初年度登録料金と更新料金が明示されています。</p><ul><li>.ap.vn：初年度無料（更新 30,000 VND）</li><li>.io.vn：50,001 VND（更新 50,001 VND）、.ad.vn：150,000 VND</li><li>.com.vn：350,000 VND、.vn：450,000 VND</li></ul><p>WHOISプライバシー保護無料。税金および登録要件はTino公式サイトでご確認ください。</p><p><a href=\"https://tino.vn/ten-mien\">Tino公式ドメインページ</a></p>",
+          "highlights": [
+            ".ap.vn：初年度無料・更新 30,000 VND。",
+            ".io.vn：50,001 VND（更新 50,001 VND）・.ad.vn：150,000 VND。",
+            ".com.vn：350,000 VND・.vn：450,000 VND（更新料金明示）。",
+            "VNNIC公式レジストラ・WHOIS保護無料。VATと登録要件は注文画面で確認してください。"
+          ]
+        }
+      },
+      "source_published_at": "",
+      "source_title": "Tino Vietnam Domain Pricing",
+      "source_fingerprint": "c94c381f5208980b06bf60f32cafc5bc4ace610a37afc6c7f34a9ea685238578",
+      "last_seen_at": "2026-12-26",
+      "updated_at": "2026-12-26T14:25:00+00:00",
+      "expires_at": "",
+      "status": "published",
+      "review_reason": "",
+      "reviewed_at": "2026-12-26T14:25:00+00:00",
+      "verification_method": "",
+      "alias_source_ids": []
+    },
     {
       "source_id": "3ae1c110a1f4df73",
       "slug": "hawkhost-hawk-host-holiday-sale-80-discounts",
@@ -9,79 +111,85 @@
       "region": "Global / Asia",
       "badge_color": "#0891b2",
       "category": "Hosting",
-      "coupon_code": "",
+      "coupon_code": "launchholiday2026_1y",
       "affiliate_url": "",
       "source_url": "https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/",
       "published_at": "2026-12-23",
-      "title": "HawkHost: Hawk Host Holiday Sale - 80% Discounts!",
-      "meta_description": "Source announcement from HawkHost. Review the reported terms and check availability with the provider.",
-      "discount_label": "up to 80% off",
-      "excerpt": "Source announcement from HawkHost. Review the reported terms and check availability with the provider.",
-      "body_html": "<h2>Source announcement</h2><p>Hawk Host Holiday Sale - 80% Discounts!</p><h2>Reported offer details</h2><ul><li><strong>Provider:</strong> HawkHost</li><li><strong>Discount reported by the source:</strong> up to 80% off</li><li><strong>Source publication date:</strong> 2026-12-23</li></ul><p>No coupon specified in the source</p><p><a href=\"https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/\" rel=\"noopener noreferrer\">Read the source announcement</a></p><h2>Before ordering</h2><p>Check the selected plan, billing period, renewal price, taxes, stock and offer end date on the provider&#x27;s website. A source announcement does not confirm that an offer is still available.</p><p>Some provider links are affiliate links. We may receive a commission if you make an eligible purchase.</p>",
+      "title": "HawkHost Holiday Sale 2026: Up to 80% one-time off 1–3 year web hosting",
+      "meta_description": "HawkHost Holiday Sale runs until Jan 1, 2027 11:59 PM EST. Launch 1-year plan is $22.97 ($1.91/mo equivalent) with code launchholiday2026_1y.",
+      "discount_label": "Up to 80% one-time · Ends Jan 1, 2027",
+      "excerpt": "Official HawkHost Holiday Sale with one-time discounts on 1-, 2-, and 3-year web hosting plans. Launch 1-year starts at $22.97 upfront ($1.91/mo equivalent).",
+      "body_html": "<p>HawkHost published its 2026 Holiday Sale on December 23, 2026, offering one-time discounts on new 1-, 2-, and 3-year shared web hosting orders until January 1, 2027 at 11:59 PM EST.</p><h2>Checked 1-year plan codes</h2><table><thead><tr><th>Plan</th><th>Discount</th><th>Promo rate</th><th>Coupon code</th></tr></thead><tbody><tr><td>Starter</td><td>67% one-time</td><td>$1.72/mo eq.</td><td><code>starterholiday2026_1y</code></td></tr><tr><td>Launch</td><td>80% one-time</td><td>$1.91/mo eq. ($22.97 1st yr)</td><td><code>launchholiday2026_1y</code></td></tr><tr><td>Plus</td><td>59% one-time</td><td>$5.71/mo eq.</td><td><code>plusholiday2026_1y</code></td></tr><tr><td>Turbo</td><td>70% one-time</td><td>$6.53/mo eq.</td><td><code>turboholiday2026_1y</code></td></tr><tr><td>Ultra</td><td>64% one-time</td><td>$12.54/mo eq.</td><td><code>ultraholiday2026_1y</code></td></tr><tr><td>Max</td><td>75% one-time</td><td>$13.06/mo eq.</td><td><code>maxholiday2026_1y</code></td></tr></tbody></table><p>Two-year (<code>_2y</code>) and three-year (<code>_3y</code>) codes are also listed on the announcement page. Quoted monthly figures reflect upfront annual/multi-year billing.</p><h2>Key terms from the official announcement</h2><ul><li>Valid for new orders placed before 11:59 PM EST on January 1, 2027.</li><li>One-time coupons are limited in quantity and cannot be applied to existing services, upgrades, or renewals.</li><li>Unpaid orders are terminated after 96 hours. Confirm standard renewal pricing and taxes at checkout.</li></ul><p><a href=\"https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/\">Official HawkHost Holiday Sale announcement</a></p>",
       "highlights": [
-        "Provider: HawkHost",
-        "Discount reported by the source: up to 80% off",
-        "No coupon specified in the source"
+        "Ends January 1, 2027 at 11:59 PM EST (2027-01-02 04:59 UTC).",
+        "Launch 1-year: $22.97 first year ($1.91/mo eq., 80% one-time) with launchholiday2026_1y.",
+        "Starter 1-year: $1.72/mo eq. (67% one-time) with starterholiday2026_1y.",
+        "New orders only; one-time discount does not apply to renewals or upgrades."
       ],
       "translations": {
         "en": {
-          "title": "HawkHost: Hawk Host Holiday Sale - 80% Discounts!",
-          "meta_description": "Source announcement from HawkHost. Review the reported terms and check availability with the provider.",
-          "discount_label": "up to 80% off",
-          "excerpt": "Source announcement from HawkHost. Review the reported terms and check availability with the provider.",
-          "body_html": "<h2>Source announcement</h2><p>Hawk Host Holiday Sale - 80% Discounts!</p><h2>Reported offer details</h2><ul><li><strong>Provider:</strong> HawkHost</li><li><strong>Discount reported by the source:</strong> up to 80% off</li><li><strong>Source publication date:</strong> 2026-12-23</li></ul><p>No coupon specified in the source</p><p><a href=\"https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/\" rel=\"noopener noreferrer\">Read the source announcement</a></p><h2>Before ordering</h2><p>Check the selected plan, billing period, renewal price, taxes, stock and offer end date on the provider&#x27;s website. A source announcement does not confirm that an offer is still available.</p><p>Some provider links are affiliate links. We may receive a commission if you make an eligible purchase.</p>",
+          "title": "HawkHost Holiday Sale 2026: Up to 80% one-time off 1–3 year web hosting",
+          "meta_description": "HawkHost Holiday Sale runs until Jan 1, 2027 11:59 PM EST. Launch 1-year plan is $22.97 ($1.91/mo equivalent) with code launchholiday2026_1y.",
+          "discount_label": "Up to 80% one-time · Ends Jan 1, 2027",
+          "excerpt": "Official HawkHost Holiday Sale with one-time discounts on 1-, 2-, and 3-year web hosting plans. Launch 1-year starts at $22.97 upfront ($1.91/mo equivalent).",
+          "body_html": "<p>HawkHost published its 2026 Holiday Sale on December 23, 2026, offering one-time discounts on new 1-, 2-, and 3-year shared web hosting orders until January 1, 2027 at 11:59 PM EST.</p><h2>Checked 1-year plan codes</h2><table><thead><tr><th>Plan</th><th>Discount</th><th>Promo rate</th><th>Coupon code</th></tr></thead><tbody><tr><td>Starter</td><td>67% one-time</td><td>$1.72/mo eq.</td><td><code>starterholiday2026_1y</code></td></tr><tr><td>Launch</td><td>80% one-time</td><td>$1.91/mo eq. ($22.97 1st yr)</td><td><code>launchholiday2026_1y</code></td></tr><tr><td>Plus</td><td>59% one-time</td><td>$5.71/mo eq.</td><td><code>plusholiday2026_1y</code></td></tr><tr><td>Turbo</td><td>70% one-time</td><td>$6.53/mo eq.</td><td><code>turboholiday2026_1y</code></td></tr><tr><td>Ultra</td><td>64% one-time</td><td>$12.54/mo eq.</td><td><code>ultraholiday2026_1y</code></td></tr><tr><td>Max</td><td>75% one-time</td><td>$13.06/mo eq.</td><td><code>maxholiday2026_1y</code></td></tr></tbody></table><p>Two-year (<code>_2y</code>) and three-year (<code>_3y</code>) codes are also listed on the announcement page. Quoted monthly figures reflect upfront annual/multi-year billing.</p><h2>Key terms from the official announcement</h2><ul><li>Valid for new orders placed before 11:59 PM EST on January 1, 2027.</li><li>One-time coupons are limited in quantity and cannot be applied to existing services, upgrades, or renewals.</li><li>Unpaid orders are terminated after 96 hours. Confirm standard renewal pricing and taxes at checkout.</li></ul><p><a href=\"https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/\">Official HawkHost Holiday Sale announcement</a></p>",
           "highlights": [
-            "Provider: HawkHost",
-            "Discount reported by the source: up to 80% off",
-            "No coupon specified in the source"
+            "Ends January 1, 2027 at 11:59 PM EST (2027-01-02 04:59 UTC).",
+            "Launch 1-year: $22.97 first year ($1.91/mo eq., 80% one-time) with launchholiday2026_1y.",
+            "Starter 1-year: $1.72/mo eq. (67% one-time) with starterholiday2026_1y.",
+            "New orders only; one-time discount does not apply to renewals or upgrades."
           ]
         },
         "vi": {
-          "title": "HawkHost: Hawk Host Holiday Sale - 80% Discounts!",
-          "meta_description": "Thông báo từ HawkHost. Xem các điều kiện nguồn đã công bố và kiểm tra tình trạng ưu đãi tại nhà cung cấp.",
-          "discount_label": "up to 80% off",
-          "excerpt": "Thông báo từ HawkHost. Xem các điều kiện nguồn đã công bố và kiểm tra tình trạng ưu đãi tại nhà cung cấp.",
-          "body_html": "<h2>Thông báo từ nguồn</h2><p>Hawk Host Holiday Sale - 80% Discounts!</p><h2>Thông tin được nguồn công bố</h2><ul><li><strong>Nhà cung cấp:</strong> HawkHost</li><li><strong>Mức giảm ghi trong nguồn:</strong> up to 80% off</li><li><strong>Ngày nguồn đăng thông báo:</strong> 2026-12-23</li></ul><p>Nguồn chưa nêu mã ưu đãi</p><p><a href=\"https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/\" rel=\"noopener noreferrer\">Xem thông báo nguồn</a></p><h2>Trước khi đặt mua</h2><p>Kiểm tra đúng gói dịch vụ, chu kỳ thanh toán, giá gia hạn, thuế, tình trạng còn hàng và ngày hết hạn trên trang nhà cung cấp. Thông báo nguồn chưa xác nhận ưu đãi còn hiệu lực tại thời điểm mua.</p><p>Một số liên kết tới nhà cung cấp là liên kết tiếp thị liên kết. Chúng tôi có thể nhận hoa hồng khi bạn thực hiện giao dịch đủ điều kiện.</p>",
+          "title": "HawkHost Holiday Sale 2026: Giảm một lần tới 80% gói Web Hosting 1–3 năm",
+          "meta_description": "HawkHost Holiday Sale kéo dài đến 23:59 EST ngày 01/01/2027. Gói Launch 1 năm còn $22.97 (~$1.91/tháng) với mã launchholiday2026_1y.",
+          "discount_label": "Giảm tới 80% kỳ đầu · Hết hạn 01/01/2027",
+          "excerpt": "Chương trình Holiday Sale chính thức từ HawkHost cho gói Web Hosting kỳ 1, 2 và 3 năm. Gói Launch 1 năm trả trước $22.97 (~$1.91/tháng) khi nhập mã.",
+          "body_html": "<p>HawkHost công bố chương trình Holiday Sale 2026 vào ngày 23/12/2026, áp dụng giảm giá một lần cho đơn đăng ký Web Hosting mới theo kỳ 1, 2 và 3 năm đến 23:59 EST ngày 01/01/2027.</p><h2>Bảng mã ưu đãi kỳ 1 năm đã đối chiếu</h2><table><thead><tr><th>Gói</th><th>Mức giảm</th><th>Giá quy đổi</th><th>Mã giảm giá</th></tr></thead><tbody><tr><td>Starter</td><td>67% kỳ đầu</td><td>$1.72/tháng</td><td><code>starterholiday2026_1y</code></td></tr><tr><td>Launch</td><td>80% kỳ đầu</td><td>$1.91/tháng ($22.97/năm)</td><td><code>launchholiday2026_1y</code></td></tr><tr><td>Plus</td><td>59% kỳ đầu</td><td>$5.71/tháng</td><td><code>plusholiday2026_1y</code></td></tr><tr><td>Turbo</td><td>70% kỳ đầu</td><td>$6.53/tháng</td><td><code>turboholiday2026_1y</code></td></tr><tr><td>Ultra</td><td>64% kỳ đầu</td><td>$12.54/tháng</td><td><code>ultraholiday2026_1y</code></td></tr><tr><td>Max</td><td>75% kỳ đầu</td><td>$13.06/tháng</td><td><code>maxholiday2026_1y</code></td></tr></tbody></table><p>Trang thông báo chính thức cũng có các mã tương ứng cho kỳ 2 năm (<code>_2y</code>) và 3 năm (<code>_3y</code>). Mức giá theo tháng là giá quy đổi từ khoản thanh toán trả trước cả kỳ.</p><h2>Điều kiện từ thông báo chính thức</h2><ul><li>Áp dụng cho đơn mới đặt trước 23:59 EST ngày 01/01/2027.</li><li>Mã giảm một lần có số lượng giới hạn, không dùng cho dịch vụ đang có, nâng cấp hay gia hạn.</li><li>Hóa đơn chưa thanh toán bị hủy sau 96 giờ. Kiểm tra giá gia hạn tiêu chuẩn và thuế tại bước thanh toán.</li></ul><p><a href=\"https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/\">Xem thông báo chính thức của HawkHost</a></p>",
           "highlights": [
-            "Nhà cung cấp: HawkHost",
-            "Mức giảm ghi trong nguồn: up to 80% off",
-            "Nguồn chưa nêu mã ưu đãi"
+            "Kết thúc 23:59 EST ngày 01/01/2027 (04:59 UTC ngày 02/01/2027).",
+            "Gói Launch 1 năm: $22.97 năm đầu (~$1.91/tháng, giảm 80% một lần), mã launchholiday2026_1y.",
+            "Gói Starter 1 năm: ~$1.72/tháng (giảm 67% một lần), mã starterholiday2026_1y.",
+            "Chỉ áp dụng đơn mới; giảm một lần, không áp dụng gia hạn hoặc nâng cấp."
           ]
         },
         "es": {
-          "title": "HawkHost: Hawk Host Holiday Sale - 80% Discounts!",
-          "meta_description": "Anuncio de HawkHost. Consulta las condiciones publicadas y confirma la disponibilidad con el proveedor.",
-          "discount_label": "up to 80% off",
-          "excerpt": "Anuncio de HawkHost. Consulta las condiciones publicadas y confirma la disponibilidad con el proveedor.",
-          "body_html": "<h2>Anuncio de la fuente</h2><p>Hawk Host Holiday Sale - 80% Discounts!</p><h2>Condiciones publicadas</h2><ul><li><strong>Proveedor:</strong> HawkHost</li><li><strong>Descuento publicado por la fuente:</strong> up to 80% off</li><li><strong>Fecha del anuncio original:</strong> 2026-12-23</li></ul><p>La fuente no especifica un cupón</p><p><a href=\"https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/\" rel=\"noopener noreferrer\">Consultar el anuncio original</a></p><h2>Antes de comprar</h2><p>Comprueba el plan, el período de facturación, el precio de renovación, los impuestos, la disponibilidad y la fecha de fin en la web del proveedor. Un anuncio no confirma que la oferta siga disponible.</p><p>Algunos enlaces a proveedores son enlaces de afiliación. Podemos recibir una comisión por una compra que cumpla las condiciones.</p>",
+          "title": "HawkHost Holiday Sale 2026: Hasta 80% de descuento único en hosting de 1 a 3 años",
+          "meta_description": "Promoción oficial de HawkHost hasta el 1 de enero de 2027 (23:59 EST). Plan Launch 1 año por $22.97 ($1.91/mes equiv.) con launchholiday2026_1y.",
+          "discount_label": "Hasta 80% único · Fin 1 ene 2027",
+          "excerpt": "Oferta oficial de HawkHost con descuentos únicos en planes de 1, 2 y 3 años. Launch 1 año cuesta $22.97 por adelantado ($1.91/mes equiv.).",
+          "body_html": "<p>HawkHost anunció su Holiday Sale 2026 el 23 de diciembre de 2026 con descuentos únicos para nuevos pedidos de hosting web de 1, 2 y 3 años hasta el 1 de enero de 2027 a las 23:59 EST.</p><h2>Códigos comprobados para 1 año</h2><ul><li>Starter (67% único, $1.72/mes equiv.): <code>starterholiday2026_1y</code></li><li>Launch (80% único, $1.91/mes equiv. / $22.97 primer año): <code>launchholiday2026_1y</code></li><li>Plus (59% único, $5.71/mes equiv.): <code>plusholiday2026_1y</code></li><li>Turbo (70% único, $6.53/mes equiv.): <code>turboholiday2026_1y</code></li></ul><p>Solo para nuevos pedidos, cantidades limitadas y facturas impagadas canceladas tras 96 horas. Comprueba el precio de renovación al pagar.</p><p><a href=\"https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/\">Anuncio oficial de HawkHost</a></p>",
           "highlights": [
-            "Proveedor: HawkHost",
-            "Descuento publicado por la fuente: up to 80% off",
-            "La fuente no especifica un cupón"
+            "Válido hasta el 1 de enero de 2027 a las 23:59 EST (2027-01-02 04:59 UTC).",
+            "Launch 1 año: $22.97 primer año ($1.91/mes equiv., 80% único) con launchholiday2026_1y.",
+            "Starter 1 año: $1.72/mes equiv. (67% único) con starterholiday2026_1y.",
+            "Solo pedidos nuevos; no aplicable a renovaciones ni mejoras."
           ]
         },
         "de": {
-          "title": "HawkHost: Hawk Host Holiday Sale - 80% Discounts!",
-          "meta_description": "Ankündigung von HawkHost. Lies die veröffentlichten Bedingungen und prüfe die Verfügbarkeit beim Anbieter.",
-          "discount_label": "up to 80% off",
-          "excerpt": "Ankündigung von HawkHost. Lies die veröffentlichten Bedingungen und prüfe die Verfügbarkeit beim Anbieter.",
-          "body_html": "<h2>Originalankündigung</h2><p>Hawk Host Holiday Sale - 80% Discounts!</p><h2>Veröffentlichte Angebotsbedingungen</h2><ul><li><strong>Anbieter:</strong> HawkHost</li><li><strong>In der Quelle genannter Rabatt:</strong> up to 80% off</li><li><strong>Veröffentlichungsdatum der Quelle:</strong> 2026-12-23</li></ul><p>In der Quelle ist kein Gutscheincode angegeben</p><p><a href=\"https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/\" rel=\"noopener noreferrer\">Originalankündigung lesen</a></p><h2>Vor der Bestellung</h2><p>Prüfe Tarif, Abrechnungszeitraum, Verlängerungspreis, Steuern, Verfügbarkeit und Enddatum beim Anbieter. Eine Ankündigung bestätigt nicht, dass das Angebot weiterhin verfügbar ist.</p><p>Einige Anbieterlinks sind Affiliate-Links. Bei einem berechtigten Kauf können wir eine Provision erhalten.</p>",
+          "title": "HawkHost Holiday Sale 2026: Bis zu 80% Einmalrabatt auf 1–3 Jahre Webhosting",
+          "meta_description": "HawkHost Holiday Sale bis 1. Januar 2027, 23:59 EST. Launch 1 Jahr für $22.97 (rechnerisch $1.91/Monat) mit launchholiday2026_1y.",
+          "discount_label": "Bis 80% einmalig · Bis 01.01.2027",
+          "excerpt": "Offizieller HawkHost Holiday Sale mit Einmalrabatten für 1-, 2- und 3-Jahres-Tarife. Launch 1 Jahr kostet $22.97 im Voraus ($1.91/Monat rechnerisch).",
+          "body_html": "<p>HawkHost hat am 23. Dezember 2026 den Holiday Sale 2026 mit Einmalrabatten für neue 1-, 2- und 3-Jahres-Webhosting-Tarife bis zum 1. Januar 2027 (23:59 EST) veröffentlicht.</p><h2>Geprüfte 1-Jahres-Gutscheincodes</h2><ul><li>Starter (67% einmalig, $1.72/Monat rechnerisch): <code>starterholiday2026_1y</code></li><li>Launch (80% einmalig, $1.91/Monat / $22.97 erstes Jahr): <code>launchholiday2026_1y</code></li><li>Plus (59% einmalig, $5.71/Monat rechnerisch): <code>plusholiday2026_1y</code></li><li>Turbo (70% einmalig, $6.53/Monat rechnerisch): <code>turboholiday2026_1y</code></li></ul><p>Begrenztes Kontingent, nur für Neubestellungen; unbezahlte Rechnungen verfallen nach 96 Stunden. Prüfe den regulären Verlängerungspreis an der Kasse.</p><p><a href=\"https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/\">Offizielle HawkHost-Ankündigung</a></p>",
           "highlights": [
-            "Anbieter: HawkHost",
-            "In der Quelle genannter Rabatt: up to 80% off",
-            "In der Quelle ist kein Gutscheincode angegeben"
+            "Gültig bis 1. Januar 2027, 23:59 EST (2027-01-02 04:59 UTC).",
+            "Launch 1 Jahr: $22.97 erstes Jahr ($1.91/Monat rechnerisch, 80% einmalig) mit launchholiday2026_1y.",
+            "Starter 1 Jahr: $1.72/Monat rechnerisch (67% einmalig) mit starterholiday2026_1y.",
+            "Nur für Neubestellungen; gilt nicht für Verlängerungen oder Upgrades."
           ]
         },
         "ja": {
-          "title": "HawkHost: Hawk Host Holiday Sale - 80% Discounts!",
-          "meta_description": "HawkHostからのお知らせです。記載された条件を確認し、利用可能かどうかをプロバイダーに確認してください。",
-          "discount_label": "up to 80% off",
-          "excerpt": "HawkHostからのお知らせです。記載された条件を確認し、利用可能かどうかをプロバイダーに確認してください。",
-          "body_html": "<h2>配信元のお知らせ</h2><p>Hawk Host Holiday Sale - 80% Discounts!</p><h2>配信元に記載された条件</h2><ul><li><strong>プロバイダー:</strong> HawkHost</li><li><strong>配信元に記載された割引:</strong> up to 80% off</li><li><strong>元のお知らせの公開日:</strong> 2026-12-23</li></ul><p>配信元にクーポンの記載なし</p><p><a href=\"https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/\" rel=\"noopener noreferrer\">元のお知らせを読む</a></p><h2>申し込み前の確認</h2><p>プラン、請求期間、更新料金、税金、在庫、終了日をプロバイダーのサイトで確認してください。お知らせの掲載だけでは、現在も利用できることは確認できません。</p><p>一部のリンクはアフィリエイトリンクです。条件を満たす購入により、当サイトが報酬を受け取る場合があります。</p>",
+          "title": "HawkHost ホリデーセール2026：1〜3年Webホスティングが初回最大80%割引",
+          "meta_description": "HawkHostホリデーセールは2027年1月1日23:59 ESTまで。Launch 1年プランはコード launchholiday2026_1y で初年度$22.97（月額換算$1.91）。",
+          "discount_label": "初回最大80%割引・2027/01/01まで",
+          "excerpt": "HawkHost公式ホリデーセール。1〜3年の新規ホスティング契約が初回割引対象。Launch 1年プランは初年度一括$22.97（月額換算$1.91）。",
+          "body_html": "<p>HawkHostは2026年12月23日にホリデーセールを発表しました。2027年1月1日23:59 ESTまで、1年・2年・3年の新規Webホスティング注文に初回割引クーポンが適用できます。</p><h2>確認済みの1年プラン用クーポン</h2><ul><li>Starter（初回67%割引、月額換算$1.72）：<code>starterholiday2026_1y</code></li><li>Launch（初回80%割引、初年度$22.97 / 月額換算$1.91）：<code>launchholiday2026_1y</code></li><li>Plus（初回59%割引、月額換算$5.71）：<code>plusholiday2026_1y</code></li><li>Turbo（初回70%割引、月額換算$6.53）：<code>turboholiday2026_1y</code></li></ul><p>数量限定・新規契約限定で、未払い注文は96時間後に終了します。更新料金と税金は注文画面で確認してください。</p><p><a href=\"https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/\">HawkHost公式告知ページ</a></p>",
           "highlights": [
-            "プロバイダー: HawkHost",
-            "配信元に記載された割引: up to 80% off",
-            "配信元にクーポンの記載なし"
+            "終了日時：2027年1月1日 23:59 EST（2027-01-02 04:59 UTC）。",
+            "Launch 1年：初年度$22.97（月額換算$1.91、初回80%割引）、コード launchholiday2026_1y。",
+            "Starter 1年：月額換算$1.72（初回67%割引）、コード starterholiday2026_1y。",
+            "新規注文のみ対象。更新やアップグレードには適用されません。"
           ]
         }
       },
@@ -89,11 +197,11 @@
       "source_title": "Hawk Host Holiday Sale - 80% Discounts!",
       "source_fingerprint": "1bc36dfe79a3fba508212cb9f4d368f2d1f70b7ec98461bd10413f57c24aa154",
       "last_seen_at": "2026-12-26",
-      "updated_at": "2026-12-23T22:54:52.296385+00:00",
-      "expires_at": "",
-      "status": "needs_review",
-      "review_reason": "unverified_source",
-      "reviewed_at": "",
+      "updated_at": "2026-12-26T14:25:00+00:00",
+      "expires_at": "2027-01-02T04:59:00+00:00",
+      "status": "published",
+      "review_reason": "",
+      "reviewed_at": "2026-12-26T14:25:00+00:00",
       "verification_method": "",
       "alias_source_ids": []
     },
@@ -1455,91 +1563,97 @@
       "region": "Global",
       "badge_color": "#1d4ed8",
       "category": "VPS",
-      "coupon_code": "",
+      "coupon_code": "FLY300VULTR",
       "affiliate_url": "",
-      "source_url": "https://www.vultr.com/",
+      "source_url": "https://www.vultr.com/coupons/",
       "published_at": "2026-12-06",
-      "title": "Vultr Cloud Compute & High Frequency NVMe: 32+ Global Locations",
-      "meta_description": "Deploy Vultr Cloud VPS in Tokyo, Singapore, Frankfurt, New York or London with hourly billing and High Frequency NVMe performance.",
-      "discount_label": "Global Cloud VPS",
-      "excerpt": "Spin up SSD & High Frequency NVMe cloud servers across 32+ worldwide regions with transparent hourly billing and 1-click app marketplace.",
-      "body_html": "<h2>1. Global Low-Latency Cloud</h2><p>Vultr's massive global footprint makes it effortless to deploy servers close to your visitors in North America, Europe, Japan, or Southeast Asia.</p>",
+      "title": "Vultr Official Promo Codes: Up to $300 Cloud Credit or $100 Deposit Match",
+      "meta_description": "Checked on Vultr's official coupons page: FLY300VULTR ($300 credit), 250VULTRFLY ($250), FLYTWOHUNDRED ($200), and VULTRMATCH (100% deposit match up to $100). New customers only.",
+      "discount_label": "Up to $300 Credit · New Accounts",
+      "excerpt": "Official Vultr promo codes for new accounts: $300 free credit (FLY300VULTR), $250 (250VULTRFLY), $200 (FLYTWOHUNDRED), or deposit match up to $100 (VULTRMATCH).",
+      "body_html": "<p>Vultr lists four active promotional credit codes on its official coupons page for new accounts across its 34 global cloud data center regions.</p><h2>Checked Vultr promo codes</h2><table><thead><tr><th>Coupon code</th><th>Listed offer</th><th>Eligibility</th></tr></thead><tbody><tr><td><code>FLY300VULTR</code></td><td>$300 free promotional credit</td><td>New customers only</td></tr><tr><td><code>250VULTRFLY</code></td><td>$250 free promotional credit</td><td>New customers only</td></tr><tr><td><code>FLYTWOHUNDRED</code></td><td>$200 free promotional credit</td><td>New customers only</td></tr><tr><td><code>VULTRMATCH</code></td><td>Match first deposit dollar-for-dollar up to $100</td><td>New customers only</td></tr></tbody></table><h2>Conditions stated by Vultr</h2><ul><li>Promotional credit applies to select products only and cannot be combined with any other offers.</li><li>New customers only. Click 'View details' on Vultr's coupons page before signing up to confirm credit expiration periods, payment verification, and eligible server types.</li></ul><p><a href=\"https://www.vultr.com/coupons/\">Official Vultr coupons page</a></p>",
       "highlights": [
-        "32+ global data centers including Tokyo, Singapore, US & Europe",
-        "High Frequency NVMe instances for fast WordPress & databases",
-        "Flexible hourly billing with 1-click Docker & WordPress apps"
+        "FLY300VULTR ($300 credit), 250VULTRFLY ($250), FLYTWOHUNDRED ($200).",
+        "VULTRMATCH: dollar-for-dollar match on first deposit up to $100.",
+        "34 global cloud data center regions including Tokyo, Singapore, US, and Europe.",
+        "New customers only; applies to select products and cannot be combined."
       ],
       "translations": {
         "en": {
-          "title": "Vultr Cloud Compute & High Frequency NVMe: 32+ Global Locations",
-          "meta_description": "Deploy Vultr Cloud VPS in Tokyo, Singapore, Frankfurt, New York or London with hourly billing and High Frequency NVMe performance.",
-          "discount_label": "Global Cloud VPS",
-          "excerpt": "Spin up SSD & High Frequency NVMe cloud servers across 32+ worldwide regions with transparent hourly billing and 1-click app marketplace.",
-          "body_html": "<h2>1. Global Low-Latency Cloud</h2><p>Deploy close to your users worldwide in under 60 seconds with Vultr.</p>",
+          "title": "Vultr Official Promo Codes: Up to $300 Cloud Credit or $100 Deposit Match",
+          "meta_description": "Checked on Vultr's official coupons page: FLY300VULTR ($300 credit), 250VULTRFLY ($250), FLYTWOHUNDRED ($200), and VULTRMATCH (100% deposit match up to $100). New customers only.",
+          "discount_label": "Up to $300 Credit · New Accounts",
+          "excerpt": "Official Vultr promo codes for new accounts: $300 free credit (FLY300VULTR), $250 (250VULTRFLY), $200 (FLYTWOHUNDRED), or deposit match up to $100 (VULTRMATCH).",
+          "body_html": "<p>Vultr lists four active promotional credit codes on its official coupons page for new accounts across its 34 global cloud data center regions.</p><h2>Checked Vultr promo codes</h2><table><thead><tr><th>Coupon code</th><th>Listed offer</th><th>Eligibility</th></tr></thead><tbody><tr><td><code>FLY300VULTR</code></td><td>$300 free promotional credit</td><td>New customers only</td></tr><tr><td><code>250VULTRFLY</code></td><td>$250 free promotional credit</td><td>New customers only</td></tr><tr><td><code>FLYTWOHUNDRED</code></td><td>$200 free promotional credit</td><td>New customers only</td></tr><tr><td><code>VULTRMATCH</code></td><td>Match first deposit dollar-for-dollar up to $100</td><td>New customers only</td></tr></tbody></table><h2>Conditions stated by Vultr</h2><ul><li>Promotional credit applies to select products only and cannot be combined with any other offers.</li><li>New customers only. Click 'View details' on Vultr's coupons page before signing up to confirm credit expiration periods, payment verification, and eligible server types.</li></ul><p><a href=\"https://www.vultr.com/coupons/\">Official Vultr coupons page</a></p>",
           "highlights": [
-            "32+ global data centers (Tokyo, SG, US, EU)",
-            "High Frequency NVMe compute",
-            "Hourly pay-as-you-go billing"
+            "FLY300VULTR ($300 credit), 250VULTRFLY ($250), FLYTWOHUNDRED ($200).",
+            "VULTRMATCH: dollar-for-dollar match on first deposit up to $100.",
+            "34 global cloud data center regions including Tokyo, Singapore, US, and Europe.",
+            "New customers only; applies to select products and cannot be combined."
           ]
         },
         "vi": {
-          "title": "Ưu Đãi Vultr Cloud VPS: 32+ Vị Trí Server Toàn Cầu (Singapore & Tokyo)",
-          "meta_description": "Triển khai Cloud VPS Vultr tốc độ cao tại Singapore, Tokyo, Mỹ & Châu Âu, tính tiền theo giờ linh hoạt, cài WordPress/Docker 1 click.",
-          "discount_label": "Cloud VPS Toàn Cầu",
-          "excerpt": "Khởi tạo máy chủ Cloud NVMe trong 60 giây với hơn 32 trung tâm dữ liệu toàn cầu, độ trễ cực thấp về Việt Nam qua cụm Singapore & Tokyo.",
-          "body_html": "<h2>1. Cloud VPS linh hoạt hàng đầu thế giới</h2><p>Vultr cực kỳ được ưa chuộng nhờ tính tiền theo giờ minh bạch và cụm server Singapore, Tokyo rất ổn định cho người dùng Việt Nam.</p>",
+          "title": "Vultr Promo Codes chính thức: Tín dụng Cloud tới $300 hoặc nhân đôi nạp đầu tới $100",
+          "meta_description": "Đối chiếu trang coupon chính thức Vultr: FLY300VULTR ($300), 250VULTRFLY ($250), FLYTWOHUNDRED ($200) và VULTRMATCH (tặng 100% lần nạp đầu tới $100). Chỉ tài khoản mới.",
+          "discount_label": "Credit tới $300 · Tài khoản mới",
+          "excerpt": "Các mã khuyến mãi chính thức trên Vultr cho khách hàng mới: FLY300VULTR ($300), 250VULTRFLY ($250), FLYTWOHUNDRED ($200) và VULTRMATCH (nhân đôi nạp đầu tối đa $100).",
+          "body_html": "<p>Trang coupon chính thức của Vultr đang niêm yết 4 mã tín dụng khuyến mãi cho tài khoản mới trên hệ thống 34 cụm trung tâm dữ liệu toàn cầu.</p><h2>Danh sách mã Vultr đã đối chiếu</h2><table><thead><tr><th>Mã khuyến mãi</th><th>Ưu đãi niêm yết</th><th>Đối tượng</th></tr></thead><tbody><tr><td><code>FLY300VULTR</code></td><td>$300 tín dụng dùng thử miễn phí</td><td>Khách hàng mới</td></tr><tr><td><code>250VULTRFLY</code></td><td>$250 tín dụng dùng thử miễn phí</td><td>Khách hàng mới</td></tr><tr><td><code>FLYTWOHUNDRED</code></td><td>$200 tín dụng dùng thử miễn phí</td><td>Khách hàng mới</td></tr><tr><td><code>VULTRMATCH</code></td><td>Nhân đôi khoản nạp đầu (tối đa $100)</td><td>Khách hàng mới</td></tr></tbody></table><h2>Điều kiện từ Vultr</h2><ul><li>Tín dụng khuyến mãi chỉ áp dụng cho một số sản phẩm nhất định và không kết hợp với ưu đãi khác.</li><li>Chỉ dành cho khách hàng mới. Xem mục chi tiết trên trang chính thức của Vultr trước khi đăng ký để kiểm tra thời hạn dùng credit và điều kiện xác minh thanh toán.</li></ul><p><a href=\"https://www.vultr.com/coupons/\">Trang coupon chính thức của Vultr</a></p>",
           "highlights": [
-            "32+ vị trí toàn cầu, có Singapore & Tokyo rất nhanh về VN",
-            "Dòng High Frequency NVMe cực mượt cho WordPress",
-            "Tính tiền theo giờ linh hoạt, xóa lúc nào dừng tính tiền lúc đó"
+            "FLY300VULTR ($300 credit), 250VULTRFLY ($250), FLYTWOHUNDRED ($200).",
+            "VULTRMATCH: tặng 100% số tiền nạp lần đầu, tối đa $100.",
+            "34 cụm máy chủ toàn cầu (gồm Tokyo, Singapore, Mỹ, châu Âu).",
+            "Chỉ áp dụng khách hàng mới, cho sản phẩm đủ điều kiện và không cộng dồn."
           ]
         },
         "es": {
-          "title": "Vultr Cloud VPS: Más de 32 Ubicaciones Globales con NVMe de Alta Frecuencia",
-          "meta_description": "Despliega servidores Vultr en Madrid, EE.UU., Tokio o Singapur con facturación por horas y discos NVMe.",
-          "discount_label": "Cloud VPS Global",
-          "excerpt": "Servidores cloud rápidos en 32+ regiones incluyendo Madrid, EE.UU. y Latinoamérica con pago por hora.",
-          "body_html": "<h2>1. Infraestructura global en 60 segundos</h2><p>Lanza tu VPS cerca de tu audiencia con rendimiento NVMe.</p>",
+          "title": "Códigos oficiales de Vultr: Hasta $300 en crédito Cloud o bonificación de $100",
+          "meta_description": "Página oficial de cupones de Vultr: FLY300VULTR ($300), 250VULTRFLY ($250), FLYTWOHUNDRED ($200) y VULTRMATCH (hasta $100 en el primer depósito). Solo nuevos clientes.",
+          "discount_label": "Hasta $300 crédito · Nuevas cuentas",
+          "excerpt": "Códigos oficiales de Vultr para nuevos clientes: $300 (FLY300VULTR), $250 (250VULTRFLY), $200 (FLYTWOHUNDRED) o igualación de depósito hasta $100 (VULTRMATCH).",
+          "body_html": "<p>Vultr publica cuatro códigos promocionales oficiales para cuentas nuevas en sus 34 regiones cloud.</p><ul><li><code>FLY300VULTR</code>: $300 de crédito promocional.</li><li><code>250VULTRFLY</code>: $250 de crédito promocional.</li><li><code>FLYTWOHUNDRED</code>: $200 de crédito promocional.</li><li><code>VULTRMATCH</code>: iguala el primer depósito dólar por dólar hasta $100.</li></ul><p>Solo para nuevos clientes y productos seleccionados; no acumulable. Consulta las condiciones y vencimiento del crédito en la página oficial.</p><p><a href=\"https://www.vultr.com/coupons/\">Página oficial de cupones de Vultr</a></p>",
           "highlights": [
-            "32+ centros de datos (incluyendo Madrid)",
-            "Discos NVMe de alta frecuencia",
-            "Facturación flexible por horas"
+            "FLY300VULTR ($300), 250VULTRFLY ($250) y FLYTWOHUNDRED ($200) en crédito.",
+            "VULTRMATCH: iguala el primer depósito hasta $100.",
+            "34 regiones globales de centros de datos.",
+            "Solo nuevos clientes; aplicable a productos seleccionados y no acumulable."
           ]
         },
         "de": {
-          "title": "Vultr Cloud VPS: 32+ Standorte weltweit inkl. Frankfurt & NVMe Power",
-          "meta_description": "Starte Vultr Cloud-Server in Frankfurt, Tokio, Singapur oder den USA mit stündlicher Abrechnung und NVMe-Speed.",
-          "discount_label": "Global Cloud VPS",
-          "excerpt": "Blitzschnelle High-Frequency NVMe Cloud-Instanzen an über 32 Standorten weltweit inklusive Frankfurt.",
-          "body_html": "<h2>1. Globale Cloud-Performance</h2><p>Ideal für internationale Projekte mit Rechenzentren in Europa, USA und Asien.</p>",
+          "title": "Vultr Offizielle Gutscheincodes: Bis zu $300 Cloud-Guthaben oder $100 Bonus",
+          "meta_description": "Offizielle Vultr-Gutscheine: FLY300VULTR ($300), 250VULTRFLY ($250), FLYTWOHUNDRED ($200) und VULTRMATCH (Verdopplung der ersten Einzahlung bis $100). Nur Neukunden.",
+          "discount_label": "Bis $300 Guthaben · Neukunden",
+          "excerpt": "Offizielle Vultr-Codes für Neukunden: $300 (FLY300VULTR), $250 (250VULTRFLY), $200 (FLYTWOHUNDRED) oder Einzahlungsbonus bis $100 (VULTRMATCH).",
+          "body_html": "<p>Vultr listet vier offizielle Aktionscodes für Neukunden über 34 globale Cloud-Regionen.</p><ul><li><code>FLY300VULTR</code>: $300 Aktionsguthaben.</li><li><code>250VULTRFLY</code>: $250 Aktionsguthaben.</li><li><code>FLYTWOHUNDRED</code>: $200 Aktionsguthaben.</li><li><code>VULTRMATCH</code>: Verdopplung der ersten Einzahlung bis $100.</li></ul><p>Nur für Neukunden und ausgewählte Produkte; nicht mit anderen Aktionen kombinierbar. Prüfe Gültigkeitsdauer und Details direkt bei Vultr.</p><p><a href=\"https://www.vultr.com/coupons/\">Offizielle Vultr-Gutscheineseite</a></p>",
           "highlights": [
-            "32+ Standorte weltweit (inkl. Frankfurt)",
-            "High Frequency NVMe Leistung",
-            "Flexible stündliche Abrechnung"
+            "FLY300VULTR ($300), 250VULTRFLY ($250), FLYTWOHUNDRED ($200) Startguthaben.",
+            "VULTRMATCH: Verdopplung der ersten Einzahlung bis $100.",
+            "34 Rechenzentrumsregionen weltweit.",
+            "Nur für Neukunden; gilt für ausgewählte Produkte, nicht kombinierbar."
           ]
         },
         "ja": {
-          "title": "Vultr クラウドVPS：東京・大阪・シンガポール対応の高速NVMeサーバー",
-          "meta_description": "東京・大阪リージョン対応のVultr Cloud VPS。時間単位課金と高速NVMeでアプリやWordPressを60秒で起動。",
-          "discount_label": "東京リージョン対応",
-          "excerpt": "東京・大阪を含む世界32拠点以上に60秒で展開できる高速クラウドVPS。使った分だけの時間課金制。",
-          "body_html": "<h2>1. 日本からも超低遅延なVultr</h2><p>東京・大阪データセンターを選べるため、日本国内向けサービスにも最適です。</p>",
+          "title": "Vultr 公式プロモコード：最大$300クラウドクレジットまたは初回入金最大$100上乗せ",
+          "meta_description": "Vultr公式クーポン確認済み：FLY300VULTR（$300）、250VULTRFLY（$250）、FLYTWOHUNDRED（$200）、VULTRMATCH（初回入金同額最大$100）。新規顧客限定。",
+          "discount_label": "最大$300クレジット・新規限定",
+          "excerpt": "Vultr公式の新規アカウント向けコード：FLY300VULTR（$300）、250VULTRFLY（$250）、FLYTWOHUNDRED（$200）、VULTRMATCH（初回入金同額最大$100）。",
+          "body_html": "<p>Vultrの公式クーポンページには、新規アカウント向けのプロモーションコードが4件掲載されています。</p><ul><li><code>FLY300VULTR</code>：$300無料クレジット</li><li><code>250VULTRFLY</code>：$250無料クレジット</li><li><code>FLYTWOHUNDRED</code>：$200無料クレジット</li><li><code>VULTRMATCH</code>：初回入金額を最大$100まで同額マッチ</li></ul><p>新規顧客および対象製品限定で併用不可です。クレジットの有効期限と利用条件は登録前にVultr公式ページでご確認ください。</p><p><a href=\"https://www.vultr.com/coupons/\">Vultr公式クーポンページ</a></p>",
           "highlights": [
-            "東京・大阪・シンガポール含む世界32拠点以上",
-            "High Frequency NVMeで圧倒的高速動作",
-            "柔軟な時間単位の従量課金"
+            "FLY300VULTR（$300）、250VULTRFLY（$250）、FLYTWOHUNDRED（$200）。",
+            "VULTRMATCH：初回入金額と同額を最大$100まで付与。",
+            "東京・シンガポール・米国・欧州など世界34リージョン展開。",
+            "新規顧客限定・対象製品限定・他特典との併用不可。"
           ]
         }
       },
       "source_published_at": "",
-      "source_title": "",
-      "source_fingerprint": "",
-      "last_seen_at": "",
-      "updated_at": "2026-12-20T14:30:09.792694+00:00",
+      "source_title": "Vultr Promo Codes December 2026",
+      "source_fingerprint": "1dcdc924f25ddb28ec92743d63baee749d77b8b1d975eb5f71a25ca606061c72",
+      "last_seen_at": "2026-12-26",
+      "updated_at": "2026-12-26T14:25:00+00:00",
       "expires_at": "",
-      "status": "needs_review",
-      "review_reason": "legacy_claims_unverified",
-      "reviewed_at": "2026-12-20T14:30:09.792694+00:00",
+      "status": "published",
+      "review_reason": "",
+      "reviewed_at": "2026-12-26T14:25:00+00:00",
       "verification_method": "",
       "alias_source_ids": []
     },
@@ -1551,91 +1665,97 @@
       "region": "Global",
       "badge_color": "#2563eb",
       "category": "Cloud",
-      "coupon_code": "",
+      "coupon_code": "WELCOME27",
       "affiliate_url": "",
-      "source_url": "https://www.cloudways.com/en/",
+      "source_url": "https://www.cloudways.com/en/promo-code.php",
       "published_at": "2026-12-06",
-      "title": "Cloudways Managed Cloud Hosting Promo: Launch on DigitalOcean, AWS & GCP",
-      "meta_description": "Start with Cloudways Managed Cloud Hosting on DigitalOcean, Vultr, AWS or Google Cloud with free migration and instant scaling.",
-      "discount_label": "Free Trial + Promo",
-      "excerpt": "Deploy ultra-fast WordPress, WooCommerce & SaaS apps on managed cloud servers with 1-click staging, automated backups, and 24/7 expert support.",
-      "body_html": "<h2>1. Why Developers & Agencies Love Cloudways</h2><p>Cloudways removes the complexity of managing raw cloud servers while giving you the blazing speed of DigitalOcean, Vultr High Frequency, AWS, and Google Cloud.</p><h2>2. Key Highlights</h2><ul><li><strong>Optimized Performance Stack:</strong> Nginx, Varnish, Redis, and Breeze cache pre-configured out of the box.</li><li><strong>Free SSL & Automated Backups:</strong> Let's Encrypt SSL certificates and scheduled off-site backups included.</li><li><strong>Vertical Scaling:</strong> Upgrade RAM and CPU in one click before traffic spikes.</li></ul><h2>3. How to Claim the Offer</h2><ol><li>Click the promotional button above to open Cloudways.</li><li>Select your cloud provider (DigitalOcean or Vultr Singapore/US/EU) and server size.</li><li>Start your free trial without credit card lock-in and enjoy promotional discounts on upgrade.</li></ol>",
+      "title": "Cloudways Year-End Offer 2026: 40% off for 3 months with code WELCOME27",
+      "meta_description": "Official Cloudways Year-End Offer: 40% off for 3 months on Flexible ($6.60/mo vs $11), Autonomous ($59.40/mo vs $99) & add-ons with code WELCOME27. New customers only.",
+      "discount_label": "40% off 3 months · Code WELCOME27",
+      "excerpt": "Cloudways' official promo page offers 40% off for 3 months with code WELCOME27 across Flexible (from $6.60/mo), Autonomous, Velocity, and add-ons, then standard rates apply.",
+      "body_html": "<p>Cloudways' official Year-End Offer page lists 40% off for 3 months using promo code <code>WELCOME27</code> at signup, along with unlimited free managed migrations for WordPress and PHP apps.</p><h2>Checked promotional rates (first 3 months)</h2><table><thead><tr><th>Product</th><th>Promo rate (3 months)</th><th>Standard starting rate</th></tr></thead><tbody><tr><td>Cloudways Flexible</td><td>$6.60/mo</td><td>$11/mo</td></tr><tr><td>Cloudways Velocity</td><td>$12/mo</td><td>$20/mo</td></tr><tr><td>Cloudways Autonomous</td><td>$59.40/mo</td><td>$99/mo</td></tr><tr><td>Managed AI Agents</td><td>$5.99/mo</td><td>$9.99/mo</td></tr></tbody></table><h2>Terms from Cloudways FAQ</h2><ul><li>Valid for new customers only; cannot be combined with other discount codes.</li><li>Pay-as-you-go billing with no long-term lock-in contracts.</li><li>After the 3-month promotional period ends, standard plan pricing applies automatically.</li></ul><p><a href=\"https://www.cloudways.com/en/promo-code.php\">Official Cloudways promo page</a></p>",
       "highlights": [
-        "Choice of DigitalOcean, Vultr, AWS, or Google Cloud infrastructure",
-        "Free managed WordPress migration & Object Cache Pro included",
-        "Pay-as-you-go billing with zero long-term lock-in"
+        "Promo code: WELCOME27 — 40% off for 3 months across plans and add-ons.",
+        "Flexible starts at $6.60/mo for 3 months (standard rate $11/mo).",
+        "Includes unlimited free WordPress and PHP app migrations.",
+        "New customers only; post-paid pay-as-you-go; standard pricing applies after 3 months."
       ],
       "translations": {
         "en": {
-          "title": "Cloudways Managed Cloud Hosting Promo: Launch on DigitalOcean, AWS & GCP",
-          "meta_description": "Start with Cloudways Managed Cloud Hosting on DigitalOcean, Vultr, AWS or Google Cloud with free migration and instant scaling.",
-          "discount_label": "Free Trial + Promo",
-          "excerpt": "Deploy ultra-fast WordPress, WooCommerce & SaaS apps on managed cloud servers with 1-click staging, automated backups, and 24/7 expert support.",
-          "body_html": "<h2>1. Why Developers & Agencies Love Cloudways</h2><p>Cloudways removes the complexity of managing raw cloud servers while giving you the blazing speed of DigitalOcean, Vultr High Frequency, AWS, and Google Cloud.</p><h2>2. Key Highlights</h2><ul><li><strong>Optimized Performance Stack:</strong> Nginx, Varnish, Redis, and Breeze cache pre-configured out of the box.</li><li><strong>Free SSL & Automated Backups:</strong> Let's Encrypt SSL certificates and scheduled off-site backups included.</li><li><strong>Vertical Scaling:</strong> Upgrade RAM and CPU in one click before traffic spikes.</li></ul><h2>3. How to Claim the Offer</h2><ol><li>Click the promotional button above to open Cloudways.</li><li>Select your cloud provider (DigitalOcean or Vultr Singapore/US/EU) and server size.</li><li>Start your free trial and enjoy promotional discounts on your managed cloud plan.</li></ol>",
+          "title": "Cloudways Year-End Offer 2026: 40% off for 3 months with code WELCOME27",
+          "meta_description": "Official Cloudways Year-End Offer: 40% off for 3 months on Flexible ($6.60/mo vs $11), Autonomous ($59.40/mo vs $99) & add-ons with code WELCOME27. New customers only.",
+          "discount_label": "40% off 3 months · Code WELCOME27",
+          "excerpt": "Cloudways' official promo page offers 40% off for 3 months with code WELCOME27 across Flexible (from $6.60/mo), Autonomous, Velocity, and add-ons, then standard rates apply.",
+          "body_html": "<p>Cloudways' official Year-End Offer page lists 40% off for 3 months using promo code <code>WELCOME27</code> at signup, along with unlimited free managed migrations for WordPress and PHP apps.</p><h2>Checked promotional rates (first 3 months)</h2><table><thead><tr><th>Product</th><th>Promo rate (3 months)</th><th>Standard starting rate</th></tr></thead><tbody><tr><td>Cloudways Flexible</td><td>$6.60/mo</td><td>$11/mo</td></tr><tr><td>Cloudways Velocity</td><td>$12/mo</td><td>$20/mo</td></tr><tr><td>Cloudways Autonomous</td><td>$59.40/mo</td><td>$99/mo</td></tr><tr><td>Managed AI Agents</td><td>$5.99/mo</td><td>$9.99/mo</td></tr></tbody></table><h2>Terms from Cloudways FAQ</h2><ul><li>Valid for new customers only; cannot be combined with other discount codes.</li><li>Pay-as-you-go billing with no long-term lock-in contracts.</li><li>After the 3-month promotional period ends, standard plan pricing applies automatically.</li></ul><p><a href=\"https://www.cloudways.com/en/promo-code.php\">Official Cloudways promo page</a></p>",
           "highlights": [
-            "Choice of DigitalOcean, Vultr, AWS, or Google Cloud infrastructure",
-            "Free managed WordPress migration & Object Cache Pro included",
-            "Pay-as-you-go billing with zero long-term lock-in"
+            "Promo code: WELCOME27 — 40% off for 3 months across plans and add-ons.",
+            "Flexible starts at $6.60/mo for 3 months (standard rate $11/mo).",
+            "Includes unlimited free WordPress and PHP app migrations.",
+            "New customers only; post-paid pay-as-you-go; standard pricing applies after 3 months."
           ]
         },
         "vi": {
-          "title": "Ưu Đãi Cloudways Managed Cloud: Chạy WordPress Trên DigitalOcean & AWS",
-          "meta_description": "Nhận ưu đãi dùng thử miễn phí & mã giảm giá Cloudways Managed Cloud Hosting (DigitalOcean, Vultr, AWS, GCP) tốc độ siêu nhanh.",
-          "discount_label": "Dùng thử + Ưu đãi",
-          "excerpt": "Triển khai WordPress, WooCommerce trên hạ tầng Cloud quản trị sẵn (DigitalOcean, Vultr Singapore, AWS) kèm sao lưu tự động và chuyển web miễn phí.",
-          "body_html": "<h2>1. Vì sao Cloudways được giới làm MMO và doanh nghiệp ưa chuộng?</h2><p>Cloudways giúp bạn sử dụng sức mạnh của máy chủ đám mây DigitalOcean, Vultr High Frequency, AWS hay Google Cloud mà không cần biết quản trị dòng lệnh Linux.</p><h2>2. Tính năng nổi bật</h2><ul><li><strong>Tốc độ cực cao:</strong> Tích hợp sẵn Nginx, Varnish, Redis và SSL miễn phí.</li><li><strong>Sao lưu tự động:</strong> Khôi phục website chỉ với 1 cú click chuột.</li><li><strong>Nâng cấp linh hoạt:</strong> Tăng RAM/CPU tức thì khi website có đợt traffic lớn.</li></ul><h2>3. Hướng dẫn nhận ưu đãi</h2><ol><li>Bấm nút nhận ưu đãi phía trên để mở trang đăng ký chính thức của Cloudways.</li><li>Chọn nhà cung cấp Cloud (nên chọn cụm Singapore cho khách Việt Nam/châu Á).</li><li>Trải nghiệm miễn phí và áp ưu đãi ngay khi nâng cấp tài khoản.</li></ol>",
+          "title": "Cloudways Year-End 2026: Giảm 40% trong 3 tháng đầu với mã WELCOME27",
+          "meta_description": "Ưu đãi chính thức Cloudways: giảm 40% trong 3 tháng cho gói Flexible (từ $6.60/tháng thay vì $11), Autonomous và add-ons với mã WELCOME27. Chỉ khách hàng mới.",
+          "discount_label": "Giảm 40% · 3 tháng · WELCOME27",
+          "excerpt": "Trang ưu đãi chính thức Cloudways giảm 40% trong 3 tháng đầu với mã WELCOME27 (Flexible từ $6.60/tháng, sau 3 tháng tính giá chuẩn $11/tháng), kèm miễn phí chuyển web.",
+          "body_html": "<p>Trang ưu đãi cuối năm chính thức của Cloudways giảm 40% trong 3 tháng đầu khi nhập mã <code>WELCOME27</code> lúc đăng ký, kèm dịch vụ chuyển website WordPress/PHP miễn phí không giới hạn.</p><h2>Mức giá đối chiếu (3 tháng đầu)</h2><table><thead><tr><th>Sản phẩm</th><th>Giá ưu đãi (3 tháng đầu)</th><th>Giá tiêu chuẩn</th></tr></thead><tbody><tr><td>Cloudways Flexible</td><td>$6.60/tháng</td><td>$11/tháng</td></tr><tr><td>Cloudways Velocity</td><td>$12/tháng</td><td>$20/tháng</td></tr><tr><td>Cloudways Autonomous</td><td>$59.40/tháng</td><td>$99/tháng</td></tr><tr><td>Managed AI Agents</td><td>$5.99/tháng</td><td>$9.99/tháng</td></tr></tbody></table><h2>Điều kiện từ FAQ chính thức</h2><ul><li>Chỉ áp dụng cho khách hàng mới, không cộng dồn với mã giảm giá khác.</li><li>Tính phí theo mức sử dụng thực tế, không ràng buộc hợp đồng dài hạn.</li><li>Sau khi kết thúc 3 tháng khuyến mãi, hóa đơn tự động áp dụng mức giá tiêu chuẩn.</li></ul><p><a href=\"https://www.cloudways.com/en/promo-code.php\">Trang ưu đãi chính thức của Cloudways</a></p>",
           "highlights": [
-            "Tùy chọn hạ tầng DigitalOcean, Vultr Singapore, AWS, Google Cloud",
-            "Miễn phí chuyển dữ liệu WordPress & tối ưu Redis/Varnish sẵn",
-            "Thanh toán theo giờ linh hoạt, không ràng buộc hợp đồng dài hạn"
+            "Mã ưu đãi: WELCOME27 — giảm 40% trong 3 tháng cho các gói và add-on.",
+            "Gói Flexible từ $6.60/tháng trong 3 tháng đầu (giá chuẩn từ $11/tháng).",
+            "Miễn phí chuyển không giới hạn website WordPress và ứng dụng PHP.",
+            "Chỉ khách hàng mới; trả sau linh hoạt không hợp đồng dài hạn; hết 3 tháng áp dụng giá chuẩn."
           ]
         },
         "es": {
-          "title": "Oferta Cloudways Cloud Hosting: Despliega en DigitalOcean, AWS y GCP",
-          "meta_description": "Prueba gratis y aprovecha el descuento de Cloudways Managed Cloud Hosting con migración gratuita y soporte 24/7.",
-          "discount_label": "Prueba + Oferta",
-          "excerpt": "Lanza sitios WordPress y tiendas WooCommerce ultrarrápidas en servidores cloud gestionados con copias de seguridad automáticas.",
-          "body_html": "<h2>1. ¿Por qué elegir Cloudways?</h2><p>Cloudways elimina la complejidad técnica de administrar servidores VPS y ofrece velocidad de nivel empresarial sobre DigitalOcean, Vultr, AWS y Google Cloud.</p><h2>2. Ventajas principales</h2><ul><li><strong>Rendimiento superior:</strong> Stack optimizado con Nginx, Varnish y Redis.</li><li><strong>Escalado en 1 clic:</strong> Aumenta recursos al instante durante picos de tráfico.</li></ul>",
+          "title": "Oferta de fin de año Cloudways 2026: 40% de descuento 3 meses con WELCOME27",
+          "meta_description": "Oferta oficial Cloudways: 40% durante 3 meses en Flexible ($6.60/mes frente a $11), Autonomous y complementos con WELCOME27. Solo nuevos clientes.",
+          "discount_label": "40% · 3 meses · WELCOME27",
+          "excerpt": "Cloudways ofrece 40% durante 3 meses con el código WELCOME27 (Flexible desde $6.60/mes; tarifa estándar $11/mes tras el periodo promocional).",
+          "body_html": "<p>La página oficial de Cloudways ofrece un 40% de descuento durante 3 meses con el código <code>WELCOME27</code> al registrarse.</p><ul><li>Flexible: desde $6.60/mes durante 3 meses (tarifa estándar $11/mes).</li><li>Velocity: desde $12/mes durante 3 meses (estándar $20/mes).</li><li>Autonomous: desde $59.40/mes durante 3 meses (estándar $99/mes).</li></ul><p>Solo nuevos clientes, no acumulable y sin contratos a largo plazo. Tras 3 meses se aplica el precio estándar.</p><p><a href=\"https://www.cloudways.com/en/promo-code.php\">Página oficial de promociones de Cloudways</a></p>",
           "highlights": [
-            "Elige entre DigitalOcean, Vultr, AWS o Google Cloud",
-            "Migración gratuita de WordPress y caché optimizada",
-            "Pago flexible por uso sin contratos anuales forzosos"
+            "Código: WELCOME27 — 40% durante 3 meses en planes y complementos.",
+            "Flexible desde $6.60/mes los 3 primeros meses (precio estándar $11/mes).",
+            "Migraciones gestionadas gratuitas para WordPress y PHP.",
+            "Solo nuevos clientes; sin permanencia; tras 3 meses rige la tarifa estándar."
           ]
         },
         "de": {
-          "title": "Cloudways Managed Cloud Angebot: DigitalOcean, AWS & GCP ohne Aufwand",
-          "meta_description": "Teste Cloudways Managed Cloud Hosting kostenlos inkl. gratis WordPress-Migration, SSL und täglichen Backups.",
-          "discount_label": "Gratis Test + Deal",
-          "excerpt": "Betreibe blitzschnelle WordPress- und WooCommerce-Projekte auf gemanagten Cloud-Servern in Europa, den USA oder Asien.",
-          "body_html": "<h2>1. Warum Cloudways ideal für Agenturen & Entwickler ist</h2><p>Cloudways kombiniert die Power moderner Cloud-Infrastruktur (inklusive Rechenzentren in Frankfurt & Amsterdam) mit einer kinderleichten Verwaltungsoberfläche.</p><h2>2. Vorteile im Überblick</h2><ul><li><strong>Maximale Performance:</strong> Vorkonfigurierter Stack mit Nginx, Varnish und Redis.</li><li><strong>Flexibles Scaling:</strong> Server-Ressourcen mit einem Klick erweitern.</li></ul>",
+          "title": "Cloudways Jahresendangebot 2026: 40% Rabatt für 3 Monate mit Code WELCOME27",
+          "meta_description": "Offizielles Cloudways-Angebot: 40% für 3 Monate auf Flexible ($6.60/Monat statt $11), Autonomous und Add-ons mit WELCOME27. Nur Neukunden.",
+          "discount_label": "40% · 3 Monate · WELCOME27",
+          "excerpt": "Cloudways bietet 40% Rabatt für 3 Monate mit Code WELCOME27 (Flexible ab $6.60/Monat; danach regulär ab $11/Monat) ohne Langzeitvertrag.",
+          "body_html": "<p>Die offizielle Aktionsseite von Cloudways gewährt 40% Rabatt für 3 Monate mit dem Code <code>WELCOME27</code> bei der Registrierung.</p><ul><li>Flexible: ab $6.60/Monat für 3 Monate (regulär $11/Monat).</li><li>Velocity: ab $12/Monat für 3 Monate (regulär $20/Monat).</li><li>Autonomous: ab $59.40/Monat für 3 Monate (regulär $99/Monat).</li></ul><p>Nur für Neukunden, nicht kombinierbar. Nach 3 Monaten gelten automatisch die regulären Preise.</p><p><a href=\"https://www.cloudways.com/en/promo-code.php\">Offizielle Cloudways-Aktionsseite</a></p>",
           "highlights": [
-            "Freie Wahl: DigitalOcean, Vultr, AWS oder Google Cloud (EU-Server verfügbar)",
-            "Kostenlose WordPress-Migration & automatische Backups",
-            "Transparente Pay-as-you-go-Abrechnung ohne Vertragsbindung"
+            "Code: WELCOME27 — 40% für 3 Monate auf Tarife und Add-ons.",
+            "Flexible ab $6.60/Monat in den ersten 3 Monaten (regulär ab $11/Monat).",
+            "Unbegrenzte kostenlose WordPress- und PHP-Migrationen inklusive.",
+            "Nur Neukunden; monatliche Nutzung ohne Vertragsbindung; danach Standardpreis."
           ]
         },
         "ja": {
-          "title": "Cloudways マネージドクラウド割引情報：DigitalOcean・AWSを簡単運用",
-          "meta_description": "Cloudwaysの無料トライアル＆最新割引キャンペーン。WordPress移行無料、東京・シンガポールサーバー対応。",
-          "discount_label": "無料体験＋割引",
-          "excerpt": "DigitalOcean・Vultr（東京/シンガポール）・AWS上のWordPressをワンクリックで高速運用できるマネージドクラウド。",
-          "body_html": "<h2>1. Cloudways が世界中の開発者に選ばれる理由</h2><p>サーバー構築の知識がなくても、Vultr東京やAWSなどの高速クラウド上でWordPress・アプリを安定運用できるマネージドプラットフォームです。</p><h2>2. 主なメリット</h2><ul><li><strong>高速キャッシュ構成：</strong>Nginx・Varnish・Redisを標準搭載。</li><li><strong>ワンクリック拡張：</strong>アクセス急増時も即座にスペックアップ可能。</li></ul>",
+          "title": "Cloudways 年末キャンペーン2026：コード WELCOME27 で3か月間40%割引",
+          "meta_description": "Cloudways公式プロモ：コード WELCOME27 で全プラン・アドオンが3か月間40%割引（Flexible月額$6.60〜、通常$11〜）。新規顧客限定。",
+          "discount_label": "3か月間40%割引・WELCOME27",
+          "excerpt": "Cloudways公式プロモページにてコード WELCOME27 で3か月間40%割引（Flexible月額$6.60〜、4か月目以降は通常料金$11〜）。契約期間の縛りなし。",
+          "body_html": "<p>Cloudways公式プロモページでは、登録時にコード <code>WELCOME27</code> を入力すると全プランとアドオンが3か月間40%割引になります。</p><ul><li>Flexible：3か月間 月額$6.60〜（通常$11〜）</li><li>Velocity：3か月間 月額$12〜（通常$20〜）</li><li>Autonomous：3か月間 月額$59.40〜（通常$99〜）</li></ul><p>新規顧客限定・他コードとの併用不可。長期契約不要で、3か月間の割引期間終了後は通常料金になります。</p><p><a href=\"https://www.cloudways.com/en/promo-code.php\">Cloudways公式プロモページ</a></p>",
           "highlights": [
-            "DigitalOcean・Vultr（東京対応）・AWS・GCPから自由に選択",
-            "WordPressサイト移行無料・自動バックアップ標準装備",
-            "使った分だけ支払う柔軟な従量課金制"
+            "プロモコード：WELCOME27（全プラン・アドオンが3か月間40%割引）。",
+            "Flexible：最初の3か月間は月額$6.60〜（通常月額$11〜）。",
+            "WordPress・PHPアプリの無料移行を無制限で提供。",
+            "新規顧客限定・従量課金・3か月後は通常料金が自動適用。"
           ]
         }
       },
       "source_published_at": "",
-      "source_title": "",
-      "source_fingerprint": "",
-      "last_seen_at": "",
-      "updated_at": "2026-12-20T14:30:09.792694+00:00",
+      "source_title": "Managed Cloud Hosting Year End Offer 2026",
+      "source_fingerprint": "837adfaa958b951560e2046a0576929368abad5a692bd91f3b4cc648928af51e",
+      "last_seen_at": "2026-12-26",
+      "updated_at": "2026-12-26T14:25:00+00:00",
       "expires_at": "",
-      "status": "needs_review",
-      "review_reason": "legacy_claims_unverified",
-      "reviewed_at": "2026-12-20T14:30:09.792694+00:00",
+      "status": "published",
+      "review_reason": "",
+      "reviewed_at": "2026-12-26T14:25:00+00:00",
       "verification_method": "",
       "alias_source_ids": []
     },
@@ -1647,91 +1767,97 @@
       "region": "Global",
       "badge_color": "#7c3aed",
       "category": "Hosting",
-      "coupon_code": "",
+      "coupon_code": "COUPONSPAGE",
       "affiliate_url": "",
-      "source_url": "https://www.hostinger.com/",
+      "source_url": "https://www.hostinger.com/coupons",
       "published_at": "2026-12-06",
-      "title": "Hostinger Hosting & KVM VPS Deal: Up to 75% OFF + Free Domain",
-      "meta_description": "Save up to 75% on Hostinger Web Hosting & KVM VPS plans with free domain, free SSL, LiteSpeed servers and hPanel.",
-      "discount_label": "Up to 75% OFF",
-      "excerpt": "Best value-for-money global WordPress & KVM VPS hosting with global data centers (US, Europe, Singapore, Brazil) and free first-year domain.",
-      "body_html": "<h2>1. Why Hostinger Converts Worldwide</h2><p>Hostinger offers one of the lowest entry prices in the hosting industry without sacrificing speed, thanks to LiteSpeed Web Server and NVMe SSD storage across global data centers.</p><h2>2. Best Plans to Pick</h2><ul><li><strong>Premium / Business Web Hosting:</strong> Host up to 100 websites with free domain & AI website builder.</li><li><strong>KVM VPS Plans:</strong> Dedicated AMD EPYC vCPU, NVMe storage, and full root access at budget pricing.</li></ul>",
+      "title": "Hostinger Official Coupons: Up to 80% off upfront web hosting with code COUPONSPAGE",
+      "meta_description": "Checked on Hostinger's official coupons page: Premium from $2.84/mo eq. (76% off) and Unlimited from $3.79/mo eq. (80% off) with code COUPONSPAGE. Paid upfront, excl. VAT.",
+      "discount_label": "Up to 80% off · Code COUPONSPAGE",
+      "excerpt": "Hostinger's official coupon page lists code COUPONSPAGE on upfront hosting plans: Premium $2.84/mo eq. (20 GB SSD) and Unlimited $3.79/mo eq. (50 GB NVMe), excl. VAT.",
+      "body_html": "<p>Hostinger's official coupons page lists promotional hosting rates using coupon code <code>COUPONSPAGE</code>. Monthly prices shown are monthly equivalents of upfront multi-month terms.</p><h2>Checked hosting plans</h2><table><thead><tr><th>Plan</th><th>Promo rate (upfront eq.)</th><th>Reference rate</th><th>Key specs</th></tr></thead><tbody><tr><td>Premium</td><td>$2.84/mo (76% off)</td><td>$11.99/mo</td><td>3 websites · 20 GB SSD · weekly backups · 1-yr free domain</td></tr><tr><td>Unlimited</td><td>$3.79/mo (80% off)</td><td>$18.99/mo</td><td>Unlimited websites · 50 GB NVMe · daily backups · 1-yr free domain</td></tr><tr><td>Pro</td><td>$7.59/mo (73% off)</td><td>$27.99/mo</td><td>Unlimited websites · 100 GB NVMe · daily &amp; on-demand backups</td></tr></tbody></table><h2>Billing terms &amp; notes</h2><ul><li>All plans are paid upfront; the monthly rate equals the total plan price divided by the number of months selected.</li><li>Prices are listed without VAT. Coupons are limited to one per order.</li><li>30-day money-back guarantee applies per Hostinger's refund policy. Confirm total upfront payment and renewal rate at checkout.</li></ul><p><a href=\"https://www.hostinger.com/coupons\">Official Hostinger coupons page</a></p>",
       "highlights": [
-        "Up to 75% introductory discount on 12-48 month plans",
-        "Free domain name, unlimited SSL & weekly/daily backups",
-        "Global LiteSpeed NVMe servers in USA, EU, UK, Singapore & Brazil"
+        "Official coupon code: COUPONSPAGE (one coupon per order).",
+        "Premium: $2.84/mo eq. (76% off $11.99 ref.) · 3 websites · 20 GB SSD · 1-yr free domain.",
+        "Unlimited: $3.79/mo eq. (80% off $18.99 ref.) · 50 GB NVMe · daily backups · 1-yr free domain.",
+        "Paid upfront for the chosen term; prices exclude VAT; 30-day money-back guarantee."
       ],
       "translations": {
         "en": {
-          "title": "Hostinger Hosting & KVM VPS Deal: Up to 75% OFF + Free Domain",
-          "meta_description": "Save up to 75% on Hostinger Web Hosting & KVM VPS plans with free domain, free SSL, LiteSpeed servers and hPanel.",
-          "discount_label": "Up to 75% OFF",
-          "excerpt": "Best value-for-money global WordPress & KVM VPS hosting with global data centers (US, Europe, Singapore, Brazil) and free first-year domain.",
-          "body_html": "<h2>1. Why Hostinger Is a Global Favorite</h2><p>Hostinger combines LiteSpeed Web Server, NVMe storage, and an intuitive hPanel dashboard at prices up to 75% off standard rates.</p><h2>2. Recommended Plans</h2><ul><li><strong>Business Web Hosting:</strong> Includes NVMe storage, daily backups, and free CDN.</li><li><strong>KVM VPS:</strong> High-performance AMD EPYC VPS for Docker, n8n, and custom apps.</li></ul>",
+          "title": "Hostinger Official Coupons: Up to 80% off upfront web hosting with code COUPONSPAGE",
+          "meta_description": "Checked on Hostinger's official coupons page: Premium from $2.84/mo eq. (76% off) and Unlimited from $3.79/mo eq. (80% off) with code COUPONSPAGE. Paid upfront, excl. VAT.",
+          "discount_label": "Up to 80% off · Code COUPONSPAGE",
+          "excerpt": "Hostinger's official coupon page lists code COUPONSPAGE on upfront hosting plans: Premium $2.84/mo eq. (20 GB SSD) and Unlimited $3.79/mo eq. (50 GB NVMe), excl. VAT.",
+          "body_html": "<p>Hostinger's official coupons page lists promotional hosting rates using coupon code <code>COUPONSPAGE</code>. Monthly prices shown are monthly equivalents of upfront multi-month terms.</p><h2>Checked hosting plans</h2><table><thead><tr><th>Plan</th><th>Promo rate (upfront eq.)</th><th>Reference rate</th><th>Key specs</th></tr></thead><tbody><tr><td>Premium</td><td>$2.84/mo (76% off)</td><td>$11.99/mo</td><td>3 websites · 20 GB SSD · weekly backups · 1-yr free domain</td></tr><tr><td>Unlimited</td><td>$3.79/mo (80% off)</td><td>$18.99/mo</td><td>Unlimited websites · 50 GB NVMe · daily backups · 1-yr free domain</td></tr><tr><td>Pro</td><td>$7.59/mo (73% off)</td><td>$27.99/mo</td><td>Unlimited websites · 100 GB NVMe · daily &amp; on-demand backups</td></tr></tbody></table><h2>Billing terms &amp; notes</h2><ul><li>All plans are paid upfront; the monthly rate equals the total plan price divided by the number of months selected.</li><li>Prices are listed without VAT. Coupons are limited to one per order.</li><li>30-day money-back guarantee applies per Hostinger's refund policy. Confirm total upfront payment and renewal rate at checkout.</li></ul><p><a href=\"https://www.hostinger.com/coupons\">Official Hostinger coupons page</a></p>",
           "highlights": [
-            "Up to 75% introductory discount on 12-48 month plans",
-            "Free domain name, unlimited SSL & weekly/daily backups",
-            "Global LiteSpeed NVMe servers in USA, EU, UK, Singapore & Brazil"
+            "Official coupon code: COUPONSPAGE (one coupon per order).",
+            "Premium: $2.84/mo eq. (76% off $11.99 ref.) · 3 websites · 20 GB SSD · 1-yr free domain.",
+            "Unlimited: $3.79/mo eq. (80% off $18.99 ref.) · 50 GB NVMe · daily backups · 1-yr free domain.",
+            "Paid upfront for the chosen term; prices exclude VAT; 30-day money-back guarantee."
           ]
         },
         "vi": {
-          "title": "Khuyến Mãi Hostinger Giảm Tới 75% Hosting WordPress & VPS + Tặng Tên Miền",
-          "meta_description": "Săn ưu đãi Hostinger giảm tới 75% Hosting & KVM VPS kèm tên miền miễn phí năm đầu, server Singapore tốc độ cao về Việt Nam.",
-          "discount_label": "Giảm tới 75%",
-          "excerpt": "Gói Hosting & KVM VPS quốc tế giá siêu tốt, chạy được nhiều website cùng lúc, có server Singapore gần Việt Nam và tặng 01 tên miền miễn phí.",
-          "body_html": "<h2>1. Hostinger phù hợp với ai?</h2><p>Nếu bạn muốn tạo nhiều website blog/affiliate cùng lúc với chi phí thấp nhất nhưng vẫn mượt mà, Hostinger là lựa chọn hàng đầu thế giới nhờ bảng điều khiển hPanel dễ dùng và server đặt tại Singapore.</p><h2>2. Mẹo chọn gói tối ưu</h2><ul><li><strong>Business Web Hosting:</strong> Có ổ cứng NVMe, backup hàng ngày và tặng tên miền.</li><li><strong>KVM VPS:</strong> Chạy mượt Docker, bot Python, n8n với giá cực mềm.</li></ul>",
+          "title": "Hostinger Coupons chính thức: Giảm tới 80% gói Hosting trả trước với mã COUPONSPAGE",
+          "meta_description": "Đối chiếu từ trang coupon chính thức Hostinger: Premium từ $2.84/tháng (giảm 76%), Unlimited từ $3.79/tháng (giảm 80%) với mã COUPONSPAGE. Trả trước cả kỳ, chưa VAT.",
+          "discount_label": "Giảm tới 80% · Mã COUPONSPAGE",
+          "excerpt": "Trang coupon chính thức Hostinger áp dụng mã COUPONSPAGE cho hosting trả trước: Premium $2.84/tháng (20 GB SSD), Unlimited $3.79/tháng (50 GB NVMe), chưa gồm VAT.",
+          "body_html": "<p>Trang coupon chính thức của Hostinger niêm yết ưu đãi gói Web Hosting với mã <code>COUPONSPAGE</code>. Giá theo tháng là mức quy đổi từ tổng tiền trả trước cả chu kỳ.</p><h2>Các gói đã đối chiếu</h2><table><thead><tr><th>Gói</th><th>Giá quy đổi</th><th>Giá đối chiếu</th><th>Thông số chính</th></tr></thead><tbody><tr><td>Premium</td><td>$2.84/tháng (76%)</td><td>$11.99/tháng</td><td>3 website · 20 GB SSD · backup tuần · tên miền 1 năm</td></tr><tr><td>Unlimited</td><td>$3.79/tháng (80%)</td><td>$18.99/tháng</td><td>Không giới hạn website · 50 GB NVMe · backup ngày</td></tr><tr><td>Pro</td><td>$7.59/tháng (73%)</td><td>$27.99/tháng</td><td>Không giới hạn website · 100 GB NVMe · backup ngày</td></tr></tbody></table><h2>Điều kiện thanh toán</h2><ul><li>Tất cả các gói thanh toán trả trước trọn chu kỳ; giá hiển thị chưa bao gồm VAT.</li><li>Mỗi đơn hàng chỉ áp dụng một mã giảm giá. Hỗ trợ hoàn tiền trong 30 ngày theo chính sách hoàn tiền của Hostinger.</li><li>Kiểm tra kỹ tổng tiền trả trước, chu kỳ được chọn và giá gia hạn ở bước thanh toán.</li></ul><p><a href=\"https://www.hostinger.com/coupons\">Trang coupon chính thức của Hostinger</a></p>",
           "highlights": [
-            "Giảm tới 75% khi đăng ký chu kỳ 12 - 48 tháng",
-            "Tặng miễn phí 01 tên miền năm đầu & SSL trọn đời",
-            "Cụm server Singapore LiteSpeed NVMe truy cập cực nhanh từ VN"
+            "Mã chính thức: COUPONSPAGE (tối đa 1 mã mỗi đơn).",
+            "Premium: quy đổi $2.84/tháng (giảm 76% so với $11.99) · 3 website · 20 GB SSD · tên miền 1 năm.",
+            "Unlimited: quy đổi $3.79/tháng (giảm 80% so với $18.99) · 50 GB NVMe · backup hằng ngày.",
+            "Thanh toán trả trước cả kỳ; giá chưa gồm VAT; hoàn tiền 30 ngày theo chính sách."
           ]
         },
         "es": {
-          "title": "Oferta Hostinger: Hasta 75% de Descuento en Hosting WordPress y VPS",
-          "meta_description": "Ahorra hasta un 75% en Hostinger con dominio gratis el primer año, SSL ilimitado y servidores LiteSpeed NVMe.",
-          "discount_label": "Hasta 75% OFF",
-          "excerpt": "Hosting rápido y económico con hPanel en español, centros de datos en Europa, EE.UU. y Brasil, más dominio gratis el primer año.",
-          "body_html": "<h2>1. Por qué elegir Hostinger</h2><p>Hostinger destaca por su excelente relación calidad-precio, panel hPanel completamente en español y servidores rápidos con tecnología LiteSpeed.</p>",
+          "title": "Cupones oficiales de Hostinger: Hasta 80% de descuento con el código COUPONSPAGE",
+          "meta_description": "Página oficial de cupones de Hostinger: Premium desde $2.84/mes equiv. (76%) y Unlimited desde $3.79/mes equiv. (80%) con COUPONSPAGE. Pago anticipado, sin IVA.",
+          "discount_label": "Hasta 80% · Código COUPONSPAGE",
+          "excerpt": "Hostinger publica el código COUPONSPAGE para planes pagados por adelantado: Premium $2.84/mes equiv. y Unlimited $3.79/mes equiv. (50 GB NVMe), sin IVA.",
+          "body_html": "<p>La página oficial de cupones de Hostinger muestra tarifas promocionales con el código <code>COUPONSPAGE</code>.</p><ul><li>Premium: $2.84/mes equiv. (76% frente a $11.99) — 3 sitios, 20 GB SSD.</li><li>Unlimited: $3.79/mes equiv. (80% frente a $18.99) — sitios ilimitados, 50 GB NVMe.</li><li>Pro: $7.59/mes equiv. (73% frente a $27.99) — sitios ilimitados, 100 GB NVMe.</li></ul><p>Todos los planes se pagan por adelantado, los precios no incluyen IVA y solo se admite un cupón por pedido. Confirma el total y la renovación en caja.</p><p><a href=\"https://www.hostinger.com/coupons\">Página oficial de cupones de Hostinger</a></p>",
           "highlights": [
-            "Hasta 75% de descuento en planes de 12 a 48 meses",
-            "Dominio gratis el primer año y certificados SSL ilimitados",
-            "Soporte 24/7 en español y servidores LiteSpeed NVMe"
+            "Código oficial: COUPONSPAGE (un cupón por pedido).",
+            "Premium: $2.84/mes equiv. (76%) · 3 sitios · 20 GB SSD · dominio 1 año.",
+            "Unlimited: $3.79/mes equiv. (80%) · 50 GB NVMe · copias diarias.",
+            "Pago anticipado por todo el plazo; precios sin IVA; garantía de reembolso de 30 días."
           ]
         },
         "de": {
-          "title": "Hostinger Rabattaktion: Bis zu 75% sparen auf Webhosting & KVM VPS",
-          "meta_description": "Sichere dir bis zu 75% Rabatt bei Hostinger inkl. kostenloser Domain im ersten Jahr, SSL und europäischen Servern.",
-          "discount_label": "Bis zu 75% Rabatt",
-          "excerpt": "Leistungsstarkes LiteSpeed-Hosting und günstige KVM-VPS mit Rechenzentren in Deutschland, Europa und weltweit.",
-          "body_html": "<h2>1. Starkes Preis-Leistungs-Verhältnis mit Hostinger</h2><p>Mit LiteSpeed-Servern, NVMe-Speicher und Rechenzentren in Europa bietet Hostinger hervorragende Ladezeiten zu extrem günstigen Einstiegspreisen.</p>",
+          "title": "Hostinger Offizielle Gutscheine: Bis zu 80% Rabatt mit Code COUPONSPAGE",
+          "meta_description": "Offizielle Hostinger-Gutscheineseite: Premium ab $2.84/Monat rechnerisch (76%) und Unlimited ab $3.79/Monat (80%) mit COUPONSPAGE. Vorauszahlung, exkl. MwSt.",
+          "discount_label": "Bis 80% · Code COUPONSPAGE",
+          "excerpt": "Hostingers offizielle Gutscheineseite nennt Code COUPONSPAGE für vorausbezahlte Tarife: Premium $2.84/Monat und Unlimited $3.79/Monat (50 GB NVMe), exkl. MwSt.",
+          "body_html": "<p>Auf der offiziellen Hostinger-Gutscheineseite gilt der Code <code>COUPONSPAGE</code> für vorausbezahlte Hosting-Tarife.</p><ul><li>Premium: $2.84/Monat rechnerisch (76% ggü. $11.99) — 3 Websites, 20 GB SSD.</li><li>Unlimited: $3.79/Monat rechnerisch (80% ggü. $18.99) — 50 GB NVMe, tägliche Backups.</li><li>Pro: $7.59/Monat rechnerisch (73% ggü. $27.99) — 100 GB NVMe.</li></ul><p>Alle Tarife werden im Voraus bezahlt, Preise verstehen sich ohne Mehrwertsteuer. Prüfe Gesamtbetrag und Verlängerungspreis im Bestellvorgang.</p><p><a href=\"https://www.hostinger.com/coupons\">Offizielle Hostinger-Gutscheineseite</a></p>",
           "highlights": [
-            "Bis zu 75% Rabatt auf 12- bis 48-Monats-Tarife",
-            "Kostenlose Domain im ersten Jahr & unbegrenztes SSL",
-            "Rechenzentren in Deutschland, Litauen, USA und Singapur"
+            "Offizieller Code: COUPONSPAGE (ein Gutschein pro Bestellung).",
+            "Premium: $2.84/Monat rechnerisch (76%) · 3 Websites · 20 GB SSD.",
+            "Unlimited: $3.79/Monat rechnerisch (80%) · 50 GB NVMe · tägliche Backups.",
+            "Gesamte Laufzeit im Voraus zahlbar; Preise ohne MwSt.; 30 Tage Geld-zurück-Garantie."
           ]
         },
         "ja": {
-          "title": "Hostinger 最大75%OFFセール：WordPressホスティング＆KVM VPS＋無料ドメイン",
-          "meta_description": "Hostingerの最大75%割引キャンペーン。初年度ドメイン無料・SSL無料・シンガポールサーバー対応。",
-          "discount_label": "最大75%OFF",
-          "excerpt": "コスパ抜群の海外レンタルサーバー＆KVM VPS。シンガポール拠点対応で日本からも快適、初年度ドメイン無料付き。",
-          "body_html": "<h2>1. Hostingerの魅力</h2><p>初心者でも直感的に操作できるhPanelと高速LiteSpeedサーバーを低価格で利用できる、世界中で人気のホスティングサービスです。</p>",
+          "title": "Hostinger 公式クーポン：コード COUPONSPAGE でホスティング最大80%割引",
+          "meta_description": "Hostinger公式クーポンページ確認済み：コード COUPONSPAGE でPremium月額換算$2.84（76%割引）、Unlimited月額換算$3.79（80%割引）。一括前払い・VAT別。",
+          "discount_label": "最大80%割引・COUPONSPAGE",
+          "excerpt": "Hostinger公式クーポンページのコード COUPONSPAGE により、Premium月額換算$2.84、Unlimited月額換算$3.79（50 GB NVMe）。全プラン一括前払い・VAT別。",
+          "body_html": "<p>Hostingerの公式クーポンページでは、コード <code>COUPONSPAGE</code> を適用したホスティング料金が掲載されています。</p><ul><li>Premium：月額換算$2.84（通常比較$11.99から76%割引）・3サイト・20 GB SSD</li><li>Unlimited：月額換算$3.79（通常比較$18.99から80%割引）・サイト無制限・50 GB NVMe</li><li>Pro：月額換算$7.59（通常比較$27.99から73%割引）・サイト無制限・100 GB NVMe</li></ul><p>表示の月額は一括前払い総額の月割り換算であり、VATは含まれません。注文画面で総額と更新料金をご確認ください。</p><p><a href=\"https://www.hostinger.com/coupons\">Hostinger公式クーポンページ</a></p>",
           "highlights": [
-            "長期プラン契約で最大75%割引",
-            "初年度独自ドメイン無料＆SSL証明書無制限",
-            "LiteSpeed NVMe採用・シンガポール/米国/欧州拠点対応"
+            "公式クーポンコード：COUPONSPAGE（1注文につき1コード）。",
+            "Premium：月額換算$2.84（76%割引）・3サイト・20 GB SSD・初年度ドメイン無料。",
+            "Unlimited：月額換算$3.79（80%割引）・50 GB NVMe・毎日バックアップ。",
+            "契約期間全体の一括前払い・VAT別。30日間返金保証あり。"
           ]
         }
       },
       "source_published_at": "",
-      "source_title": "",
-      "source_fingerprint": "",
-      "last_seen_at": "",
-      "updated_at": "2026-12-20T14:30:09.792694+00:00",
+      "source_title": "Official Hostinger coupon codes",
+      "source_fingerprint": "39b52d7a5f326b61d9f4e69224b190f496a5d24edc66ac1a50104e279497c5df",
+      "last_seen_at": "2026-12-26",
+      "updated_at": "2026-12-26T14:25:00+00:00",
       "expires_at": "",
-      "status": "needs_review",
-      "review_reason": "legacy_claims_unverified",
-      "reviewed_at": "2026-12-20T14:30:09.792694+00:00",
+      "status": "published",
+      "review_reason": "",
+      "reviewed_at": "2026-12-26T14:25:00+00:00",
       "verification_method": "",
       "alias_source_ids": []
     },
@@ -1935,91 +2061,97 @@
       "region": "Global",
       "badge_color": "#dc2626",
       "category": "Tên miền",
-      "coupon_code": "",
+      "coupon_code": "WRAPDOM",
       "affiliate_url": "",
       "source_url": "https://www.namecheap.com/promos/coupons/",
       "published_at": "2026-12-05",
-      "title": "Namecheap Domain, SSL & Shared Hosting Deals: Free Lifetime Whois Privacy",
-      "meta_description": "Save on .com, .net, .ai domains, PositiveSSL certificates and EasyWP WordPress hosting at Namecheap with free domain privacy.",
-      "discount_label": "Domain & SSL Deals",
-      "excerpt": "Register affordable .com domains with free forever Whois privacy protection, low-cost SSL certificates, and managed EasyWP hosting.",
-      "body_html": "<h2>1. Trusted Domain Registrar Worldwide</h2><p>Namecheap is one of the largest independent domain registrars globally, offering transparent pricing and free Whois privacy forever.</p>",
+      "title": "Namecheap December 2026 Coupons: Domain registration & transfer with code WRAPDOM",
+      "meta_description": "Official Namecheap Monthly Coupons (Dec 1–31, 2026): code WRAPDOM for .COM $11.88+$0.20, .ORG $8.28+$0.20, .APP/.DEV $10.78+$0.20, plus WRAPPE & WRAPSSL.",
+      "discount_label": "Code WRAPDOM · Ends Dec 31, 2026",
+      "excerpt": "Namecheap's official monthly coupons (valid Dec 1–31, 2026): use WRAPDOM for first-year domain registrations/transfers (.COM $11.88+$0.20 ICANN fee, .ORG $8.28+$0.20).",
+      "body_html": "<p>Namecheap's official Monthly Coupons page publishes December 2026 promo codes valid December 1–31, 2026 (while supplies last).</p><h2>Checked domain rates with code <code>WRAPDOM</code></h2><table><thead><tr><th>TLD</th><th>1st-year registration</th><th>Transfer</th></tr></thead><tbody><tr><td>.COM</td><td>$11.88 + $0.20 ICANN fee</td><td>$12.08 + $0.20 ICANN fee</td></tr><tr><td>.NET</td><td>$12.38 + $0.20 ICANN fee</td><td>$12.78 + $0.20 ICANN fee</td></tr><tr><td>.ORG</td><td>$8.28 + $0.20 ICANN fee</td><td>$12.08 + $0.20 ICANN fee</td></tr><tr><td>.APP / .DEV</td><td>$10.78 + $0.20 ICANN fee</td><td>$17.78 / $15.78 + $0.20</td></tr><tr><td>.CO.UK</td><td>$6.78</td><td>—</td></tr><tr><td>.IO</td><td>$29.78</td><td>$65.78</td></tr></tbody></table><p>Other monthly codes on the same page: <code>WRAPPE</code> (up to 40% off Professional Business Email) and <code>WRAPSSL</code> (up to 34% off High Assurance SSL).</p><h2>Official disclaimer</h2><p>Promotional pricing applies to first-year registrations and transfers only and does not apply to premium or aftermarket domains. Confirm renewal rates at checkout.</p><p><a href=\"https://www.namecheap.com/promos/coupons/\">Official Namecheap monthly coupons page</a></p>",
       "highlights": [
-        "Free lifetime domain Whois privacy protection on eligible TLDs",
-        "Monthly coupon promos for new .com registrations & transfers",
-        "Fast DNS management and affordable SSL certificates"
+        "Valid December 1 – December 31, 2026 (2026-12-31 23:59 UTC).",
+        "Code WRAPDOM: .COM reg $11.88 (+$0.20 ICANN), .ORG $8.28 (+$0.20), .APP/.DEV $10.78 (+$0.20).",
+        "Also listed: WRAPPE (up to 40% off Business Email) & WRAPSSL (up to 34% off High Assurance SSL).",
+        "First-year registrations and transfers only; excludes premium/aftermarket domains."
       ],
       "translations": {
         "en": {
-          "title": "Namecheap Domain, SSL & Shared Hosting Deals: Free Lifetime Whois Privacy",
-          "meta_description": "Save on .com, .net, .ai domains, PositiveSSL certificates and EasyWP WordPress hosting at Namecheap with free domain privacy.",
-          "discount_label": "Domain & SSL Deals",
-          "excerpt": "Register affordable .com domains with free forever Whois privacy protection, low-cost SSL certificates, and managed EasyWP hosting.",
-          "body_html": "<h2>1. Trusted Domain Registrar Worldwide</h2><p>Save on your next .com domain with free Whois privacy included forever.</p>",
+          "title": "Namecheap December 2026 Coupons: Domain registration & transfer with code WRAPDOM",
+          "meta_description": "Official Namecheap Monthly Coupons (Dec 1–31, 2026): code WRAPDOM for .COM $11.88+$0.20, .ORG $8.28+$0.20, .APP/.DEV $10.78+$0.20, plus WRAPPE & WRAPSSL.",
+          "discount_label": "Code WRAPDOM · Ends Dec 31, 2026",
+          "excerpt": "Namecheap's official monthly coupons (valid Dec 1–31, 2026): use WRAPDOM for first-year domain registrations/transfers (.COM $11.88+$0.20 ICANN fee, .ORG $8.28+$0.20).",
+          "body_html": "<p>Namecheap's official Monthly Coupons page publishes December 2026 promo codes valid December 1–31, 2026 (while supplies last).</p><h2>Checked domain rates with code <code>WRAPDOM</code></h2><table><thead><tr><th>TLD</th><th>1st-year registration</th><th>Transfer</th></tr></thead><tbody><tr><td>.COM</td><td>$11.88 + $0.20 ICANN fee</td><td>$12.08 + $0.20 ICANN fee</td></tr><tr><td>.NET</td><td>$12.38 + $0.20 ICANN fee</td><td>$12.78 + $0.20 ICANN fee</td></tr><tr><td>.ORG</td><td>$8.28 + $0.20 ICANN fee</td><td>$12.08 + $0.20 ICANN fee</td></tr><tr><td>.APP / .DEV</td><td>$10.78 + $0.20 ICANN fee</td><td>$17.78 / $15.78 + $0.20</td></tr><tr><td>.CO.UK</td><td>$6.78</td><td>—</td></tr><tr><td>.IO</td><td>$29.78</td><td>$65.78</td></tr></tbody></table><p>Other monthly codes on the same page: <code>WRAPPE</code> (up to 40% off Professional Business Email) and <code>WRAPSSL</code> (up to 34% off High Assurance SSL).</p><h2>Official disclaimer</h2><p>Promotional pricing applies to first-year registrations and transfers only and does not apply to premium or aftermarket domains. Confirm renewal rates at checkout.</p><p><a href=\"https://www.namecheap.com/promos/coupons/\">Official Namecheap monthly coupons page</a></p>",
           "highlights": [
-            "Free lifetime Whois privacy",
-            "Regular .com registration & transfer promos",
-            "Affordable SSL & EasyWP hosting"
+            "Valid December 1 – December 31, 2026 (2026-12-31 23:59 UTC).",
+            "Code WRAPDOM: .COM reg $11.88 (+$0.20 ICANN), .ORG $8.28 (+$0.20), .APP/.DEV $10.78 (+$0.20).",
+            "Also listed: WRAPPE (up to 40% off Business Email) & WRAPSSL (up to 34% off High Assurance SSL).",
+            "First-year registrations and transfers only; excludes premium/aftermarket domains."
           ]
         },
         "vi": {
-          "title": "Mã Giảm Giá Namecheap: Mua Tên Miền .COM, SSL & Tặng Ẩn Whois Trọn Đời",
-          "meta_description": "Cập nhật khuyến mãi mua tên miền .com, chuyển tên miền và chứng chỉ SSL giá rẻ tại Namecheap kèm miễn phí ẩn thông tin Whois trọn đời.",
-          "discount_label": "Ưu đãi Tên miền",
-          "excerpt": "Đăng ký tên miền .com quốc tế giá tốt, tặng miễn phí bảo mật ẩn thông tin Whois trọn đời và quản lý DNS cực nhanh.",
-          "body_html": "<h2>1. Nhà cung cấp tên miền quốc tế uy tín</h2><p>Namecheap nổi tiếng nhờ giá tên miền .com minh bạch và tặng miễn phí ẩn thông tin chủ sở hữu Whois vĩnh viễn.</p>",
+          "title": "Namecheap Coupon tháng 12/2026: Đăng ký & chuyển tên miền với mã WRAPDOM",
+          "meta_description": "Mã giảm giá chính thức Namecheap (01–31/12/2026): mã WRAPDOM cho .COM $11.88+$0.20, .ORG $8.28+$0.20, .APP/.DEV $10.78+$0.20, kèm mã WRAPPE & WRAPSSL.",
+          "discount_label": "Mã WRAPDOM · Hết hạn 31/12/2026",
+          "excerpt": "Trang coupon tháng 12/2026 chính thức của Namecheap: mã WRAPDOM giảm giá đăng ký/chuyển tên miền năm đầu (.COM $11.88+$0.20 phí ICANN, .ORG $8.28+$0.20).",
+          "body_html": "<p>Trang Monthly Coupons chính thức của Namecheap công bố bộ mã tháng 12/2026 có hiệu lực từ ngày 01/12 đến 31/12/2026.</p><h2>Bảng giá tên miền đã đối chiếu với mã <code>WRAPDOM</code></h2><table><thead><tr><th>Đuôi tên miền</th><th>Đăng ký năm đầu</th><th>Chuyển về (Transfer)</th></tr></thead><tbody><tr><td>.COM</td><td>$11.88 + $0.20 phí ICANN</td><td>$12.08 + $0.20 phí ICANN</td></tr><tr><td>.NET</td><td>$12.38 + $0.20 phí ICANN</td><td>$12.78 + $0.20 phí ICANN</td></tr><tr><td>.ORG</td><td>$8.28 + $0.20 phí ICANN</td><td>$12.08 + $0.20 phí ICANN</td></tr><tr><td>.APP / .DEV</td><td>$10.78 + $0.20 phí ICANN</td><td>$17.78 / $15.78 + $0.20</td></tr><tr><td>.CO.UK</td><td>$6.78</td><td>—</td></tr><tr><td>.IO</td><td>$29.78</td><td>$65.78</td></tr></tbody></table><p>Cùng trang ưu đãi còn có mã <code>WRAPPE</code> (giảm tới 40% Professional Business Email) và <code>WRAPSSL</code> (giảm tới 34% High Assurance SSL).</p><h2>Lưu ý điều kiện</h2><p>Giá khuyến mãi chỉ áp dụng cho đăng ký mới và chuyển đổi năm đầu, không áp dụng tên miền premium hoặc thị trường thứ cấp. Kiểm tra giá gia hạn ở bước thanh toán.</p><p><a href=\"https://www.namecheap.com/promos/coupons/\">Trang coupon chính thức của Namecheap</a></p>",
           "highlights": [
-            "Miễn phí ẩn thông tin Whois trọn đời không tốn phí ẩn",
-            "Thường xuyên có mã giảm giá đăng ký & transfer tên miền .com",
-            "Chứng chỉ SSL và gói EasyWP giá siêu rẻ"
+            "Hiệu lực từ 01/12 đến 31/12/2026 (hoặc tới khi hết lượt).",
+            "Mã WRAPDOM: .COM $11.88 (+$0.20 ICANN), .ORG $8.28 (+$0.20), .APP/.DEV $10.78 (+$0.20).",
+            "Kèm mã WRAPPE (giảm tới 40% Business Email) và WRAPSSL (giảm tới 34% High Assurance SSL).",
+            "Chỉ áp dụng năm đầu đăng ký mới/chuyển về; không áp dụng tên miền premium."
           ]
         },
         "es": {
-          "title": "Cupones Namecheap: Dominios .COM Económicos + Privacidad Whois Gratis",
-          "meta_description": "Ahorra al registrar dominios .com, certificados SSL y hosting EasyWP en Namecheap con privacidad Whois gratuita de por vida.",
-          "discount_label": "Ofertas Dominios",
-          "excerpt": "Registra dominios .com al mejor precio con protección de privacidad Whois gratuita para siempre.",
-          "body_html": "<h2>1. Registrador de dominios líder mundial</h2><p>Protege tu privacidad gratis desde el primer día con Namecheap.</p>",
+          "title": "Cupones de Namecheap diciembre 2026: Dominios con el código WRAPDOM",
+          "meta_description": "Cupones oficiales de Namecheap (1–31 dic 2026): WRAPDOM para .COM $11.88+$0.20, .ORG $8.28+$0.20 y .APP/.DEV $10.78+$0.20; además WRAPPE y WRAPSSL.",
+          "discount_label": "Código WRAPDOM · Fin 31 dic 2026",
+          "excerpt": "Cupones mensuales oficiales de Namecheap (1–31 dic 2026): WRAPDOM para registro/transferencia del primer año (.COM $11.88+$0.20 ICANN, .ORG $8.28+$0.20).",
+          "body_html": "<p>La página oficial de cupones de Namecheap publica los códigos vigentes del 1 al 31 de diciembre de 2026.</p><ul><li><code>WRAPDOM</code>: .COM $11.88 + $0.20 ICANN, .NET $12.38 + $0.20, .ORG $8.28 + $0.20, .APP/.DEV $10.78 + $0.20, .CO.UK $6.78, .IO $29.78.</li><li><code>WRAPPE</code>: hasta 40% en Business Email; <code>WRAPSSL</code>: hasta 34% en High Assurance SSL.</li></ul><p>Válido solo para el primer año en registros y transferencias estándar (no premium). Comprueba la renovación antes de pagar.</p><p><a href=\"https://www.namecheap.com/promos/coupons/\">Página oficial de cupones de Namecheap</a></p>",
           "highlights": [
-            "Privacidad Whois gratis de por vida",
-            "Promociones mensuales en dominios .com",
-            "Certificados SSL económicos"
+            "Válido del 1 al 31 de diciembre de 2026.",
+            "Código WRAPDOM: .COM $11.88 (+$0.20), .ORG $8.28 (+$0.20), .APP/.DEV $10.78 (+$0.20).",
+            "También disponibles: WRAPPE (hasta 40% en Email) y WRAPSSL (hasta 34% en SSL).",
+            "Solo registros y transferencias del primer año; excluye dominios premium."
           ]
         },
         "de": {
-          "title": "Namecheap Gutscheine: Günstige .COM Domains + Gratis Whois-Schutz",
-          "meta_description": "Spare bei .com Domains, SSL-Zertifikaten und EasyWP Hosting bei Namecheap inklusive lebenslangem Whois-Datenschutz.",
-          "discount_label": "Domain-Deals",
-          "excerpt": "Günstige .com-Domains mit kostenlosem lebenslangem Whois-Schutz und schneller DNS-Verwaltung.",
-          "body_html": "<h2>1. Beliebter Domain-Registrar weltweit</h2><p>Transparente Preise ohne teure Zusatzkosten für Domain-Datenschutz.</p>",
+          "title": "Namecheap Monatsgutscheine Dezember 2026: Domains mit Code WRAPDOM",
+          "meta_description": "Offizielle Namecheap-Gutscheine (1.–31. Dez. 2026): WRAPDOM für .COM $11.88+$0.20, .ORG $8.28+$0.20, .APP/.DEV $10.78+$0.20 sowie WRAPPE und WRAPSSL.",
+          "discount_label": "Code WRAPDOM · Bis 31.12.2026",
+          "excerpt": "Offizielle Namecheap-Monatsgutscheine (1.–31.12.2026): Code WRAPDOM für Erstjahr-Registrierungen und Transfers (.COM $11.88+$0.20 ICANN, .ORG $8.28+$0.20).",
+          "body_html": "<p>Auf der offiziellen Namecheap-Gutscheineseite gelten vom 1. bis 31. Dezember 2026 folgende Monatscodes:</p><ul><li><code>WRAPDOM</code>: .COM $11.88 + $0.20 ICANN, .NET $12.38 + $0.20, .ORG $8.28 + $0.20, .APP/.DEV $10.78 + $0.20, .CO.UK $6.78, .IO $29.78.</li><li><code>WRAPPE</code> (bis 40% Business Email) und <code>WRAPSSL</code> (bis 34% High Assurance SSL).</li></ul><p>Gilt nur für das erste Jahr bei Standard-Registrierungen und Transfers. Prüfe den Verlängerungspreis an der Kasse.</p><p><a href=\"https://www.namecheap.com/promos/coupons/\">Offizielle Namecheap-Gutscheineseite</a></p>",
           "highlights": [
-            "Kostenloser Whois-Schutz für immer",
-            "Regelmäßige .com Aktionspreise",
-            "Günstige SSL-Zertifikate"
+            "Gültig vom 1. bis 31. Dezember 2026.",
+            "Code WRAPDOM: .COM $11.88 (+$0.20), .ORG $8.28 (+$0.20), .APP/.DEV $10.78 (+$0.20).",
+            "Weitere Codes: WRAPPE (bis 40% Business Email) und WRAPSSL (bis 34% SSL).",
+            "Gilt nur für Erstjahr-Registrierungen/Transfers, nicht für Premium-Domains."
           ]
         },
         "ja": {
-          "title": "Namecheap ドメイン＆SSL割引：.comドメインが格安＋Whois公開代行永久無料",
-          "meta_description": "Namecheapの.comドメイン新規取得・移管セールと格安SSL情報。Whoisプライバシー保護が永久無料。",
-          "discount_label": "ドメイン特価",
-          "excerpt": "世界中の開発者に人気のNamecheap。.comドメインがお得に取得でき、Whois公開代行が永久無料です。",
-          "body_html": "<h2>1. 世界中で信頼されるドメイン登録サービス</h2><p>透明な料金体系と永久無料のWhois保護で安心してドメイン管理ができます。</p>",
+          "title": "Namecheap 2026年12月公式クーポン：コード WRAPDOM でドメイン登録・移管割引",
+          "meta_description": "Namecheap公式月間クーポン（2026年12月1日〜31日）：コード WRAPDOM で .COM $11.88+$0.20、.ORG $8.28+$0.20、.APP/.DEV $10.78+$0.20。",
+          "discount_label": "WRAPDOM・2026/12/31まで",
+          "excerpt": "Namecheap公式12月クーポン（2026年12月31日まで）：コード WRAPDOM で初年度ドメイン登録・移管割引（.COM $11.88+$0.20、.ORG $8.28+$0.20）。",
+          "body_html": "<p>Namecheap公式の月間クーポンページでは、2026年12月1日〜31日有効のクーポンコードが公開されています。</p><ul><li><code>WRAPDOM</code>：.COM $11.88 + $0.20 ICANN、.NET $12.38 + $0.20、.ORG $8.28 + $0.20、.APP/.DEV $10.78 + $0.20、.CO.UK $6.78、.IO $29.78。</li><li><code>WRAPPE</code>（ビジネスメール最大40%割引）、<code>WRAPSSL</code>（SSL最大34%割引）。</li></ul><p>初年度の新規登録・移管のみ対象で、プレミアムドメインは対象外です。更新料金は購入画面で確認してください。</p><p><a href=\"https://www.namecheap.com/promos/coupons/\">Namecheap公式クーポンページ</a></p>",
           "highlights": [
-            "Whoisプライバシー保護が永久無料",
-            ".comドメインの新規取得・移管セール常時開催",
-            "格安SSL証明書＆高速DNS"
+            "有効期間：2026年12月1日〜12月31日（在庫限り）。",
+            "WRAPDOM：.COM $11.88（+$0.20 ICANN）、.ORG $8.28（+$0.20）、.APP/.DEV $10.78（+$0.20）。",
+            "同一ページに WRAPPE（メール最大40%割引）、WRAPSSL（SSL最大34%割引）も掲載。",
+            "初年度の新規登録・移管のみ対象。プレミアムドメインは対象外。"
           ]
         }
       },
       "source_published_at": "",
-      "source_title": "",
-      "source_fingerprint": "",
-      "last_seen_at": "",
-      "updated_at": "2026-12-20T14:30:09.792694+00:00",
-      "expires_at": "",
-      "status": "needs_review",
-      "review_reason": "legacy_claims_unverified",
-      "reviewed_at": "2026-12-20T14:30:09.792694+00:00",
+      "source_title": "Namecheap Monthly Coupons (December 1 - December 31, 2026)",
+      "source_fingerprint": "8ae5a1695b033824b98b1c6574d68ab290eeb05130e13a2c5f8ad012e7b9dc5a",
+      "last_seen_at": "2026-12-26",
+      "updated_at": "2026-12-26T14:25:00+00:00",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "status": "published",
+      "review_reason": "",
+      "reviewed_at": "2026-12-26T14:25:00+00:00",
       "verification_method": "",
       "alias_source_ids": []
     },
@@ -2033,89 +2165,95 @@
       "category": "Cloud",
       "coupon_code": "",
       "affiliate_url": "",
-      "source_url": "https://www.hetzner.com/cloud",
+      "source_url": "https://www.hetzner.com/cloud/",
       "published_at": "2026-12-05",
-      "title": "Hetzner Cloud VPS & Server Auction: €20 Cloud Credit + Unbeatable EU Pricing",
-      "meta_description": "Claim €20 free Hetzner Cloud credit and deploy high-performance AMD/ARM NVMe servers in Germany, Finland, USA and Singapore.",
-      "discount_label": "€20 Cloud Credit",
-      "excerpt": "Europe's #1 price-to-performance Cloud VPS with AMD EPYC & Ampere ARM instances, 20TB traffic, and Server Auction dedicated deals.",
-      "body_html": "<h2>1. Unmatched Price-to-Performance</h2><p>Hetzner delivers enterprise-grade German engineering at a fraction of big-cloud pricing, now with locations in Germany, Finland, the US, and Singapore.</p><h2>2. How to Get €20 Cloud Credit</h2><p>Sign up through the promotional referral link above to receive €20 in starting Cloud credit automatically applied to your new Hetzner Cloud account.</p>",
+      "title": "Hetzner Cloud CPX02: €4.99/mo (€0.0080/hr) excl. VAT with 20 TB EU traffic",
+      "meta_description": "Checked on Hetzner Cloud's official page: CPX02 (1 vCPU AMD) at €4.99/mo (€0.0080/hr) excl. VAT, 20 TB EU traffic included, hourly billing in DE, FI, SG, and US.",
+      "discount_label": "€4.99/mo · Hourly billing",
+      "excerpt": "Hetzner Cloud lists Shared Regular Performance CPX02 (1 vCPU AMD) at €4.99/mo (€0.0080/hr) excl. VAT with 20 TB EU traffic included and no multi-year lock-in.",
+      "body_html": "<p>Hetzner's official Cloud page lists its Shared Regular Performance <strong>CPX02</strong> (1 vCPU AMD) instance at <strong>€4.99/month</strong> (<strong>€0.0080/hour</strong>), excluding VAT, with hourly billing and no multi-year prepayment required.</p><h2>Checked plan &amp; billing terms</h2><ul><li>Instance: CPX02 (1 vCPU AMD, Shared Regular Performance) — €4.99/mo cap, €0.0080/hr excl. VAT.</li><li>Traffic: 20 TB included in EU locations; €1.00 per additional TB in the EU.</li><li>Locations: Falkenstein (FSN1), Nuremberg (NBG1), Helsinki (HEL1), Singapore (SIN), Hillsboro (HIL), Ashburn (ASH).</li><li>Included features: REST API, CLI, private networks, stateful firewalls, and one-click apps (Docker, Coolify, WireGuard, WordPress).</li></ul><p>Note: Pricing, IPv4 options, included traffic, and local VAT vary by location and customer country. Confirm exact totals in the Hetzner Cloud Console before deploying.</p><p><a href=\"https://www.hetzner.com/cloud/\">Official Hetzner Cloud page</a></p>",
       "highlights": [
-        "€20 free Cloud credit via referral link for new accounts",
-        "20TB generous traffic & NVMe SSD in Germany, Finland, US & Singapore",
-        "Daily Server Auction for heavily discounted dedicated servers"
+        "CPX02 (1 vCPU AMD): €4.99/mo max or €0.0080/hr, excl. VAT.",
+        "20 TB traffic included in EU (€1.00/TB additional in EU).",
+        "Data centers in Germany (FSN1, NBG1), Finland (HEL1), Singapore (SIN), and USA (HIL, ASH).",
+        "Hourly pay-as-you-go billing; confirm IPv4, VAT, and region availability in Hetzner Console."
       ],
       "translations": {
         "en": {
-          "title": "Hetzner Cloud VPS & Server Auction: €20 Cloud Credit + Unbeatable EU Pricing",
-          "meta_description": "Claim €20 free Hetzner Cloud credit and deploy high-performance AMD/ARM NVMe servers in Germany, Finland, USA and Singapore.",
-          "discount_label": "€20 Cloud Credit",
-          "excerpt": "Europe's #1 price-to-performance Cloud VPS with AMD EPYC & Ampere ARM instances, 20TB traffic, and Server Auction dedicated deals.",
-          "body_html": "<h2>1. Unmatched Price-to-Performance</h2><p>Hetzner delivers enterprise-grade German engineering at a fraction of hyperscaler pricing, now with locations in Germany, Finland, the US, and Singapore.</p>",
+          "title": "Hetzner Cloud CPX02: €4.99/mo (€0.0080/hr) excl. VAT with 20 TB EU traffic",
+          "meta_description": "Checked on Hetzner Cloud's official page: CPX02 (1 vCPU AMD) at €4.99/mo (€0.0080/hr) excl. VAT, 20 TB EU traffic included, hourly billing in DE, FI, SG, and US.",
+          "discount_label": "€4.99/mo · Hourly billing",
+          "excerpt": "Hetzner Cloud lists Shared Regular Performance CPX02 (1 vCPU AMD) at €4.99/mo (€0.0080/hr) excl. VAT with 20 TB EU traffic included and no multi-year lock-in.",
+          "body_html": "<p>Hetzner's official Cloud page lists its Shared Regular Performance <strong>CPX02</strong> (1 vCPU AMD) instance at <strong>€4.99/month</strong> (<strong>€0.0080/hour</strong>), excluding VAT, with hourly billing and no multi-year prepayment required.</p><h2>Checked plan &amp; billing terms</h2><ul><li>Instance: CPX02 (1 vCPU AMD, Shared Regular Performance) — €4.99/mo cap, €0.0080/hr excl. VAT.</li><li>Traffic: 20 TB included in EU locations; €1.00 per additional TB in the EU.</li><li>Locations: Falkenstein (FSN1), Nuremberg (NBG1), Helsinki (HEL1), Singapore (SIN), Hillsboro (HIL), Ashburn (ASH).</li><li>Included features: REST API, CLI, private networks, stateful firewalls, and one-click apps (Docker, Coolify, WireGuard, WordPress).</li></ul><p>Note: Pricing, IPv4 options, included traffic, and local VAT vary by location and customer country. Confirm exact totals in the Hetzner Cloud Console before deploying.</p><p><a href=\"https://www.hetzner.com/cloud/\">Official Hetzner Cloud page</a></p>",
           "highlights": [
-            "€20 free Cloud credit via referral link for new accounts",
-            "20TB generous traffic & NVMe SSD in Germany, Finland, US & Singapore",
-            "Daily Server Auction for heavily discounted dedicated servers"
+            "CPX02 (1 vCPU AMD): €4.99/mo max or €0.0080/hr, excl. VAT.",
+            "20 TB traffic included in EU (€1.00/TB additional in EU).",
+            "Data centers in Germany (FSN1, NBG1), Finland (HEL1), Singapore (SIN), and USA (HIL, ASH).",
+            "Hourly pay-as-you-go billing; confirm IPv4, VAT, and region availability in Hetzner Console."
           ]
         },
         "vi": {
-          "title": "Ưu Đãi Hetzner Cloud VPS Đức: Nhận €20 Credit Miễn Phí + Server Singapore",
-          "meta_description": "Đăng ký Hetzner Cloud nhận ngay €20 credit trải nghiệm Cloud VPS AMD/ARM siêu mạnh tại Đức, Mỹ và Singapore.",
-          "discount_label": "Tặng €20 Credit",
-          "excerpt": "Cloud VPS hiệu năng trên giá tiền tốt nhất châu Âu, băng thông lên tới 20TB, hỗ trợ cụm máy chủ Đức, Phần Lan, Mỹ và Singapore.",
-          "body_html": "<h2>1. Tại sao dân kỹ thuật cực chuộng Hetzner?</h2><p>Hetzner nổi tiếng toàn cầu với hạ tầng chuẩn Đức siêu bền bỉ, giá chỉ bằng 1/3 các hãng Cloud lớn và đã mở rộng sang cả Singapore.</p>",
+          "title": "Hetzner Cloud CPX02: €4.99/tháng (€0.0080/giờ) chưa VAT, kèm 20 TB traffic EU",
+          "meta_description": "Đối chiếu trang chính thức Hetzner Cloud: gói CPX02 (1 vCPU AMD) giá €4.99/tháng (€0.0080/giờ) chưa VAT, gồm 20 TB băng thông EU, tính phí theo giờ tại Đức/Phần Lan/Singapore/Mỹ.",
+          "discount_label": "€4.99/tháng · Tính theo giờ",
+          "excerpt": "Hetzner Cloud niêm yết gói CPX02 (1 vCPU AMD) €4.99/tháng (€0.0080/giờ) chưa VAT, gồm 20 TB traffic tại EU, tính tiền theo giờ không cần trả trước nhiều năm.",
+          "body_html": "<p>Trang Hetzner Cloud chính thức niêm yết máy chủ <strong>CPX02</strong> (1 vCPU AMD, Shared Regular Performance) ở mức <strong>€4.99/tháng</strong> (<strong>€0.0080/giờ</strong>), chưa bao gồm VAT, tính phí theo giờ và không yêu cầu trả trước dài hạn.</p><h2>Thông số và điều kiện đã đối chiếu</h2><ul><li>Cấu hình: CPX02 (1 vCPU AMD) — €4.99/tháng hoặc €0.0080/giờ, chưa VAT.</li><li>Lưu lượng: gồm 20 TB tại các khu vực EU (€1.00 cho mỗi TB vượt mức tại EU).</li><li>Vị trí: Đức (FSN1, NBG1), Phần Lan (HEL1), Singapore (SIN), Mỹ (HIL, ASH).</li><li>Tiện ích kèm theo: REST API, CLI, mạng riêng, tường lửa stateful và cài nhanh ứng dụng (Docker, Coolify, WireGuard, WordPress).</li></ul><p>Lưu ý: giá theo khu vực, tùy chọn IPv4, định mức băng thông ngoài EU và thuế VAT phụ thuộc quốc gia/vùng chọn. Kiểm tra tổng chi phí trong Hetzner Console trước khi khởi tạo.</p><p><a href=\"https://www.hetzner.com/cloud/\">Trang Hetzner Cloud chính thức</a></p>",
           "highlights": [
-            "Nhận €20 Cloud credit miễn phí cho tài khoản mới qua link giới thiệu",
-            "Cấu hình AMD/ARM NVMe cực mạnh, băng thông rộng rãi",
-            "Có mục Server Auction săn máy chủ vật lý giá siêu hời mỗi ngày"
+            "Gói CPX02 (1 vCPU AMD): trần €4.99/tháng hoặc €0.0080/giờ, chưa gồm VAT.",
+            "Tặng kèm 20 TB traffic tại EU (€1.00/TB phụ trội tại EU).",
+            "Cụm server Đức (FSN1, NBG1), Phần Lan (HEL1), Singapore (SIN) và Mỹ (HIL, ASH).",
+            "Tính phí theo giờ không khóa dài hạn; kiểm tra phí IPv4, VAT và khu vực trong Hetzner Console."
           ]
         },
         "es": {
-          "title": "Hetzner Cloud VPS: €20 de Crédito Gratis y Servidores NVMe en Europa",
-          "meta_description": "Recibe €20 de crédito en Hetzner Cloud y despliega servidores NVMe de alto rendimiento en Alemania, EE.UU. y Singapur.",
-          "discount_label": "€20 Crédito Gratis",
-          "excerpt": "La mejor relación potencia/precio en servidores Cloud de Europa, con 20TB de tráfico y subasta diaria de servidores dedicados.",
-          "body_html": "<h2>1. Potencia alemana al mejor precio</h2><p>Hetzner ofrece instancias Cloud con procesadores AMD y ARM a precios imbatibles para desarrolladores y empresas.</p>",
+          "title": "Hetzner Cloud CPX02: €4.99/mes (€0.0080/h) sin IVA con 20 TB en la UE",
+          "meta_description": "Página oficial de Hetzner Cloud: instancia CPX02 (1 vCPU AMD) desde €4.99/mes (€0.0080/h) sin IVA, 20 TB incluidos en la UE y facturación por horas.",
+          "discount_label": "€4.99/mes · Pago por horas",
+          "excerpt": "Hetzner Cloud ofrece CPX02 (1 vCPU AMD) por €4.99/mes (€0.0080/h) sin IVA con 20 TB incluidos en la UE y sin compromiso plurianual.",
+          "body_html": "<p>La página oficial de Hetzner Cloud publica la instancia <strong>CPX02</strong> (1 vCPU AMD) a <strong>€4.99/mes</strong> (<strong>€0.0080/h</strong>) sin IVA, con facturación por horas.</p><ul><li>20 TB de tráfico incluidos en regiones de la UE (€1.00/TB adicional).</li><li>Regiones: Alemania (FSN1, NBG1), Finlandia (HEL1), Singapur (SIN) y EE. UU. (HIL, ASH).</li></ul><p>Comprueba disponibilidad, opciones de IPv4 e impuestos aplicables en la consola de Hetzner antes de desplegar.</p><p><a href=\"https://www.hetzner.com/cloud/\">Página oficial de Hetzner Cloud</a></p>",
           "highlights": [
-            "€20 de crédito gratuito para cuentas nuevas vía enlace de referido",
-            "Discos NVMe ultra rápidos y 20TB de transferencia incluida",
-            "Centros de datos en Alemania, Finlandia, EE.UU. y Singapur"
+            "CPX02 (1 vCPU AMD): €4.99/mes o €0.0080/h, sin IVA.",
+            "20 TB de tráfico incluidos en la UE (€1.00/TB adicional en la UE).",
+            "Ubicaciones en Alemania, Finlandia, Singapur y EE. UU.",
+            "Facturación por horas sin permanencia; confirma IPv4 e IVA en Hetzner Console."
           ]
         },
         "de": {
-          "title": "Hetzner Cloud Gutschein: 20 € Startguthaben + Serverbörse Deals",
-          "meta_description": "Sichere dir 20 € Hetzner Cloud Guthaben für neue Konten. DSGVO-konforme NVMe Cloud-Server in Nürnberg, Falkenstein & Helsinki.",
-          "discount_label": "20 € Cloud-Guthaben",
-          "excerpt": "Deutschlands Preis-Leistungs-Sieger für Cloud-VPS und Dedicated Server: DSGVO-konform, 20 TB Traffic und tägliche Serverbörse.",
-          "body_html": "<h2>1. Warum Hetzner im DACH-Raum die Nummer 1 ist</h2><p>Hetzner überzeugt durch extrem günstige Preise, maximale DSGVO-Sicherheit in deutschen Rechenzentren und starke NVMe-Performance.</p>",
+          "title": "Hetzner Cloud CPX02: 4,99 €/Monat (0,0080 €/Std.) exkl. MwSt. inkl. 20 TB EU-Traffic",
+          "meta_description": "Offizielle Hetzner-Cloud-Seite: CPX02 (1 vCPU AMD) für 4,99 €/Monat (0,0080 €/Std.) exkl. MwSt., 20 TB EU-Traffic inklusive, stundenweise Abrechnung.",
+          "discount_label": "4,99 €/Monat · Stundenabrechnung",
+          "excerpt": "Hetzner Cloud listet CPX02 (1 vCPU AMD) für 4,99 €/Monat (0,0080 €/Std.) exkl. MwSt. inklusive 20 TB EU-Traffic ohne Langzeitbindung.",
+          "body_html": "<p>Die offizielle Hetzner-Cloud-Seite führt den Server <strong>CPX02</strong> (1 vCPU AMD) für <strong>4,99 €/Monat</strong> (<strong>0,0080 €/Stunde</strong>) zzgl. MwSt. mit stundenweiser Abrechnung.</p><ul><li>20 TB Traffic in EU-Standorten inklusive (1,00 €/TB zusätzlich in der EU).</li><li>Standorte: Falkenstein, Nürnberg, Helsinki, Singapur, Hillsboro und Ashburn.</li></ul><p>Prüfe Verfügbarkeit, IPv4-Kosten und landesabhängige Mehrwertsteuer direkt in der Hetzner Cloud Console.</p><p><a href=\"https://www.hetzner.com/cloud/\">Offizielle Hetzner-Cloud-Seite</a></p>",
           "highlights": [
-            "20 € Startguthaben für Neukunden über den Empfehlungslink",
-            "DSGVO-konforme Rechenzentren in Deutschland & Finnland",
-            "Unschlagbare Angebote in der täglichen Hetzner Serverbörse"
+            "CPX02 (1 vCPU AMD): max. 4,99 €/Monat bzw. 0,0080 €/Std., exkl. MwSt.",
+            "20 TB Traffic in der EU inklusive (1,00 €/TB darüber hinaus in der EU).",
+            "Standorte in Deutschland (FSN1, NBG1), Finnland (HEL1), Singapur (SIN) und USA.",
+            "Stundenweise Abrechnung ohne Vorauszahlung; IPv4-Option und MwSt. in der Konsole prüfen."
           ]
         },
         "ja": {
-          "title": "Hetzner Cloud 20ユーロ無料クレジット：シンガポール拠点対応の超高コスパVPS",
-          "meta_description": "Hetzner Cloud新規登録で20ユーロ分の無料クレジット獲得。ドイツ・米国・シンガポール対応の高性能NVMe VPS。",
-          "discount_label": "€20 クレジット進呈",
-          "excerpt": "欧州No.1コスパを誇るクラウドVPS。シンガポール拠点も利用でき、20TBの大容量転送量付き。",
-          "body_html": "<h2>1. Hetzner Cloudが圧倒的コスパな理由</h2><p>大手クラウドの数分の一の価格で高性能NVMeサーバーを利用でき、シンガポール拠点なら日本からも低遅延です。</p>",
+          "title": "Hetzner Cloud CPX02：月額€4.99（時給€0.0080・VAT別）、EU転送量20 TB込み",
+          "meta_description": "Hetzner Cloud公式確認済み：CPX02（1 vCPU AMD）月額€4.99（時間€0.0080・VAT別）、EU 20 TB転送量込み。ドイツ・フィンランド・シンガポール・米国対応。",
+          "discount_label": "月額€4.99・時間課金",
+          "excerpt": "Hetzner Cloud公式のCPX02（1 vCPU AMD）は月額上限€4.99（時間€0.0080・VAT別）、EU転送量20 TB込み、長期前払い不要。",
+          "body_html": "<p>Hetzner Cloud公式ページでは、Shared Regular Performance の <strong>CPX02</strong>（1 vCPU AMD）が月額上限<strong>€4.99</strong>（時間<strong>€0.0080</strong>、VAT別）で掲載されています。</p><ul><li>EU拠点では20 TBの転送量込み（追加は€1.00/TB）。</li><li>拠点：ドイツ（FSN1・NBG1）、フィンランド（HEL1）、シンガポール（SIN）、米国（HIL・ASH）。</li></ul><p>リージョンごとの料金・IPv4オプション・税金は作成前にHetzner Consoleでご確認ください。</p><p><a href=\"https://www.hetzner.com/cloud/\">Hetzner Cloud公式ページ</a></p>",
           "highlights": [
-            "紹介リンク経由の新規登録で€20分の無料クレジット付与",
-            "AMD/ARM NVMe搭載・シンガポール/ドイツ/米国リージョン対応",
-            "毎日更新のServer Auctionで格安専用サーバーも利用可能"
+            "CPX02（1 vCPU AMD）：月額上限€4.99または時間€0.0080（VAT別）。",
+            "EUリージョンは転送量20 TB込み（超過はEU内€1.00/TB）。",
+            "ドイツ・フィンランド・シンガポール・米国のデータセンターを提供。",
+            "時間単位の従量課金。IPv4やVATはHetzner Consoleで確認してください。"
           ]
         }
       },
       "source_published_at": "",
-      "source_title": "",
-      "source_fingerprint": "",
-      "last_seen_at": "",
-      "updated_at": "2026-12-20T14:30:09.792694+00:00",
+      "source_title": "Hetzner Cloud CPX02 Shared Regular Performance",
+      "source_fingerprint": "89f2c4e996058cc408cf582ffe736357a68a682ca38ce699aa2cc784cbc273d7",
+      "last_seen_at": "2026-12-26",
+      "updated_at": "2026-12-26T14:25:00+00:00",
       "expires_at": "",
-      "status": "needs_review",
-      "review_reason": "referral_offer_unverified",
-      "reviewed_at": "2026-12-20T14:30:09.792694+00:00",
+      "status": "published",
+      "review_reason": "",
+      "reviewed_at": "2026-12-26T14:25:00+00:00",
       "verification_method": "",
       "alias_source_ids": []
     },
