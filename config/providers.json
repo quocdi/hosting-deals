@@ -205,15 +205,17 @@
     "region": "Vietnam",
     "category": "Hosting",
     "badge_color": "#1e40af",
-    "feeds": [],
+    "feeds": [
+      "https://azdigi.com/blog/category/khuyen-mai"
+    ],
     "disabled_feeds": [
       {
         "url": "https://azdigi.com/blog/tin-tuc/khuyen-mai/feed/",
-        "reason": "Tạm ngừng: đường RSS cũ trả 404. Website mới dùng trang HTML https://azdigi.com/blog/category/khuyen-mai; cần adapter riêng trước khi bật lại (07/12/2026)."
+        "reason": "Tạm ngừng: đường RSS cũ trả 404. Đã thay bằng adapter HTML Astro cho https://azdigi.com/blog/category/khuyen-mai."
       },
       {
         "url": "https://azdigi.com/blog/feed/",
-        "reason": "Tạm ngừng: RSS cũ chuyển sang nội dung HTML của website mới. Chưa xác minh được RSS/REST thay thế; cần adapter cho https://azdigi.com/blog/category/khuyen-mai (07/12/2026)."
+        "reason": "Tạm ngừng: RSS cũ không còn tồn tại trên website mới. Đã thay bằng adapter HTML Astro cho https://azdigi.com/blog/category/khuyen-mai."
       }
     ],
     "affiliate_url": "https://my.azdigi.com/aff.php?aff=THAY_MA_CUA_BAN",

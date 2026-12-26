@@ -94,6 +94,18 @@ class SiteTests(unittest.TestCase):
         feed = ET.fromstring((self.root / 'en/feed.xml').read_text())
         self.assertTrue(feed.find('./channel/item/pubDate') is not None)
 
+    def test_mobile_css_prevents_table_overflow_and_shrinks_header(self):
+        self.build([article()])
+        css = (self.root / 'assets/style.css').read_text()
+        self.assertIn('.article-main {\n  min-width: 0;', css)
+        self.assertIn('.sidebar-card {\n  min-width: 0;', css)
+        self.assertIn('.article-wrap { grid-template-columns: minmax(0, 1fr);', css)
+        self.assertIn('.sidebar-card { position: static; top: auto; }', css)
+        self.assertIn('.topbar { position: static; }', css)
+        self.assertIn('.search-bar span { display: none; }', css)
+        self.assertIn('style.css?v=7', (self.root / 'index.html').read_text())
+        self.assertIn('style.css?v=7', (self.root / 'en/posts/one-offer.html').read_text())
+
     def test_verified_offer_shows_check_time_and_real_deadline_without_inventing_source_date(self):
         self.build([article(source_published_at='', reviewed_at='2026-12-07T14:35:00+07:00',
                             updated_at='2026-12-07T07:35:00Z', expires_at='2026-12-31T23:59:00+07:00')])

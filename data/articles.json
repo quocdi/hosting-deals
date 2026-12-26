@@ -2258,100 +2258,108 @@
       "alias_source_ids": []
     },
     {
-      "source_id": "starter_azdigi_nvme",
+      "source_id": "6a135f2f0030f92d",
       "slug": "azdigi-nvme-hosting-vps-vietnam-promo-up-to-40-off",
       "provider_id": "azdigi",
       "provider_name": "AZDIGI",
       "region": "Vietnam",
       "badge_color": "#1e40af",
       "category": "Hosting",
-      "coupon_code": "",
+      "coupon_code": "HELLO2027_45OFF",
       "affiliate_url": "",
-      "source_url": "https://azdigi.com/blog/tin-tuc/khuyen-mai/",
-      "published_at": "2026-12-05",
-      "title": "AZDIGI NVMe Hosting & VPS Vietnam Deal: Up to 40% OFF + Free WP Plugins",
-      "meta_description": "Get up to 40% off AZDIGI Vietnam NVMe WordPress Hosting & VPS with LiteSpeed Webserver, daily backups and 24/7 support.",
-      "discount_label": "Up to 40% OFF",
-      "excerpt": "Vietnam's top Enterprise NVMe WordPress Hosting with LiteSpeed Webserver, Imunify360 security, daily backups, and free migration.",
-      "body_html": "<h2>1. Best Hosting for Vietnam & Southeast Asia Traffic</h2><p>If your target audience is in Vietnam or Southeast Asia, AZDIGI provides blazing-fast domestic latency backed by Enterprise NVMe drives and LiteSpeed Webserver.</p>",
+      "source_url": "https://azdigi.com/blog/tin-tuc-azdigi/khuyen-mai/khuyen-mai-chao-2027",
+      "published_at": "2026-12-22",
+      "title": "AZDIGI New Year 2027 Sale: 45% off Hosting & 35% off Business Hosting / VPS",
+      "meta_description": "Official AZDIGI New Year 2027 promo (Dec 22, 2026 – Jan 9, 2027): 45% off Pro/Pro Platinum/Email Hosting with HELLO2027_45OFF, 35% off Business Hosting & VPS with HELLO2027_35OFF.",
+      "discount_label": "45% Hosting · 35% VPS · Ends Jan 9, 2027",
+      "excerpt": "AZDIGI New Year 2027 sale runs Dec 22, 2026 to Jan 9, 2027: 45% off Pro/Pro Platinum/Email Hosting (HELLO2027_45OFF) and 35% off Business Hosting & VPS (HELLO2027_35OFF).",
+      "body_html": "<p>AZDIGI published its New Year 2027 promotion on December 22, 2026, running from December 22, 2026 through January 9, 2027 on eligible Hosting, Email Hosting, and VPS plans.</p><h2>Verified coupon codes</h2><table><thead><tr><th>Coupon code</th><th>Discount</th><th>Eligible services</th></tr></thead><tbody><tr><td><code>HELLO2027_45OFF</code></td><td>45% first invoice</td><td>Pro Hosting, Pro Platinum Hosting, Email Hosting</td></tr><tr><td><code>HELLO2027_35OFF</code></td><td>35% first invoice</td><td>Premium Business Hosting, Turbo Business Hosting</td></tr><tr><td><code>HELLO2027_35OFF</code></td><td>35% first invoice</td><td>X-Platinum VPS, Pro VPS, GPU VPS</td></tr></tbody></table><h2>Checked Pro Hosting 12-month upfront examples</h2><table><thead><tr><th>Plan</th><th>Promo (12 mo)</th><th>Standard renewal</th><th>Listed specs</th></tr></thead><tbody><tr><td>AZ Pro 2</td><td>24,800 VND/mo eq. (297,600 VND)</td><td>45,000 VND/mo</td><td>2 vCPU, 2 GB RAM, 6 GB SSD, 2 sites</td></tr><tr><td>AZ Pro 3</td><td>35,800 VND/mo eq. (429,600 VND)</td><td>65,000 VND/mo</td><td>2 vCPU, 3 GB RAM, 10 GB SSD, 3 sites</td></tr><tr><td>AZ Pro 4</td><td>52,300 VND/mo eq. (627,600 VND)</td><td>95,000 VND/mo</td><td>4 vCPU, 3 GB RAM, 20 GB SSD, 4 sites</td></tr></tbody></table><h2>Key terms checked on AZDIGI</h2><ul><li>Applies to the first billing invoice only; renewals are billed at regular rates.</li><li>Excludes the entry-level Tier 1 package (e.g., AZ Pro 1) in each product line.</li><li>Listed VND prices exclude VAT. Confirm eligible plans and final checkout total on AZDIGI.</li></ul><p><a href=\"https://azdigi.com/blog/tin-tuc-azdigi/khuyen-mai/khuyen-mai-chao-2027\">Official AZDIGI New Year 2027 announcement</a> · <a href=\"https://azdigi.com/hosting-gia-re\">AZDIGI Pro Hosting pricing</a></p>",
       "highlights": [
-        "100% Enterprise NVMe RAID-10 storage in Vietnam Data Centers",
-        "LiteSpeed Webserver + Imunify360 security included",
-        "Free WordPress migration & 24/7 Vietnamese/English tech support"
+        "Valid Dec 22, 2026 – Jan 9, 2027 (official New Year 2027 campaign).",
+        "HELLO2027_45OFF: 45% off Pro Hosting, Pro Platinum Hosting & Email Hosting.",
+        "HELLO2027_35OFF: 35% off Business Hosting, X-Platinum VPS, Pro VPS & GPU VPS.",
+        "First invoice only, excludes Tier 1 plans; renewals at standard rates; prices excl. VAT."
       ],
       "translations": {
         "en": {
-          "title": "AZDIGI NVMe Hosting & VPS Vietnam Deal: Up to 40% OFF + Free WP Plugins",
-          "meta_description": "Get up to 40% off AZDIGI Vietnam NVMe WordPress Hosting & VPS with LiteSpeed Webserver, daily backups and 24/7 support.",
-          "discount_label": "Up to 40% OFF",
-          "excerpt": "Vietnam's top Enterprise NVMe WordPress Hosting with LiteSpeed Webserver, Imunify360 security, daily backups, and free migration.",
-          "body_html": "<h2>1. Best Hosting for Vietnam & Southeast Asia Traffic</h2><p>If your website serves visitors in Vietnam or Southeast Asia, AZDIGI offers ultra-low latency with Enterprise NVMe RAID-10 storage and LiteSpeed caching.</p>",
+          "title": "AZDIGI New Year 2027 Sale: 45% off Hosting & 35% off Business Hosting / VPS",
+          "meta_description": "Official AZDIGI New Year 2027 promo (Dec 22, 2026 – Jan 9, 2027): 45% off Pro/Pro Platinum/Email Hosting with HELLO2027_45OFF, 35% off Business Hosting & VPS with HELLO2027_35OFF.",
+          "discount_label": "45% Hosting · 35% VPS · Ends Jan 9, 2027",
+          "excerpt": "AZDIGI New Year 2027 sale runs Dec 22, 2026 to Jan 9, 2027: 45% off Pro/Pro Platinum/Email Hosting (HELLO2027_45OFF) and 35% off Business Hosting & VPS (HELLO2027_35OFF).",
+          "body_html": "<p>AZDIGI published its New Year 2027 promotion on December 22, 2026, running from December 22, 2026 through January 9, 2027 on eligible Hosting, Email Hosting, and VPS plans.</p><h2>Verified coupon codes</h2><table><thead><tr><th>Coupon code</th><th>Discount</th><th>Eligible services</th></tr></thead><tbody><tr><td><code>HELLO2027_45OFF</code></td><td>45% first invoice</td><td>Pro Hosting, Pro Platinum Hosting, Email Hosting</td></tr><tr><td><code>HELLO2027_35OFF</code></td><td>35% first invoice</td><td>Premium Business Hosting, Turbo Business Hosting</td></tr><tr><td><code>HELLO2027_35OFF</code></td><td>35% first invoice</td><td>X-Platinum VPS, Pro VPS, GPU VPS</td></tr></tbody></table><h2>Checked Pro Hosting 12-month upfront examples</h2><table><thead><tr><th>Plan</th><th>Promo (12 mo)</th><th>Standard renewal</th><th>Listed specs</th></tr></thead><tbody><tr><td>AZ Pro 2</td><td>24,800 VND/mo eq. (297,600 VND)</td><td>45,000 VND/mo</td><td>2 vCPU, 2 GB RAM, 6 GB SSD, 2 sites</td></tr><tr><td>AZ Pro 3</td><td>35,800 VND/mo eq. (429,600 VND)</td><td>65,000 VND/mo</td><td>2 vCPU, 3 GB RAM, 10 GB SSD, 3 sites</td></tr><tr><td>AZ Pro 4</td><td>52,300 VND/mo eq. (627,600 VND)</td><td>95,000 VND/mo</td><td>4 vCPU, 3 GB RAM, 20 GB SSD, 4 sites</td></tr></tbody></table><h2>Key terms checked on AZDIGI</h2><ul><li>Applies to the first billing invoice only; renewals are billed at regular rates.</li><li>Excludes the entry-level Tier 1 package (e.g., AZ Pro 1) in each product line.</li><li>Listed VND prices exclude VAT. Confirm eligible plans and final checkout total on AZDIGI.</li></ul><p><a href=\"https://azdigi.com/blog/tin-tuc-azdigi/khuyen-mai/khuyen-mai-chao-2027\">Official AZDIGI New Year 2027 announcement</a> · <a href=\"https://azdigi.com/hosting-gia-re\">AZDIGI Pro Hosting pricing</a></p>",
           "highlights": [
-            "100% Enterprise NVMe RAID-10 storage in Vietnam Data Centers",
-            "LiteSpeed Webserver + Imunify360 security included",
-            "Free WordPress migration & 24/7 tech support"
+            "Valid Dec 22, 2026 – Jan 9, 2027 (official New Year 2027 campaign).",
+            "HELLO2027_45OFF: 45% off Pro Hosting, Pro Platinum Hosting & Email Hosting.",
+            "HELLO2027_35OFF: 35% off Business Hosting, X-Platinum VPS, Pro VPS & GPU VPS.",
+            "First invoice only, excludes Tier 1 plans; renewals at standard rates; prices excl. VAT."
           ]
         },
         "vi": {
-          "title": "Mã Giảm Giá AZDIGI Hosting NVMe & VPS Tốc Độ Cao — Ưu Đãi Tới 40%",
-          "meta_description": "Cập nhật khuyến mãi AZDIGI Hosting NVMe và VPS hàng đầu Việt Nam giảm tới 40%, tặng bộ plugin WordPress và chuyển web miễn phí.",
-          "discount_label": "Giảm tới 40%",
-          "excerpt": "Hosting NVMe Enterprise số 1 cho WordPress tại Việt Nam với LiteSpeed Webserver, bảo mật Imunify360, sao lưu mỗi ngày và hỗ trợ 24/7.",
-          "body_html": "<h2>1. Vì sao AZDIGI là lựa chọn số 1 cho website tại Việt Nam?</h2><p>AZDIGI nổi tiếng với tốc độ phản hồi cực nhanh trong nước (không bị ảnh hưởng đứt cáp quang biển), hạ tầng NVMe Enterprise và đội ngũ hỗ trợ kỹ thuật chuyên sâu về WordPress 24/7.</p><h2>2. Hướng dẫn nhận ưu đãi</h2><p>Bấm nút nhận ưu đãi phía trên, chọn gói Pro Platinum Hosting hoặc Turbo Business Hosting với chu kỳ 12–36 tháng để nhận chiết khấu cao nhất.</p>",
+          "title": "Khuyến mãi AZDIGI Chào 2027: Giảm 45% Hosting & 35% Business Hosting / VPS",
+          "meta_description": "Ưu đãi chính thức AZDIGI Chào 2027 (22/12/2026 – 09/01/2027): giảm 45% Pro/Pro Platinum/Email Hosting với mã HELLO2027_45OFF, giảm 35% Business Hosting & VPS với mã HELLO2027_35OFF.",
+          "discount_label": "Giảm 45% Hosting · 35% VPS · Đến 09/01/2027",
+          "excerpt": "AZDIGI triển khai ưu đãi Chào 2027 từ 22/12/2026 đến hết 09/01/2027: giảm 45% Pro/Pro Platinum/Email Hosting (HELLO2027_45OFF) và 35% Business Hosting, VPS (HELLO2027_35OFF).",
+          "body_html": "<p>AZDIGI công bố chương trình khuyến mãi Chào 2027 vào ngày 22/12/2026, áp dụng từ 22/12/2026 đến hết ngày 09/01/2027 cho nhiều nhóm dịch vụ Hosting, Email Hosting và VPS.</p><h2>Bảng mã giảm giá đã đối chiếu</h2><table><thead><tr><th>Mã giảm giá</th><th>Mức giảm</th><th>Dịch vụ áp dụng</th></tr></thead><tbody><tr><td><code>HELLO2027_45OFF</code></td><td>45% hóa đơn đầu</td><td>Pro Hosting, Pro Platinum Hosting, Email Hosting</td></tr><tr><td><code>HELLO2027_35OFF</code></td><td>35% hóa đơn đầu</td><td>Premium Business Hosting, Turbo Business Hosting</td></tr><tr><td><code>HELLO2027_35OFF</code></td><td>35% hóa đơn đầu</td><td>X-Platinum VPS, Pro VPS, GPU VPS</td></tr></tbody></table><h2>Ví dụ giá Pro Hosting trả trước 12 tháng (đã đối chiếu)</h2><table><thead><tr><th>Gói</th><th>Giá ưu đãi (12 tháng)</th><th>Giá gia hạn</th><th>Cấu hình niêm yết</th></tr></thead><tbody><tr><td>AZ Pro 2</td><td>24.800đ/tháng (297.600đ)</td><td>45.000đ/tháng</td><td>2 vCPU, 2 GB RAM, 6 GB SSD, 2 website</td></tr><tr><td>AZ Pro 3</td><td>35.800đ/tháng (429.600đ)</td><td>65.000đ/tháng</td><td>2 vCPU, 3 GB RAM, 10 GB SSD, 3 website</td></tr><tr><td>AZ Pro 4</td><td>52.300đ/tháng (627.600đ)</td><td>95.000đ/tháng</td><td>4 vCPU, 3 GB RAM, 20 GB SSD, 4 website</td></tr></tbody></table><h2>Điều kiện chính từ trang AZDIGI</h2><ul><li>Áp dụng giảm giá cho kỳ thanh toán đầu tiên; gia hạn theo giá gốc niêm yết.</li><li>Không áp dụng cho gói thấp nhất (gói 1, ví dụ AZ Pro 1) của mỗi dòng dịch vụ.</li><li>Mức giá niêm yết chưa bao gồm VAT. Kiểm tra gói hợp lệ và tổng thanh toán tại AZDIGI.</li></ul><p><a href=\"https://azdigi.com/blog/tin-tuc-azdigi/khuyen-mai/khuyen-mai-chao-2027\">Xem thông báo chính thức AZDIGI Chào 2027</a> · <a href=\"https://azdigi.com/hosting-gia-re\">Bảng giá Pro Hosting AZDIGI</a></p>",
           "highlights": [
-            "100% ổ cứng NVMe Enterprise RAID-10 đặt tại Data Center Việt Nam",
-            "Tích hợp LiteSpeed Webserver + Imunify360 bảo mật tự động",
-            "Hỗ trợ chuyển dữ liệu miễn phí và trực kỹ thuật 24/7 cực nhanh"
+            "Áp dụng từ 22/12/2026 đến hết ngày 09/01/2027 (chương trình chính thức Chào 2027).",
+            "HELLO2027_45OFF: Giảm 45% Pro Hosting, Pro Platinum Hosting & Email Hosting.",
+            "HELLO2027_35OFF: Giảm 35% Business Hosting, X-Platinum VPS, Pro VPS & GPU VPS.",
+            "Giảm hóa đơn đầu, trừ gói 1 mỗi dòng; gia hạn theo giá gốc; giá chưa gồm VAT."
           ]
         },
         "es": {
-          "title": "Oferta AZDIGI Hosting NVMe Vietnam: Hasta 40% de Descuento",
-          "meta_description": "Ahorra hasta un 40% en AZDIGI Hosting WordPress NVMe y VPS en Vietnam con LiteSpeed y migración gratuita.",
-          "discount_label": "Hasta 40% OFF",
-          "excerpt": "El mejor hosting NVMe en Vietnam y el Sudeste Asiático con LiteSpeed Webserver, copias diarias y soporte técnico 24/7.",
-          "body_html": "<h2>1. Hosting ideal para proyectos en el Sudeste Asiático</h2><p>AZDIGI ofrece excelente velocidad local en Vietnam y Asia con discos NVMe y soporte experto en WordPress.</p>",
+          "title": "Oferta AZDIGI Año Nuevo 2027: 45% en Hosting y 35% en Business Hosting / VPS",
+          "meta_description": "Promoción oficial AZDIGI (22 dic 2026 – 9 ene 2027): 45% en Pro/Pro Platinum/Email Hosting con HELLO2027_45OFF y 35% en Business Hosting y VPS con HELLO2027_35OFF.",
+          "discount_label": "45% Hosting · 35% VPS · Hasta 9 ene 2027",
+          "excerpt": "Promoción oficial de AZDIGI del 22/12/2026 al 09/01/2027: 45% en Pro/Pro Platinum/Email Hosting (HELLO2027_45OFF) y 35% en Business Hosting y VPS (HELLO2027_35OFF).",
+          "body_html": "<p>AZDIGI anunció su campaña de Año Nuevo 2027 el 22 de diciembre de 2026, vigente del 22/12/2026 al 09/01/2027.</p><h2>Códigos comprobados</h2><ul><li><code>HELLO2027_45OFF</code>: 45% en la primera factura de Pro Hosting, Pro Platinum Hosting y Email Hosting (ej. AZ Pro 2 por 297.600 VND / 12 meses; renovación 45.000 VND/mes).</li><li><code>HELLO2027_35OFF</code>: 35% en la primera factura de Premium/Turbo Business Hosting, X-Platinum VPS, Pro VPS y GPU VPS.</li></ul><p>Excluye el paquete inicial (nivel 1) de cada línea; la renovación se cobra a tarifa estándar y los precios no incluyen IVA.</p><p><a href=\"https://azdigi.com/blog/tin-tuc-azdigi/khuyen-mai/khuyen-mai-chao-2027\">Anuncio oficial de AZDIGI</a></p>",
           "highlights": [
-            "Almacenamiento 100% NVMe Enterprise RAID-10 en Vietnam",
-            "LiteSpeed Webserver + seguridad Imunify360 incluidos",
-            "Migración gratuita de sitios WordPress"
+            "Válido del 22/12/2026 al 09/01/2027 (campaña oficial Año Nuevo 2027).",
+            "HELLO2027_45OFF: 45% en Pro Hosting, Pro Platinum Hosting y Email Hosting.",
+            "HELLO2027_35OFF: 35% en Business Hosting, X-Platinum VPS, Pro VPS y GPU VPS.",
+            "Solo primera factura; excluye nivel 1; precios sin IVA y renovación a tarifa estándar."
           ]
         },
         "de": {
-          "title": "AZDIGI Vietnam NVMe Hosting Deal: Bis zu 40% Rabatt auf Hosting & VPS",
-          "meta_description": "Bis zu 40% Rabatt bei AZDIGI auf NVMe WordPress Hosting & VPS in Vietnam inkl. LiteSpeed und täglicher Backups.",
-          "discount_label": "Bis zu 40% Rabatt",
-          "excerpt": "Schnelles Enterprise-NVMe-Hosting in Vietnam und Südostasien mit LiteSpeed Webserver und 24/7-Support.",
-          "body_html": "<h2>1. Top-Hosting für Vietnam & Südostasien</h2><p>Für Websites mit Zielgruppe in Südostasien liefert AZDIGI erstklassige Latenzzeiten und NVMe-Geschwindigkeit.</p>",
+          "title": "AZDIGI Neujahrs-Sale 2027: 45% auf Hosting & 35% auf Business Hosting / VPS",
+          "meta_description": "Offizielle AZDIGI-Aktion (22.12.2026 – 09.01.2027): 45% auf Pro/Pro Platinum/Email Hosting mit HELLO2027_45OFF und 35% auf Business Hosting & VPS mit HELLO2027_35OFF.",
+          "discount_label": "45% Hosting · 35% VPS · Bis 09.01.2027",
+          "excerpt": "Offizielle AZDIGI-Neujahrsaktion vom 22.12.2026 bis 09.01.2027: 45% auf Pro/Pro Platinum/Email Hosting (HELLO2027_45OFF) und 35% auf Business Hosting & VPS (HELLO2027_35OFF).",
+          "body_html": "<p>AZDIGI hat am 22. Dezember 2026 seine Neujahrsaktion 2027 veröffentlicht, gültig vom 22.12.2026 bis 09.01.2027.</p><h2>Geprüfte Gutscheincodes</h2><ul><li><code>HELLO2027_45OFF</code>: 45% auf die erste Rechnung für Pro Hosting, Pro Platinum Hosting und Email Hosting (z. B. AZ Pro 2 für 297.600 VND / 12 Monate; Verlängerung 45.000 VND/Monat).</li><li><code>HELLO2027_35OFF</code>: 35% auf die erste Rechnung für Premium/Turbo Business Hosting, X-Platinum VPS, Pro VPS und GPU VPS.</li></ul><p>Das jeweils kleinste Paket (Stufe 1) ist ausgenommen; Verlängerungen erfolgen zum regulären Preis, alle Preise zzgl. MwSt.</p><p><a href=\"https://azdigi.com/blog/tin-tuc-azdigi/khuyen-mai/khuyen-mai-chao-2027\">Offizielle AZDIGI-Ankündigung</a></p>",
           "highlights": [
-            "100% Enterprise NVMe RAID-10 in Vietnam-Rechenzentren",
-            "LiteSpeed Webserver & Imunify360 Schutz inklusive",
-            "Kostenlose WordPress-Migration"
+            "Gültig vom 22.12.2026 bis 09.01.2027 (offizielle Neujahrsaktion 2027).",
+            "HELLO2027_45OFF: 45% auf Pro Hosting, Pro Platinum Hosting & Email Hosting.",
+            "HELLO2027_35OFF: 35% auf Business Hosting, X-Platinum VPS, Pro VPS & GPU VPS.",
+            "Nur erste Rechnung, ohne Stufe-1-Pakete; reguläre Verlängerung; Preise zzgl. MwSt."
           ]
         },
         "ja": {
-          "title": "AZDIGI ベトナムNVMeホスティング＆VPS 最大40%OFFキャンペーン",
-          "meta_description": "東南アジア・ベトナム向け高速NVMeホスティングAZDIGIの最大40%割引情報。LiteSpeed・毎日バックアップ対応。",
-          "discount_label": "最大40%OFF",
-          "excerpt": "ベトナム・東南アジア向けWebサイトに最適なエンタープライズNVMeホスティング。LiteSpeed標準搭載。",
-          "body_html": "<h2>1. 東南アジア向けサイトに強いAZDIGI</h2><p>ベトナムおよびアジア圏からのアクセスに極めて高速なレスポンスを提供する人気ホスティングです。</p>",
+          "title": "AZDIGI 2027年新年セール：ホスティング45%割引・ビジネスホスティング/VPS 35%割引",
+          "meta_description": "AZDIGI公式2027年新年キャンペーン（2026/12/22〜2027/01/09）：Pro/Pro Platinum/Email HostingがHELLO2027_45OFFで45%割引、Business Hosting・VPSがHELLO2027_35OFFで35%割引。",
+          "discount_label": "Hosting 45%・VPS 35%・2027/01/09まで",
+          "excerpt": "AZDIGI公式新年セール（2026/12/22〜2027/01/09）：Pro/Pro Platinum/Email Hostingが45%割引（HELLO2027_45OFF）、Business Hosting・VPSが35%割引（HELLO2027_35OFF）。",
+          "body_html": "<p>AZDIGIは2026年12月22日に2027年新年キャンペーンを発表しました。対象期間は2026年12月22日〜2027年1月9日です。</p><h2>確認済みクーポンコード</h2><ul><li><code>HELLO2027_45OFF</code>：Pro Hosting・Pro Platinum Hosting・Email Hosting 初回請求45%割引（例：AZ Pro 2は12か月一括297,600 VND、更新45,000 VND/月）。</li><li><code>HELLO2027_35OFF</code>：Premium/Turbo Business Hosting・X-Platinum VPS・Pro VPS・GPU VPS 初回請求35%割引。</li></ul><p>各ラインの最下位プラン（Tier 1）は対象外です。更新時は通常料金となり、表示価格は税抜（VAT別）です。</p><p><a href=\"https://azdigi.com/blog/tin-tuc-azdigi/khuyen-mai/khuyen-mai-chao-2027\">AZDIGI公式告知ページ</a></p>",
           "highlights": [
-            "ベトナム国内データセンターの100% NVMe RAID-10構成",
-            "LiteSpeed Webserver＋Imunify360標準装備",
-            "WordPress移行無料・24時間サポート"
+            "期間：2026/12/22〜2027/01/09（AZDIGI公式2027年新年キャンペーン）。",
+            "HELLO2027_45OFF：Pro Hosting・Pro Platinum Hosting・Email Hostingが45%割引。",
+            "HELLO2027_35OFF：Business Hosting・X-Platinum VPS・Pro VPS・GPU VPSが35%割引。",
+            "初回請求のみ・Tier 1除外・更新通常料金・VAT別。"
           ]
         }
       },
-      "source_published_at": "",
-      "source_title": "",
-      "source_fingerprint": "",
-      "last_seen_at": "",
-      "updated_at": "2026-12-20T14:30:09.792694+00:00",
-      "expires_at": "",
-      "status": "needs_review",
-      "review_reason": "legacy_claims_unverified",
-      "reviewed_at": "2026-12-20T14:30:09.792694+00:00",
+      "source_published_at": "2026-12-22",
+      "source_title": "Chốt ngay ưu đãi – Đón lãi cả năm",
+      "source_fingerprint": "35953f6426034340627123ed909a2aee3496ed921d570472d145fe71c6bc7d44",
+      "last_seen_at": "2026-12-26",
+      "updated_at": "2026-12-26T15:06:00+00:00",
+      "expires_at": "2027-01-09T00:00:00+00:00",
+      "status": "published",
+      "review_reason": "",
+      "reviewed_at": "2026-12-26T15:06:00+00:00",
       "verification_method": "",
-      "alias_source_ids": []
+      "alias_source_ids": [
+        "starter_azdigi_nvme"
+      ]
     },
     {
       "source_id": "84b8829bdfb01278",

@@ -1,15 +1,20 @@
 {
-  "reviewed_at": "2026-12-26T14:25:00+00:00",
+  "reviewed_at": "2026-12-26T15:06:00+00:00",
   "basis_commit": "7744b89",
   "scope": "Editorial review log; records source-checked listings and held/expired items. This is not affiliate approval, a commission report or a checkout verification.",
   "summary": {
     "reviewed": 27,
-    "published_total": 9,
-    "published_by_2026_12_26_check": 7,
-    "held": 17,
+    "published_total": 10,
+    "published_by_2026_12_26_check": 8,
+    "held": 16,
     "expired": 1
   },
   "published_2026_12_26": [
+    {
+      "slug": "azdigi-nvme-hosting-vps-vietnam-promo-up-to-40-off",
+      "source_url": "https://azdigi.com/blog/tin-tuc-azdigi/khuyen-mai/khuyen-mai-chao-2027",
+      "note": "Checked official AZDIGI New Year 2027 promo (Dec 22, 2026 - Jan 9, 2027) and azdigi.com/hosting-gia-re pricing (HELLO2027_45OFF 45% Hosting, HELLO2027_35OFF 35% Business Hosting & VPS; excl. Tier 1 & VAT; no affiliate link active)."
+    },
     {
       "slug": "hawkhost-hawk-host-holiday-sale-80-discounts",
       "source_url": "https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/",

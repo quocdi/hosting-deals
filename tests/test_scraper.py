@@ -282,6 +282,110 @@ class ScraperTests(unittest.TestCase):
                          "http_status": 200, "candidates": 1}],
         })
 
+    def test_azdigi_html_adapter_parses_active_astro_cards_and_filters_expired(self):
+        import html as html_lib
+
+        azdigi = provider("azdigi", "AZDIGI", "https://azdigi.com/blog/category/khuyen-mai")
+        active_props = json.dumps({
+            "post": [0, {
+                "slug": [0, "khuyen-mai-chao-2027"],
+                "title": [0, "Chốt ngay ưu đãi – Đón lãi cả năm"],
+                "excerpt": [0, "AZDIGI giảm đến 45% Hosting, 35% Business Hosting và 35% VPS từ 22/12/2026 đến hết 09/01/2027.\n"],
+                "date": [0, "2026-12-22T01:23:36"],
+            }],
+            "postUrl": [0, "/blog/tin-tuc-azdigi/khuyen-mai/khuyen-mai-chao-2027"],
+            "promoteEndDate": [0, "2027-01-09T00:00:00+00:00"],
+        }, ensure_ascii=False)
+        expired_props = json.dumps({
+            "post": [0, {
+                "slug": [0, "uu-dai-cu"],
+                "title": [0, "Khuyến mãi cũ giảm 40%"],
+                "excerpt": [0, "Chương trình giảm 40% đã kết thúc."],
+                "date": [0, "2026-12-10T01:00:00"],
+            }],
+            "postUrl": [0, "/blog/tin-tuc-azdigi/khuyen-mai/uu-dai-cu"],
+            "promoteEndDate": [0, "2026-12-20T00:00:00+00:00"],
+        }, ensure_ascii=False)
+        undated_expired_props = json.dumps({
+            "post": [0, {
+                "slug": [0, "khong-han"],
+                "title": [0, "Ưu đãi Hosting giảm 50%"],
+                "excerpt": [0, "Ưu đãi không ghi hạn."],
+                "date": [0, "2026-12-18T01:00:00"],
+            }],
+            "postUrl": [0, "/blog/tin-tuc-azdigi/khuyen-mai/khong-han"],
+            "promoteEndDate": [0, None],
+        }, ensure_ascii=False)
+        cross_host_props = json.dumps({
+            "post": [0, {
+                "slug": [0, "evil"],
+                "title": [0, "Ưu đãi giả mạo giảm 90%"],
+                "excerpt": [0, "Link ngoài tên miền."],
+                "date": [0, "2026-12-22T01:00:00"],
+            }],
+            "postUrl": [0, "https://other.example/blog/promo"],
+            "promoteEndDate": [0, "2027-01-09T00:00:00+00:00"],
+        }, ensure_ascii=False)
+        page = (
+            "<!DOCTYPE html><html><body>"
+            f'<astro-island component-url="/_astro/Header.js" props="{{&quot;menu&quot;:[0,1]}}"><nav>Menu</nav></astro-island>'
+            f'<astro-island component-url="/_astro/PromotionPostCard.B11DWJht.js" props="{html_lib.escape(active_props, quote=True)}"><article>Kết thúc sau</article></astro-island>'
+            f'<astro-island component-url="/_astro/PromotionPostCard.B11DWJht.js" props="{html_lib.escape(expired_props, quote=True)}"><article>Đã hết hạn</article></astro-island>'
+            f'<astro-island component-url="/_astro/PromotionPostCard.B11DWJht.js" props="{html_lib.escape(undated_expired_props, quote=True)}"><article>Đã hết hạn</article></astro-island>'
+            f'<astro-island component-url="/_astro/PromotionPostCard.B11DWJht.js" props="{html_lib.escape(cross_host_props, quote=True)}"><article>Active</article></astro-island>'
+            "</body></html>"
+        )
+        now = datetime(2026, 12, 26, 15, tzinfo=timezone.utc)
+        deals = parse_feed_xml(page, azdigi, azdigi.feeds[0], now=now)
+        self.assertEqual(len(deals), 1)
+        deal = deals[0]
+        self.assertEqual(deal.provider.id, "azdigi")
+        self.assertEqual(deal.raw_title, "Chốt ngay ưu đãi – Đón lãi cả năm")
+        self.assertEqual(deal.source_url, "https://azdigi.com/blog/tin-tuc-azdigi/khuyen-mai/khuyen-mai-chao-2027")
+        self.assertEqual(deal.published_at, "2026-12-22")
+        self.assertEqual(deal.expires_at, "2027-01-09T00:00:00+00:00")
+        self.assertEqual(deal.detected_discount, "UP TO 45% OFF")
+        expected_id = hashlib.sha256(f"azdigi:{deal.source_url}".encode()).hexdigest()[:16]
+        self.assertEqual(deal.source_id, expected_id)
+        # Once past promoteEndDate, the active card is no longer returned.
+        after_end = datetime(2027, 1, 9, 0, 0, tzinfo=timezone.utc)
+        self.assertEqual(parse_feed_xml(page, azdigi, azdigi.feeds[0], now=after_end), [])
+
+    def test_azdigi_html_adapter_rejects_empty_or_non_azdigi_html_and_entities(self):
+        azdigi = provider("azdigi", "AZDIGI", "https://azdigi.com/blog/category/khuyen-mai")
+        with self.assertRaises(ValueError):
+            parse_feed_xml("<!DOCTYPE html><html><body>No cards here</body></html>", azdigi, azdigi.feeds[0], now=NOW)
+        with self.assertRaises(ValueError):
+            parse_feed_xml('<!DOCTYPE html [<!ENTITY x "y">]><html></html>', azdigi, azdigi.feeds[0], now=NOW)
+        # Non-AZDIGI providers still reject HTML DOCTYPE payloads.
+        with self.assertRaises(ValueError):
+            parse_feed_xml("<!DOCTYPE html><html><body>Not XML</body></html>", RACKNERD, RACKNERD.feeds[0], now=NOW)
+
+    def test_hunt_accepts_azdigi_html_listing_through_existing_pipeline(self):
+        import html as html_lib
+
+        azdigi = provider("azdigi", "AZDIGI", "https://azdigi.com/blog/category/khuyen-mai")
+        today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT01:00:00")
+        future_iso = (datetime.now(timezone.utc).replace(year=datetime.now(timezone.utc).year + 1)).strftime("%Y-%m-%dT00:00:00+00:00")
+        props = json.dumps({
+            "post": [0, {
+                "slug": [0, "promo-live"],
+                "title": [0, "Ưu đãi Hosting giảm đến 45%"],
+                "excerpt": [0, "AZDIGI giảm đến 45% Hosting."],
+                "date": [0, today_iso],
+            }],
+            "postUrl": [0, "/blog/tin-tuc-azdigi/khuyen-mai/promo-live"],
+            "promoteEndDate": [0, future_iso],
+        }, ensure_ascii=False)
+        body = f'<!DOCTYPE html><html><body><astro-island component-url="/_astro/PromotionPostCard.js" props="{html_lib.escape(props, quote=True)}"></astro-island></body></html>'
+        stats = {}
+        with patch("src.scraper.http_get", return_value=HttpResponse(200, body, {"Content-Type": "text/html"})):
+            deals = hunt_new_deals([azdigi], set(), stats=stats)
+        self.assertEqual(len(deals), 1)
+        self.assertEqual(stats["feeds_ok"], 1)
+        self.assertEqual(stats["results"][0]["status"], "ok")
+        self.assertEqual(stats["results"][0]["candidates"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

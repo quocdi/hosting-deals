@@ -487,12 +487,8 @@ a:hover { text-decoration: underline; }
   margin: 28px auto 56px;
   align-items: start;
 }
-@media (max-width: 860px) {
-  .article-wrap { grid-template-columns: 1fr; }
-  .article-main { padding: 22px; }
-  .grid { grid-template-columns: 1fr; }
-}
 .article-main {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -506,7 +502,24 @@ a:hover { text-decoration: underline; }
 .article-body p { margin-bottom: 14px; color: #1e293b; }
 .article-body ul, .article-body ol { margin: 0 0 16px 22px; }
 .article-body li { margin-bottom: 8px; }
-.article-body table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 0.9rem; display: block; overflow-x: auto; }
+.article-body code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.88em;
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.article-body table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 0.9rem;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .article-body th, .article-body td { padding: 9px 11px; border: 1px solid var(--border); text-align: left; }
 .article-body th { background: #f1f5f9; font-weight: 700; color: #334155; }
 
@@ -519,6 +532,7 @@ a:hover { text-decoration: underline; }
 }
 .cta-box h3 { margin-bottom: 8px; font-size: 1.08rem; }
 .sidebar-card {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -689,7 +703,6 @@ footer {
   gap: 16px;
   margin-bottom: 32px;
 }
-@media (max-width: 820px) { .guides-grid { grid-template-columns: 1fr; } }
 .guide-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -711,6 +724,44 @@ footer {
 }
 .guide-card-title { font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
 .guide-card-cta { font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-top: auto; }
+
+@media (max-width: 860px) {
+  .article-wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; margin: 20px auto 40px; }
+  .article-main { padding: 22px; }
+  .sidebar-card { position: static; top: auto; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .guides-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 14px; }
+  .topbar { position: static; }
+  .topbar-inner { min-height: auto; gap: 6px 10px; padding: 8px 0; }
+  .brand { font-size: 1rem; }
+  .nav-right { gap: 6px 8px; width: 100%; justify-content: space-between; }
+  .nav-links { gap: 10px; font-size: 0.82rem; white-space: nowrap; }
+  .lang-switcher { gap: 2px; padding: 2px; }
+  .lang-pill { font-size: 0.72rem; padding: 3px 6px; }
+  .hero { padding: 28px 0 26px; margin-bottom: 20px; }
+  .hero p { font-size: 0.94rem; margin-bottom: 16px; }
+  .hero-stats { gap: 8px 10px; margin-top: 14px; font-size: 0.82rem; }
+  .search-bar span { display: none; }
+  .search-bar input { padding: 10px 12px; font-size: 0.94rem; }
+  .filters { gap: 10px; margin-bottom: 18px; }
+  .pill { min-height: 38px; padding: 7px 12px; font-size: 0.86rem; }
+  .sort-select { min-height: 38px; padding: 7px 12px; font-size: 0.86rem; }
+  .card { padding: 18px 16px; }
+  .coupon-row { padding: 8px 10px; gap: 8px; }
+  .coupon-code { font-size: clamp(0.76rem, 3.3vw, 0.88rem); letter-spacing: 0; }
+  .btn-copy { min-height: 36px; padding: 8px 12px; font-size: 0.8rem; }
+  .btn-primary, .btn-secondary { min-height: 42px; }
+  .article-main { padding: 18px 16px; }
+  .article-body th, .article-body td { padding: 8px 9px; font-size: 0.84rem; white-space: nowrap; }
+  .cta-box { padding: 16px; }
+  .sidebar-card { padding: 18px 16px; }
+  .not-found-card { margin: 24px auto 40px; padding: 28px 20px; }
+  .toast { left: 16px; right: 16px; bottom: 16px; text-align: center; }
+}
 """.strip()
 
 APP_JS = """
@@ -953,7 +1004,7 @@ class SiteBuilder:
   <meta name="robots" content="noindex,follow">
   <title>{html.escape(ui["not_found_title"])} | {site_title}</title>
 {self._head_icons("assets/", "")}
-  <link rel="stylesheet" href="assets/style.css?v=6">
+  <link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#main-content">{html.escape(ui["skip_to_content"])}</a>
@@ -1009,7 +1060,7 @@ class SiteBuilder:
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow">
 <title>{title}</title>
 {self._head_icons("../../assets/", "../../")}
-<link rel="stylesheet" href="../../assets/style.css?v=6"></head>
+<link rel="stylesheet" href="../../assets/style.css?v=7"></head>
 <body><main class="container article-wrap"><article class="article-main"><h1>{title}</h1>
 <p>{html.escape(ui["guide_review_notice"])}</p><p><a href="../index.html">{html.escape(ui["footer_back"])}</a></p>
 </article></main>{self._render_footer(lang, "../")}</body></html>'''
@@ -1156,7 +1207,7 @@ class SiteBuilder:
   <meta property="og:url" content="{html.escape(canonical)}">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{json_script(json.dumps(schema, ensure_ascii=False))}</script>
-  <link rel="stylesheet" href="../assets/style.css?v=6">
+  <link rel="stylesheet" href="../assets/style.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#main-content">{html.escape(ui["skip_to_content"])}</a>
@@ -1394,7 +1445,7 @@ class SiteBuilder:
   <meta property="og:url" content="{html.escape(canonical)}">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{website_schema}</script>
-  <link rel="stylesheet" href="{asset_prefix}style.css?v=6">
+  <link rel="stylesheet" href="{asset_prefix}style.css?v=7">
 </head>
 <body data-copied-prefix="{html.escape(ui["copied_toast"])}">
   <a class="skip-link" href="#main-content">{html.escape(ui["skip_to_content"])}</a>
@@ -1536,7 +1587,7 @@ class SiteBuilder:
   <meta name="twitter:card" content="summary">
   {robots_meta}
   <script type="application/ld+json">{json_ld}</script>
-  <link rel="stylesheet" href="../../assets/style.css?v=6">
+  <link rel="stylesheet" href="../../assets/style.css?v=7">
 </head>
 <body data-copied-prefix="{html.escape(ui["copied_toast"])}">
   <a class="skip-link" href="#main-content">{html.escape(ui["skip_to_content"])}</a>
@@ -1690,7 +1741,7 @@ class SiteBuilder:
   <meta property="og:url" content="{html.escape(canonical)}">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{json_ld}</script>
-  <link rel="stylesheet" href="../../assets/style.css?v=6">
+  <link rel="stylesheet" href="../../assets/style.css?v=7">
 </head>
 <body data-copied-prefix="{html.escape(ui["copied_toast"])}">
   <a class="skip-link" href="#main-content">{html.escape(ui["skip_to_content"])}</a>
