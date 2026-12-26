@@ -35,6 +35,7 @@ class Provider:
     affiliate_landing_urls: Dict[str, str] = field(default_factory=dict)
     offer_pages: List[str] = field(default_factory=list)
     disabled_feeds: List[Dict[str, str]] = field(default_factory=list)
+    aliases: List[str] = field(default_factory=list)
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "Provider":
@@ -54,6 +55,7 @@ class Provider:
             affiliate_landing_urls=dict(data.get("affiliate_landing_urls") or {}),
             offer_pages=list(data.get("offer_pages") or []),
             disabled_feeds=list(data.get("disabled_feeds") or []),
+            aliases=[str(a).strip() for a in (data.get("aliases") or []) if str(a).strip()],
         )
 
 

@@ -1,20 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>海外・国内 Hosting &amp; VPS セール情報</title>
     <link>https://vpspromos.com/ja/</link>
+    <atom:link href="https://vpspromos.com/ja/feed.xml" rel="self" type="application/rss+xml" />
+    <language>ja</language>
+    <lastBuildDate>Sat, 26 Dec 2026 14:37:00 GMT</lastBuildDate>
     <description>公開された情報源からHosting・VPSの特典を収集。価格と条件は提供元で確認してください。</description>
+    <item>
+      <title>Tino ベトナムドメイン：.ap.vn初年度無料、.io.vn 50,001 VND、.vn 450,000 VND</title>
+      <link>https://vpspromos.com/ja/posts/tino-vietnam-domain-pricing.html</link>
+      <description>Tino公式ドメイン料金確認済み：.ap.vn初年度無料（更新30,000 VND）、.io.vn 50,001 VND、.com.vn 350,000 VND、.vn 450,000 VND。</description>
+      <guid isPermaLink="true">https://vpspromos.com/ja/posts/tino-vietnam-domain-pricing.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>HawkHost ホリデーセール2026：1〜3年Webホスティングが初回最大80%割引</title>
+      <link>https://vpspromos.com/ja/posts/hawkhost-hawk-host-holiday-sale-80-discounts.html</link>
+      <description>HawkHostホリデーセールは2027年1月1日23:59 ESTまで。Launch 1年プランはコード launchholiday2026_1y で初年度$22.97（月額換算$1.91）。</description>
+      <guid isPermaLink="true">https://vpspromos.com/ja/posts/hawkhost-hawk-host-holiday-sale-80-discounts.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
+    </item>
     <item>
       <title>Tino VPS 20 GB NVMe：60か月分を一括払い、6,567,000 VND</title>
       <link>https://vpspromos.com/ja/posts/tino-vps-20gb-nvme-plan.html</link>
       <description>TinoのVPS 20 GB NVMeは、60か月分の6,567,000 VNDを前払いする場合、月額換算で109,450 VNDと掲載されています。</description>
-      <guid>https://vpspromos.com/ja/posts/tino-vps-20gb-nvme-plan.html</guid>
+      <guid isPermaLink="true">https://vpspromos.com/ja/posts/tino-vps-20gb-nvme-plan.html</guid>
+      <pubDate>Sat, 26 Dec 2026 12:59:11 GMT</pubDate>
     </item>
     <item>
       <title>Tino WH Mini：60か月分を一括払い、1,287,000 VND</title>
       <link>https://vpspromos.com/ja/posts/tino-wh-mini-hosting-plan.html</link>
       <description>TinoのWH Miniは、60か月分の1,287,000 VNDを前払いする場合、月額換算で21,450 VNDと掲載されています。</description>
-      <guid>https://vpspromos.com/ja/posts/tino-wh-mini-hosting-plan.html</guid>
+      <guid isPermaLink="true">https://vpspromos.com/ja/posts/tino-wh-mini-hosting-plan.html</guid>
+      <pubDate>Sat, 26 Dec 2026 12:59:11 GMT</pubDate>
+    </item>
+    <item>
+      <title>Vultr 公式プロモコード：最大$300クラウドクレジットまたは初回入金最大$100上乗せ</title>
+      <link>https://vpspromos.com/ja/posts/vultr-cloud-vps-global-locations-tokyo-singapore-promo.html</link>
+      <description>Vultr公式クーポン確認済み：FLY300VULTR（$300）、250VULTRFLY（$250）、FLYTWOHUNDRED（$200）、VULTRMATCH（初回入金同額最大$100）。新規顧客限定。</description>
+      <guid isPermaLink="true">https://vpspromos.com/ja/posts/vultr-cloud-vps-global-locations-tokyo-singapore-promo.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Cloudways 年末キャンペーン2026：コード WELCOME27 で3か月間40%割引</title>
+      <link>https://vpspromos.com/ja/posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html</link>
+      <description>Cloudways公式プロモ：コード WELCOME27 で全プラン・アドオンが3か月間40%割引（Flexible月額$6.60〜、通常$11〜）。新規顧客限定。</description>
+      <guid isPermaLink="true">https://vpspromos.com/ja/posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Hostinger 公式クーポン：コード COUPONSPAGE でホスティング最大80%割引</title>
+      <link>https://vpspromos.com/ja/posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html</link>
+      <description>Hostinger公式クーポンページ確認済み：コード COUPONSPAGE でPremium月額換算$2.84（76%割引）、Unlimited月額換算$3.79（80%割引）。一括前払い・VAT別。</description>
+      <guid isPermaLink="true">https://vpspromos.com/ja/posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Namecheap 2026年12月公式クーポン：コード WRAPDOM でドメイン登録・移管割引</title>
+      <link>https://vpspromos.com/ja/posts/namecheap-domain-registration-ssl-hosting-promo-deals.html</link>
+      <description>Namecheap公式月間クーポン（2026年12月1日〜31日）：コード WRAPDOM で .COM $11.88+$0.20、.ORG $8.28+$0.20、.APP/.DEV $10.78+$0.20。</description>
+      <guid isPermaLink="true">https://vpspromos.com/ja/posts/namecheap-domain-registration-ssl-hosting-promo-deals.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Hetzner Cloud CPX02：月額€4.99（時給€0.0080・VAT別）、EU転送量20 TB込み</title>
+      <link>https://vpspromos.com/ja/posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html</link>
+      <description>Hetzner Cloud公式確認済み：CPX02（1 vCPU AMD）月額€4.99（時間€0.0080・VAT別）、EU 20 TB転送量込み。ドイツ・フィンランド・シンガポール・米国対応。</description>
+      <guid isPermaLink="true">https://vpspromos.com/ja/posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
     </item>
   </channel>
 </rss>

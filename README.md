@@ -125,9 +125,11 @@ Dữ liệu cũ được giữ nguyên để xem lại nhưng có thể được
 
 Hai bài sản phẩm Tino được bộ thu thập cấu trúc kiểm tra trong mỗi lượt săn: chỉ xuất bản khi đọc và xác minh được các trường bắt buộc. Nút mua affiliate chỉ bật khi link đã cấu hình và chương trình được bật. Lỗi tải trang hoặc lỗi phân tích khiến bài bị giữ để kiểm tra; bot không tiếp tục quảng bá giá cũ như vừa được xác minh. Kỳ trả trước và tổng tiền phải được hiển thị cùng giá quy đổi theo tháng. Không đặt hạn giả cho gói sản phẩm không công bố thời điểm kết thúc. Mỗi lần dựng web cũng kiểm tra lần xác minh gần nhất: bài sản phẩm chưa được kiểm tra lại trong 48 giờ sẽ bị giữ với lý do `verification_stale`; đây không phải hạn kết thúc của ưu đãi.
 
-Lấy `slug` từ `data/articles.json` hoặc URL bài viết. Sau khi mở nguồn và xác nhận các điều kiện, dùng:
+Lấy `slug` từ `data/articles.json`, URL bài viết hoặc lệnh liệt kê nhanh không cần mạng:
 
 ```bash
+python3 main.py --review-list
+python3 main.py --review-list --status needs_review
 python3 main.py --review TEN-SLUG --status published
 python3 main.py --review TEN-SLUG --status needs_review
 python3 main.py --review TEN-SLUG --status expired

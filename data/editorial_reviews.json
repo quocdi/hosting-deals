@@ -1,13 +1,51 @@
 {
-  "reviewed_at": "2026-12-20T14:30:09.792694+00:00",
-  "basis_commit": "00256fcab3328261ec90870e260076b6bf6913e3",
-  "scope": "Editorial review of the 22 held articles; this is not affiliate approval, a commission report or a checkout verification.",
+  "reviewed_at": "2026-12-26T14:25:00+00:00",
+  "basis_commit": "7744b89",
+  "scope": "Editorial review log; records source-checked listings and held/expired items. This is not affiliate approval, a commission report or a checkout verification.",
   "summary": {
-    "reviewed": 22,
-    "published_by_this_review": 0,
-    "held": 21,
+    "reviewed": 27,
+    "published_total": 9,
+    "published_by_2026_12_26_check": 7,
+    "held": 17,
     "expired": 1
   },
+  "published_2026_12_26": [
+    {
+      "slug": "hawkhost-hawk-host-holiday-sale-80-discounts",
+      "source_url": "https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/",
+      "note": "Checked official Holiday Sale announcement (valid until Jan 1, 2027 11:59 PM EST); added exact 1-year codes and terms."
+    },
+    {
+      "slug": "hostinger-wordpress-vps-hosting-up-to-75-off-free-domain",
+      "source_url": "https://www.hostinger.com/coupons",
+      "note": "Rewritten from official Hostinger coupons page with code COUPONSPAGE, upfront billing and excl. VAT notices."
+    },
+    {
+      "slug": "vultr-cloud-vps-global-locations-tokyo-singapore-promo",
+      "source_url": "https://www.vultr.com/coupons/",
+      "note": "Rewritten from official Vultr coupons page (FLY300VULTR, 250VULTRFLY, FLYTWOHUNDRED, VULTRMATCH; new customers only)."
+    },
+    {
+      "slug": "cloudways-managed-cloud-hosting-promo-free-trial-discount",
+      "source_url": "https://www.cloudways.com/en/promo-code.php",
+      "note": "Rewritten from official Cloudways Year-End Offer page (WELCOME27, 40% off 3 months, standard rates after)."
+    },
+    {
+      "slug": "hetzner-cloud-vps-europe-20-euro-credit-server-auction",
+      "source_url": "https://www.hetzner.com/cloud/",
+      "note": "Rewritten to factual Hetzner Cloud CPX02 pricing (EUR 4.99/mo, 20 TB EU traffic, excl. VAT); removed unverified credit claim."
+    },
+    {
+      "slug": "namecheap-domain-registration-ssl-hosting-promo-deals",
+      "source_url": "https://www.namecheap.com/promos/coupons/",
+      "note": "Rewritten from official Namecheap December 2026 Monthly Coupons (WRAPDOM, valid Dec 1-31, 2026; no affiliate link active)."
+    },
+    {
+      "slug": "tino-vietnam-domain-pricing",
+      "source_url": "https://tino.vn/ten-mien",
+      "note": "Added from official Tino VNNIC domain pricing page with listed first-year and fixed renewal rates."
+    }
+  ],
   "reasons": {
     "giveaway_roundup": "The draft mixes giveaways with hosting offers and overlaps other RackNerd announcements. Review the exact current plans and rewrite as one focused hosting offer. This does not establish that every underlying offer has expired.",
     "offer_terms_incomplete": "The official current campaign announcement was found, but the draft omits billing and renewal conditions. Product-page and checkout availability were not verified. Keep held for a factual rewrite; affiliate participation is not established.",

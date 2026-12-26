@@ -120,9 +120,20 @@ class ScraperTests(unittest.TestCase):
         self.assertEqual(extract_coupon("Code examples for Python hosting"), "")
         self.assertEqual(extract_coupon("Read our coupon code guide"), "")
         self.assertEqual(extract_coupon("Promo code: Summer50"), "Summer50")
+        self.assertEqual(extract_coupon("Use Code: FLY300VULTR for new accounts"), "FLY300VULTR")
         self.assertEqual(extract_coupon("Coupon code 'BLACKFRIDAY'"), "BLACKFRIDAY")
         self.assertEqual(extract_coupon("Coupon code Details"), "")
         self.assertEqual(extract_coupon("Coupon code 'Summer'"), "Summer")
+
+    def test_configured_provider_aliases_match_aggregator_entries(self):
+        hawk = provider("hawkhost", "HawkHost", "https://www.hawkhost.com/blog/index.xml")
+        hawk.aliases = ["Hawk Host"]
+        deals = parse_feed_xml(
+            rss(title="Hawk Host Holiday Sale: 80% off web hosting"),
+            AGGREGATOR, AGGREGATOR.feeds[0], known_providers=[AGGREGATOR, hawk], now=NOW,
+        )
+        self.assertEqual(len(deals), 1)
+        self.assertEqual(deals[0].provider.id, "hawkhost")
 
     def test_discount_keeps_up_to_qualifier_and_does_not_truncate_100(self):
         self.assertEqual(extract_discount("Save up to 50% on VPS"), "UP TO 50% OFF")

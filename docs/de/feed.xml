@@ -1,20 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Hosting &amp; VPS Deals Weltweit</title>
     <link>https://vpspromos.com/de/</link>
+    <atom:link href="https://vpspromos.com/de/feed.xml" rel="self" type="application/rss+xml" />
+    <language>de</language>
+    <lastBuildDate>Sat, 26 Dec 2026 14:37:00 GMT</lastBuildDate>
     <description>Hosting- und VPS-Angebote aus veröffentlichten Quellen. Prüfe Preise und Bedingungen beim Anbieter.</description>
+    <item>
+      <title>Tino Vietnam-Domains: .ap.vn 1. Jahr kostenlos, .io.vn 50.001 VND, .vn 450.000 VND</title>
+      <link>https://vpspromos.com/de/posts/tino-vietnam-domain-pricing.html</link>
+      <description>Offizielle Tino-Domainseite: .ap.vn im 1. Jahr kostenlos (Verlängerung 30.000 VND), .io.vn 50.001 VND, .com.vn 350.000 VND, .vn 450.000 VND.</description>
+      <guid isPermaLink="true">https://vpspromos.com/de/posts/tino-vietnam-domain-pricing.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>HawkHost Holiday Sale 2026: Bis zu 80% Einmalrabatt auf 1–3 Jahre Webhosting</title>
+      <link>https://vpspromos.com/de/posts/hawkhost-hawk-host-holiday-sale-80-discounts.html</link>
+      <description>HawkHost Holiday Sale bis 1. Januar 2027, 23:59 EST. Launch 1 Jahr für $22.97 (rechnerisch $1.91/Monat) mit launchholiday2026_1y.</description>
+      <guid isPermaLink="true">https://vpspromos.com/de/posts/hawkhost-hawk-host-holiday-sale-80-discounts.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
+    </item>
     <item>
       <title>Tino VPS 20 GB NVMe: 6.567.000 VND Vorauszahlung für 60 Monate</title>
       <link>https://vpspromos.com/de/posts/tino-vps-20gb-nvme-plan.html</link>
       <description>Tino nennt für VPS 20 GB NVMe rechnerisch 109.450 VND pro Monat bei einer Vorauszahlung von 6.567.000 VND für 60 Monate.</description>
-      <guid>https://vpspromos.com/de/posts/tino-vps-20gb-nvme-plan.html</guid>
+      <guid isPermaLink="true">https://vpspromos.com/de/posts/tino-vps-20gb-nvme-plan.html</guid>
+      <pubDate>Sat, 26 Dec 2026 12:59:11 GMT</pubDate>
     </item>
     <item>
       <title>Tino WH Mini: 1.287.000 VND Vorauszahlung für 60 Monate</title>
       <link>https://vpspromos.com/de/posts/tino-wh-mini-hosting-plan.html</link>
       <description>Tino nennt für WH Mini rechnerisch 21.450 VND pro Monat bei einer Vorauszahlung von 1.287.000 VND für 60 Monate.</description>
-      <guid>https://vpspromos.com/de/posts/tino-wh-mini-hosting-plan.html</guid>
+      <guid isPermaLink="true">https://vpspromos.com/de/posts/tino-wh-mini-hosting-plan.html</guid>
+      <pubDate>Sat, 26 Dec 2026 12:59:11 GMT</pubDate>
+    </item>
+    <item>
+      <title>Vultr Offizielle Gutscheincodes: Bis zu $300 Cloud-Guthaben oder $100 Bonus</title>
+      <link>https://vpspromos.com/de/posts/vultr-cloud-vps-global-locations-tokyo-singapore-promo.html</link>
+      <description>Offizielle Vultr-Gutscheine: FLY300VULTR ($300), 250VULTRFLY ($250), FLYTWOHUNDRED ($200) und VULTRMATCH (Verdopplung der ersten Einzahlung bis $100). Nur Neukunden.</description>
+      <guid isPermaLink="true">https://vpspromos.com/de/posts/vultr-cloud-vps-global-locations-tokyo-singapore-promo.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Cloudways Jahresendangebot 2026: 40% Rabatt für 3 Monate mit Code WELCOME27</title>
+      <link>https://vpspromos.com/de/posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html</link>
+      <description>Offizielles Cloudways-Angebot: 40% für 3 Monate auf Flexible ($6.60/Monat statt $11), Autonomous und Add-ons mit WELCOME27. Nur Neukunden.</description>
+      <guid isPermaLink="true">https://vpspromos.com/de/posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Hostinger Offizielle Gutscheine: Bis zu 80% Rabatt mit Code COUPONSPAGE</title>
+      <link>https://vpspromos.com/de/posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html</link>
+      <description>Offizielle Hostinger-Gutscheineseite: Premium ab $2.84/Monat rechnerisch (76%) und Unlimited ab $3.79/Monat (80%) mit COUPONSPAGE. Vorauszahlung, exkl. MwSt.</description>
+      <guid isPermaLink="true">https://vpspromos.com/de/posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Namecheap Monatsgutscheine Dezember 2026: Domains mit Code WRAPDOM</title>
+      <link>https://vpspromos.com/de/posts/namecheap-domain-registration-ssl-hosting-promo-deals.html</link>
+      <description>Offizielle Namecheap-Gutscheine (1.–31. Dez. 2026): WRAPDOM für .COM $11.88+$0.20, .ORG $8.28+$0.20, .APP/.DEV $10.78+$0.20 sowie WRAPPE und WRAPSSL.</description>
+      <guid isPermaLink="true">https://vpspromos.com/de/posts/namecheap-domain-registration-ssl-hosting-promo-deals.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Hetzner Cloud CPX02: 4,99 €/Monat (0,0080 €/Std.) exkl. MwSt. inkl. 20 TB EU-Traffic</title>
+      <link>https://vpspromos.com/de/posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html</link>
+      <description>Offizielle Hetzner-Cloud-Seite: CPX02 (1 vCPU AMD) für 4,99 €/Monat (0,0080 €/Std.) exkl. MwSt., 20 TB EU-Traffic inklusive, stundenweise Abrechnung.</description>
+      <guid isPermaLink="true">https://vpspromos.com/de/posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html</guid>
+      <pubDate>Sat, 26 Dec 2026 14:25:00 GMT</pubDate>
     </item>
   </channel>
 </rss>

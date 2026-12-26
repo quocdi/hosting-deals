@@ -83,6 +83,10 @@ class InfoPageTests(unittest.TestCase):
                     for node in parsed.nodes:
                         href = node['attrs'].get('href', '')
                         if node['tag'] == 'a' and href and not urlsplit(href).scheme:
+                            if href.startswith('#'):
+                                self.assertTrue(any(n['attrs'].get('id') == href[1:] for n in parsed.nodes),
+                                                f'{lang}/{slug}: missing fragment target {href}')
+                                continue
                             target = (self.root / lang / href).resolve()
                             self.assertTrue(target.is_file(), f'{lang}/{slug}: broken link {href}')
 

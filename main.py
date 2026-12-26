@@ -198,16 +198,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--env", type=Path, default=None)
     parser.add_argument("--output-dir", type=Path, default=None, help="Alternative static output directory for preview builds.")
     parser.add_argument("--review", metavar="SLUG", help="Review a stored article without fetching feeds.")
+    parser.add_argument("--review-list", action="store_true", help="Read-only list of stored articles (filterable with --status); no network.")
     parser.add_argument("--status", choices=["published", "needs_review", "expired"])
     parser.add_argument("--expires-at", default=None, help="Known deadline only; ISO date/time or empty string to clear.")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
     if args.count is not None and not 0 <= args.count <= 50:
         parser.error("--count must be between 0 and 50")
-    if (args.status or args.expires_at is not None) and not args.review:
-        parser.error("--status and --expires-at require --review")
-    if args.review and (args.build_only or args.check):
-        parser.error("--review cannot be combined with --build-only or --check")
+    if args.expires_at is not None and not args.review:
+        parser.error("--expires-at requires --review")
+    if args.status and not (args.review or args.review_list):
+        parser.error("--status requires --review or --review-list")
+    if args.review and (args.build_only or args.check or args.review_list):
+        parser.error("--review cannot be combined with --build-only, --check, or --review-list")
     _setup_logging(args.verbose)
     try:
         settings = Settings.load(args.env)
@@ -216,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
         providers = load_providers(settings.providers_file)
         _validate_config(providers, settings)
         providers_map = {p.id: p for p in providers}
-        with _lock(settings.articles_file.parent / ".bot.lock", not (args.dry_run or args.check)):
+        with _lock(settings.articles_file.parent / ".bot.lock", not (args.dry_run or args.check or args.review_list)):
             store = ArticleStore(settings.articles_file)
             now = datetime.now(timezone.utc)
             today = now.strftime("%Y-%m-%d")
@@ -224,6 +227,25 @@ def main(argv: list[str] | None = None) -> int:
             _apply_lifecycle(store, settings.max_source_age_days, now)
             if args.check:
                 print(json.dumps(_audit(providers, store), ensure_ascii=False, indent=2))
+                return 0
+            if args.review_list:
+                rows = [
+                    {
+                        "slug": a.slug,
+                        "status": a.status,
+                        "review_reason": a.review_reason,
+                        "provider_id": a.provider_id,
+                        "category": a.category,
+                        "source_published_at": a.source_published_at,
+                        "reviewed_at": a.reviewed_at,
+                        "expires_at": a.expires_at,
+                        "source_url": a.source_url,
+                        "title": a.title,
+                    }
+                    for a in store.articles
+                    if not args.status or a.status == args.status
+                ]
+                print(json.dumps({"total": len(rows), "articles": rows}, ensure_ascii=False, indent=2))
                 return 0
             if args.review:
                 _review_article(store, args, now)

@@ -13,23 +13,30 @@
   <link rel="alternate" hreflang="de" href="https://vpspromos.com/de/">
   <link rel="alternate" hreflang="ja" href="https://vpspromos.com/ja/">
   <link rel="alternate" hreflang="x-default" href="https://vpspromos.com/">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta name="theme-color" content="#1e3a8a">
   <link rel="alternate" type="application/rss+xml" title="VPSPromos.com" href="https://vpspromos.com/en/feed.xml">
+  <meta property="og:site_name" content="VPSPromos.com">
   <meta property="og:title" content="VPSPromos.com">
   <meta property="og:description" content="Hosting and VPS offers collected from published sources. Check the price and terms with the provider.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vpspromos.com/en/">
-  <link rel="stylesheet" href="../assets/style.css?v=5">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "VPSPromos.com", "url": "https://vpspromos.com/en/", "inLanguage": "en", "description": "Hosting and VPS offers collected from published sources. Check the price and terms with the provider."}</script>
+  <link rel="stylesheet" href="../assets/style.css?v=6">
 </head>
 <body data-copied-prefix="Copied coupon code: ">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="index.html">⚡ VPSPromos.com</a>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⚡</span> VPSPromos.com</a>
       <div class="nav-right">
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Main navigation">
           <a href="index.html">Home</a>
           <a href="feed.xml">RSS</a>
         </nav>
-        <div class="lang-switcher"><a class="lang-pill active" href="../en/index.html" title="English">🇺🇸 EN</a><a class="lang-pill" href="../vi/index.html" title="Tiếng Việt">🇻🇳 VI</a><a class="lang-pill" href="../es/index.html" title="Español">🇪🇸 ES</a><a class="lang-pill" href="../de/index.html" title="Deutsch">🇩🇪 DE</a><a class="lang-pill" href="../ja/index.html" title="日本語">🇯🇵 JA</a></div>
+        <nav class="lang-switcher" aria-label="Choose language"><a class="lang-pill active" href="../en/index.html" title="English" aria-current="page">🇺🇸 EN</a><a class="lang-pill" href="../vi/index.html" title="Tiếng Việt">🇻🇳 VI</a><a class="lang-pill" href="../es/index.html" title="Español">🇪🇸 ES</a><a class="lang-pill" href="../de/index.html" title="Deutsch">🇩🇪 DE</a><a class="lang-pill" href="../ja/index.html" title="日本語">🇯🇵 JA</a></nav>
       </div>
     </div>
   </header>
@@ -40,32 +47,166 @@
       <p>Hosting and VPS offers collected from published sources. Check the price and terms with the provider.</p>
       <div class="search-bar">
         <input id="searchInput" type="search" placeholder="Search plans, providers or specifications…" aria-label="Search offers">
+        <button id="clearSearch" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
         <span>🔍 Search</span>
       </div>
+      <div class="hero-stats"><span class="hero-stat"><strong>9</strong> checked offers</span><span class="hero-stat"><strong>7</strong> providers</span><span class="hero-stat"><strong>4</strong> categories</span></div>
     </div>
   </section>
 
-  <main class="container">
+  <main id="main-content" class="container">
     
     <div class="filters">
       <div class="pill-group">
-        <button class="pill active" type="button" data-cat="all" aria-pressed="true">All</button>
-        <button class="pill" type="button" data-cat="Hosting" aria-pressed="false">Hosting</button>
-        <button class="pill" type="button" data-cat="VPS" aria-pressed="false">VPS</button>
-        <button class="pill" type="button" data-cat="Cloud" aria-pressed="false">Cloud</button>
-        <button class="pill" type="button" data-cat="Tên miền" aria-pressed="false">Domains</button>
+        <button class="pill active" type="button" data-cat="all" aria-pressed="true">All <span class="pill-count">9</span></button>
+        <button class="pill" type="button" data-cat="Hosting" aria-pressed="false">Hosting <span class="pill-count">3</span></button>
+        <button class="pill" type="button" data-cat="VPS" aria-pressed="false">VPS <span class="pill-count">2</span></button>
+        <button class="pill" type="button" data-cat="Cloud" aria-pressed="false">Cloud <span class="pill-count">2</span></button>
+        <button class="pill" type="button" data-cat="Tên miền" aria-pressed="false">Domains <span class="pill-count">2</span></button>
       </div>
-      <div id="visibleCount" class="count-note" data-prefix="Showing" data-suffix="deals">
-        Showing 2 deals
+      <div class="filter-right">
+        <select id="sortSelect" class="sort-select" aria-label="Sort offers">
+          <option value="latest">Latest updated</option>
+          <option value="provider">Provider (A–Z)</option>
+        </select>
+        <div id="visibleCount" class="count-note" aria-live="polite" data-prefix="Showing" data-suffix="deals" data-suffix-singular="deal">
+          Showing 9 deals
+        </div>
       </div>
     </div>
 
-    <section class="grid">
+    <section id="offersGrid" class="grid">
       
-      <article class="card" data-cat="VPS" data-search="Tino VPS 20 GB NVMe: 6,567,000 VND upfront for 60 months Tino Vietnam VPS  Tino lists VPS 20 GB NVMe at a monthly equivalent of 109,450 VND, with 6,567,000 VND paid upfront for 60 months.">
+      <article class="card" style="--card-accent:#0f766e" data-cat="Tên miền" data-provider="Tino" data-updated="2026-12-26T14:25:00+00:00" data-search="Tino Vietnam Domains: .ap.vn free 1st year, .io.vn 50,001 VND, .vn 450,000 VND Tino Vietnam Domains  Tino (official VNNIC registrar) lists Vietnam domains with transparent renewal rates: .ap.vn free 1st year (30,000 VND renewal), .io.vn 50,001 VND, .com.vn 350,000 VND, .vn 450,000 VND.">
         <div class="card-meta">
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <span class="provider-badge" style="background:#0f766e">Tino</span>
+            <span class="provider-badge" style="background:#0f766e"><span class="provider-mark" aria-hidden="true">T</span>Tino</span>
+            <span class="region-badge">Vietnam</span>
+          </div>
+          <span class="discount-badge">.ap.vn free 1st yr · Listed renewals</span>
+        </div>
+        <h2><a href="posts/tino-vietnam-domain-pricing.html">Tino Vietnam Domains: .ap.vn free 1st year, .io.vn 50,001 VND, .vn 450,000 VND</a></h2>
+        <p class="card-excerpt">Tino (official VNNIC registrar) lists Vietnam domains with transparent renewal rates: .ap.vn free 1st year (30,000 VND renewal), .io.vn 50,001 VND, .com.vn 350,000 VND, .vn 450,000 VND.</p>
+        
+        <div class="card-date">Category: Domains · Updated: 2026-12-26</div>
+        <p class="affiliate-notice">Affiliate link: we may earn a commission from an eligible purchase. <a href="editorial-policy.html">How affiliate links work</a></p>
+        <div class="card-actions">
+          <a class="btn-primary" href="https://tino.vn/?affid=16082" target="_blank" rel="nofollow sponsored noopener">Get Deal →</a>
+          <a class="btn-secondary" href="posts/tino-vietnam-domain-pricing.html">Details</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#0891b2" data-cat="Hosting" data-provider="HawkHost" data-updated="2026-12-26T14:25:00+00:00" data-search="HawkHost Holiday Sale 2026: Up to 80% one-time off 1–3 year web hosting HawkHost Global / Asia Hosting launchholiday2026_1y Official HawkHost Holiday Sale with one-time discounts on 1-, 2-, and 3-year web hosting plans. Launch 1-year starts at $22.97 upfront ($1.91/mo equivalent).">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#0891b2"><span class="provider-mark" aria-hidden="true">H</span>HawkHost</span>
+            <span class="region-badge">Global / Asia</span>
+          </div>
+          <span class="discount-badge">Up to 80% one-time · Ends Jan 1, 2027</span>
+        </div>
+        <h2><a href="posts/hawkhost-hawk-host-holiday-sale-80-discounts.html">HawkHost Holiday Sale 2026: Up to 80% one-time off 1–3 year web hosting</a></h2>
+        <p class="card-excerpt">Official HawkHost Holiday Sale with one-time discounts on 1-, 2-, and 3-year web hosting plans. Launch 1-year starts at $22.97 upfront ($1.91/mo equivalent).</p>
+        <div class="coupon-row"><span class="coupon-code">launchholiday2026_1y</span><button class="btn-copy" type="button" data-copy="launchholiday2026_1y">Copy code</button></div>
+        <div class="card-date">Category: Hosting · Updated: 2026-12-26</div>
+        
+        <div class="card-actions">
+          <a class="btn-primary" href="https://www.hawkhost.com/blog/2026-12-23-hawk-host-holiday-sale/" target="_blank" rel="nofollow sponsored noopener">Get Deal →</a>
+          <a class="btn-secondary" href="posts/hawkhost-hawk-host-holiday-sale-80-discounts.html">Details</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#1d4ed8" data-cat="VPS" data-provider="Vultr" data-updated="2026-12-26T14:25:00+00:00" data-search="Vultr Official Promo Codes: Up to $300 Cloud Credit or $100 Deposit Match Vultr Global VPS FLY300VULTR Official Vultr promo codes for new accounts: $300 free credit (FLY300VULTR), $250 (250VULTRFLY), $200 (FLYTWOHUNDRED), or deposit match up to $100 (VULTRMATCH).">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#1d4ed8"><span class="provider-mark" aria-hidden="true">V</span>Vultr</span>
+            <span class="region-badge">Global</span>
+          </div>
+          <span class="discount-badge">Up to $300 Credit · New Accounts</span>
+        </div>
+        <h2><a href="posts/vultr-cloud-vps-global-locations-tokyo-singapore-promo.html">Vultr Official Promo Codes: Up to $300 Cloud Credit or $100 Deposit Match</a></h2>
+        <p class="card-excerpt">Official Vultr promo codes for new accounts: $300 free credit (FLY300VULTR), $250 (250VULTRFLY), $200 (FLYTWOHUNDRED), or deposit match up to $100 (VULTRMATCH).</p>
+        <div class="coupon-row"><span class="coupon-code">FLY300VULTR</span><button class="btn-copy" type="button" data-copy="FLY300VULTR">Copy code</button></div>
+        <div class="card-date">Category: VPS · Updated: 2026-12-26</div>
+        
+        <div class="card-actions">
+          <a class="btn-primary" href="https://www.vultr.com/coupons/" target="_blank" rel="nofollow sponsored noopener">Get Deal →</a>
+          <a class="btn-secondary" href="posts/vultr-cloud-vps-global-locations-tokyo-singapore-promo.html">Details</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#2563eb" data-cat="Cloud" data-provider="Cloudways" data-updated="2026-12-26T14:25:00+00:00" data-search="Cloudways Year-End Offer 2026: 40% off for 3 months with code WELCOME27 Cloudways Global Cloud WELCOME27 Cloudways&#x27; official promo page offers 40% off for 3 months with code WELCOME27 across Flexible (from $6.60/mo), Autonomous, Velocity, and add-ons, then standard rates apply.">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#2563eb"><span class="provider-mark" aria-hidden="true">C</span>Cloudways</span>
+            <span class="region-badge">Global</span>
+          </div>
+          <span class="discount-badge">40% off 3 months · Code WELCOME27</span>
+        </div>
+        <h2><a href="posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html">Cloudways Year-End Offer 2026: 40% off for 3 months with code WELCOME27</a></h2>
+        <p class="card-excerpt">Cloudways&#x27; official promo page offers 40% off for 3 months with code WELCOME27 across Flexible (from $6.60/mo), Autonomous, Velocity, and add-ons, then standard rates apply.</p>
+        <div class="coupon-row"><span class="coupon-code">WELCOME27</span><button class="btn-copy" type="button" data-copy="WELCOME27">Copy code</button></div>
+        <div class="card-date">Category: Cloud · Updated: 2026-12-26</div>
+        
+        <div class="card-actions">
+          <a class="btn-primary" href="https://www.cloudways.com/en/promo-code.php" target="_blank" rel="nofollow sponsored noopener">Get Deal →</a>
+          <a class="btn-secondary" href="posts/cloudways-managed-cloud-hosting-promo-free-trial-discount.html">Details</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#7c3aed" data-cat="Hosting" data-provider="Hostinger" data-updated="2026-12-26T14:25:00+00:00" data-search="Hostinger Official Coupons: Up to 80% off upfront web hosting with code COUPONSPAGE Hostinger Global Hosting COUPONSPAGE Hostinger&#x27;s official coupon page lists code COUPONSPAGE on upfront hosting plans: Premium $2.84/mo eq. (20 GB SSD) and Unlimited $3.79/mo eq. (50 GB NVMe), excl. VAT.">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#7c3aed"><span class="provider-mark" aria-hidden="true">H</span>Hostinger</span>
+            <span class="region-badge">Global</span>
+          </div>
+          <span class="discount-badge">Up to 80% off · Code COUPONSPAGE</span>
+        </div>
+        <h2><a href="posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html">Hostinger Official Coupons: Up to 80% off upfront web hosting with code COUPONSPAGE</a></h2>
+        <p class="card-excerpt">Hostinger&#x27;s official coupon page lists code COUPONSPAGE on upfront hosting plans: Premium $2.84/mo eq. (20 GB SSD) and Unlimited $3.79/mo eq. (50 GB NVMe), excl. VAT.</p>
+        <div class="coupon-row"><span class="coupon-code">COUPONSPAGE</span><button class="btn-copy" type="button" data-copy="COUPONSPAGE">Copy code</button></div>
+        <div class="card-date">Category: Hosting · Updated: 2026-12-26</div>
+        
+        <div class="card-actions">
+          <a class="btn-primary" href="https://www.hostinger.com/coupons" target="_blank" rel="nofollow sponsored noopener">Get Deal →</a>
+          <a class="btn-secondary" href="posts/hostinger-wordpress-vps-hosting-up-to-75-off-free-domain.html">Details</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#dc2626" data-cat="Tên miền" data-provider="Namecheap" data-updated="2026-12-26T14:25:00+00:00" data-search="Namecheap December 2026 Coupons: Domain registration &amp; transfer with code WRAPDOM Namecheap Global Domains WRAPDOM Namecheap&#x27;s official monthly coupons (valid Dec 1–31, 2026): use WRAPDOM for first-year domain registrations/transfers (.COM $11.88+$0.20 ICANN fee, .ORG $8.28+$0.20).">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#dc2626"><span class="provider-mark" aria-hidden="true">N</span>Namecheap</span>
+            <span class="region-badge">Global</span>
+          </div>
+          <span class="discount-badge">Code WRAPDOM · Ends Dec 31, 2026</span>
+        </div>
+        <h2><a href="posts/namecheap-domain-registration-ssl-hosting-promo-deals.html">Namecheap December 2026 Coupons: Domain registration &amp; transfer with code WRAPDOM</a></h2>
+        <p class="card-excerpt">Namecheap&#x27;s official monthly coupons (valid Dec 1–31, 2026): use WRAPDOM for first-year domain registrations/transfers (.COM $11.88+$0.20 ICANN fee, .ORG $8.28+$0.20).</p>
+        <div class="coupon-row"><span class="coupon-code">WRAPDOM</span><button class="btn-copy" type="button" data-copy="WRAPDOM">Copy code</button></div>
+        <div class="card-date">Category: Domains · Updated: 2026-12-26</div>
+        
+        <div class="card-actions">
+          <a class="btn-primary" href="https://www.namecheap.com/promos/coupons/" target="_blank" rel="nofollow sponsored noopener">Get Deal →</a>
+          <a class="btn-secondary" href="posts/namecheap-domain-registration-ssl-hosting-promo-deals.html">Details</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#b91c1c" data-cat="Cloud" data-provider="Hetzner" data-updated="2026-12-26T14:25:00+00:00" data-search="Hetzner Cloud CPX02: €4.99/mo (€0.0080/hr) excl. VAT with 20 TB EU traffic Hetzner Europe / DE Cloud  Hetzner Cloud lists Shared Regular Performance CPX02 (1 vCPU AMD) at €4.99/mo (€0.0080/hr) excl. VAT with 20 TB EU traffic included and no multi-year lock-in.">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#b91c1c"><span class="provider-mark" aria-hidden="true">H</span>Hetzner</span>
+            <span class="region-badge">Europe / DE</span>
+          </div>
+          <span class="discount-badge">€4.99/mo · Hourly billing</span>
+        </div>
+        <h2><a href="posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html">Hetzner Cloud CPX02: €4.99/mo (€0.0080/hr) excl. VAT with 20 TB EU traffic</a></h2>
+        <p class="card-excerpt">Hetzner Cloud lists Shared Regular Performance CPX02 (1 vCPU AMD) at €4.99/mo (€0.0080/hr) excl. VAT with 20 TB EU traffic included and no multi-year lock-in.</p>
+        
+        <div class="card-date">Category: Cloud · Updated: 2026-12-26</div>
+        
+        <div class="card-actions">
+          <a class="btn-primary" href="https://www.hetzner.com/cloud/" target="_blank" rel="nofollow sponsored noopener">Get Deal →</a>
+          <a class="btn-secondary" href="posts/hetzner-cloud-vps-europe-20-euro-credit-server-auction.html">Details</a>
+        </div>
+      </article>
+      <article class="card" style="--card-accent:#0f766e" data-cat="VPS" data-provider="Tino" data-updated="2026-12-26T12:59:11.919064+00:00" data-search="Tino VPS 20 GB NVMe: 6,567,000 VND upfront for 60 months Tino Vietnam VPS  Tino lists VPS 20 GB NVMe at a monthly equivalent of 109,450 VND, with 6,567,000 VND paid upfront for 60 months.">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="provider-badge" style="background:#0f766e"><span class="provider-mark" aria-hidden="true">T</span>Tino</span>
             <span class="region-badge">Vietnam</span>
           </div>
           <span class="discount-badge">45% · 60 months upfront</span>
@@ -80,10 +221,10 @@
           <a class="btn-secondary" href="posts/tino-vps-20gb-nvme-plan.html">Details</a>
         </div>
       </article>
-      <article class="card" data-cat="Hosting" data-search="Tino WH Mini: 1,287,000 VND upfront for 60 months Tino Vietnam Hosting  Tino lists WH Mini at a monthly equivalent of 21,450 VND, with 1,287,000 VND paid upfront for 60 months.">
+      <article class="card" style="--card-accent:#0f766e" data-cat="Hosting" data-provider="Tino" data-updated="2026-12-26T12:59:11.919064+00:00" data-search="Tino WH Mini: 1,287,000 VND upfront for 60 months Tino Vietnam Hosting  Tino lists WH Mini at a monthly equivalent of 21,450 VND, with 1,287,000 VND paid upfront for 60 months.">
         <div class="card-meta">
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <span class="provider-badge" style="background:#0f766e">Tino</span>
+            <span class="provider-badge" style="background:#0f766e"><span class="provider-mark" aria-hidden="true">T</span>Tino</span>
             <span class="region-badge">Vietnam</span>
           </div>
           <span class="discount-badge">45% · 60 months upfront</span>
@@ -112,7 +253,7 @@
       <p>Disclosure: Some links are affiliate links. We may earn a commission from eligible purchases. Prices and conditions are set by the provider.</p>
     </div>
   </footer>
-  <div id="toast" class="toast"></div>
-  <script src="../assets/app.js?v=4"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/app.js?v=5"></script>
 </body>
 </html>

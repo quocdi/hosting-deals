@@ -118,7 +118,7 @@ class MainStorageTests(unittest.TestCase):
     def test_dry_run_build_and_check_are_read_only_and_do_not_fetch(self):
         self.seed([self.article()])
         before = self.snapshot()
-        for args in (["--dry-run", "--build-only"], ["--check"]):
+        for args in (["--dry-run", "--build-only"], ["--check"], ["--review-list"], ["--review-list", "--status", "needs_review"]):
             with self.subTest(args=args):
                 result, writer, builder, collector, sharer = self.run_bot(args)
                 self.assertEqual(result, 0)

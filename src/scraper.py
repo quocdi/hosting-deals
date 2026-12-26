@@ -148,7 +148,7 @@ def extract_coupon(text: str) -> str:
     # A plain "code" in a programming article is not a coupon. Keep the exact
     # source spelling: some providers use case-sensitive promotion codes.
     pattern = re.compile(
-        r"(?:mã\s*giảm\s*giá|mã\s*khuyến\s*mãi|mã\s*ưu\s*đãi|nhập\s*mã|coupon\s*code|promo\s*code|gutscheincode|código)"
+        r"(?:mã\s*giảm\s*giá|mã\s*khuyến\s*mãi|mã\s*ưu\s*đãi|nhập\s*mã|use\s+(?:promo\s+|coupon\s+)?code|coupon\s*code|promo\s*code|gutscheincode|código)"
         r"\s*(?::|=|\-|is\b)?\s*(?P<quote>['\"`]?)(?P<code>[A-Za-z0-9_-]{4,32})(?![A-Za-z0-9_-])",
         re.I,
     )
@@ -207,7 +207,7 @@ def _merchant_for_entry(title: str, summary_html: str, providers: List[Provider]
     for candidate in providers:
         if _is_aggregator(candidate):
             continue
-        aliases = {candidate.name, candidate.id}
+        aliases = {candidate.name, candidate.id, *getattr(candidate, "aliases", ())}
         if any(re.search(r"(?<!\w)" + re.escape(alias) + r"(?!\w)", title, re.I) for alias in aliases if alias):
             names.append(candidate)
         # Only URLs configured for this merchant count; an aggregator tracking
