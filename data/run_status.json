@@ -1,9 +1,9 @@
 {
-  "run_at": "2026-12-26T14:46:32.891312+00:00",
+  "run_at": "2026-12-26T15:12:00.769269+00:00",
   "mode": "hunt",
   "created": 0,
-  "updated": 0,
-  "unchanged": 5,
+  "updated": 2,
+  "unchanged": 6,
   "dry_run": false,
   "disabled_feeds": [
     {
@@ -19,12 +19,12 @@
     {
       "provider": "azdigi",
       "url": "https://azdigi.com/blog/tin-tuc/khuyen-mai/feed/",
-      "reason": "Tạm ngừng: đường RSS cũ trả 404. Website mới dùng trang HTML https://azdigi.com/blog/category/khuyen-mai; cần adapter riêng trước khi bật lại (07/12/2026)."
+      "reason": "Tạm ngừng: đường RSS cũ trả 404. Đã thay bằng adapter HTML Astro cho https://azdigi.com/blog/category/khuyen-mai."
     },
     {
       "provider": "azdigi",
       "url": "https://azdigi.com/blog/feed/",
-      "reason": "Tạm ngừng: RSS cũ chuyển sang nội dung HTML của website mới. Chưa xác minh được RSS/REST thay thế; cần adapter cho https://azdigi.com/blog/category/khuyen-mai (07/12/2026)."
+      "reason": "Tạm ngừng: RSS cũ không còn tồn tại trên website mới. Đã thay bằng adapter HTML Astro cho https://azdigi.com/blog/category/khuyen-mai."
     },
     {
       "provider": "vietnix",
@@ -39,30 +39,33 @@
   ],
   "official_offers": {
     "pages_total": 2,
-    "pages_ok": 0,
-    "pages_failed": 2,
-    "offers": 0,
-    "unavailable_source_urls": [
-      "https://tino.vn/hosting-gia-re",
-      "https://tino.vn/vps-gia-re"
-    ],
-    "errors": [
+    "pages_ok": 2,
+    "pages_failed": 0,
+    "offers": 2,
+    "unavailable_source_urls": [],
+    "errors": [],
+    "checked_articles": [
       {
+        "source_id": "official_tinohost_wh_mini",
         "source_url": "https://tino.vn/hosting-gia-re",
-        "error": "OSError: Unable to connect to public feed host"
+        "title": "Tino WH Mini: 1,287,000 VND upfront for 60 months",
+        "reviewed_at": "2026-12-26T15:12:00.769269+00:00",
+        "source_fingerprint": "f9c7fe87151308b27ebfead53c8174078aad56e136c115360511dc72a9b900c5"
       },
       {
+        "source_id": "official_tinohost_vps_20gb_nvme",
         "source_url": "https://tino.vn/vps-gia-re",
-        "error": "OSError: Unable to connect to public feed host"
+        "title": "Tino VPS 20 GB NVMe: 6,567,000 VND upfront for 60 months",
+        "reviewed_at": "2026-12-26T15:12:00.769269+00:00",
+        "source_fingerprint": "3e335509c592884582f85acfc156ddbb7b8c4a006c7aecee302505f14b0bc0c2"
       }
-    ],
-    "checked_articles": []
+    ]
   },
-  "withdrawn_after_check": 2,
+  "withdrawn_after_check": 0,
   "feeds": {
-    "feeds_total": 13,
-    "feeds_ok": 12,
-    "feeds_failed": 1,
+    "feeds_total": 14,
+    "feeds_ok": 14,
+    "feeds_failed": 0,
     "results": [
       {
         "provider": "cloudways",
@@ -161,18 +164,25 @@
         "candidates": 2
       },
       {
+        "provider": "azdigi",
+        "feed_index": 1,
+        "url": "https://azdigi.com/blog/category/khuyen-mai",
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 1
+      },
+      {
         "provider": "tinohost",
         "feed_index": 1,
         "url": "https://tino.vn/blog/wp-json/wp/v2/posts",
-        "status": "failed",
-        "http_status": null,
-        "error_stage": "fetch",
-        "error_type": "OSError"
+        "status": "ok",
+        "http_status": 200,
+        "candidates": 0
       }
     ]
   },
   "articles": 27,
-  "published": 7,
-  "needs_review": 19,
+  "published": 10,
+  "needs_review": 16,
   "expired": 1
 }
