@@ -1,9 +1,9 @@
 {
-  "run_at": "2026-12-31T06:16:57.826117+00:00",
+  "run_at": "2026-12-31T14:40:35.813078+00:00",
   "mode": "hunt",
-  "created": 0,
+  "created": 1,
   "updated": 0,
-  "unchanged": 7,
+  "unchanged": 5,
   "dry_run": false,
   "disabled_feeds": [
     {
@@ -39,29 +39,26 @@
   ],
   "official_offers": {
     "pages_total": 2,
-    "pages_ok": 2,
-    "pages_failed": 0,
-    "offers": 2,
-    "unavailable_source_urls": [],
-    "errors": [],
-    "checked_articles": [
+    "pages_ok": 0,
+    "pages_failed": 2,
+    "offers": 0,
+    "unavailable_source_urls": [
+      "https://tino.vn/hosting-gia-re",
+      "https://tino.vn/vps-gia-re"
+    ],
+    "errors": [
       {
-        "source_id": "official_tinohost_wh_mini",
         "source_url": "https://tino.vn/hosting-gia-re",
-        "title": "Tino WH Mini: 1,287,000 VND upfront for 60 months",
-        "reviewed_at": "2026-12-31T06:16:57.826117+00:00",
-        "source_fingerprint": "f9c7fe87151308b27ebfead53c8174078aad56e136c115360511dc72a9b900c5"
+        "error": "ValueError: Official page returned HTTP 503"
       },
       {
-        "source_id": "official_tinohost_vps_20gb_nvme",
         "source_url": "https://tino.vn/vps-gia-re",
-        "title": "Tino VPS 20 GB NVMe: 6,567,000 VND upfront for 60 months",
-        "reviewed_at": "2026-12-31T06:16:57.826117+00:00",
-        "source_fingerprint": "3e335509c592884582f85acfc156ddbb7b8c4a006c7aecee302505f14b0bc0c2"
+        "error": "ValueError: Official page returned HTTP 503"
       }
-    ]
+    ],
+    "checked_articles": []
   },
-  "withdrawn_after_check": 0,
+  "withdrawn_after_check": 2,
   "feeds": {
     "feeds_total": 14,
     "feeds_ok": 14,
@@ -129,7 +126,7 @@
         "url": "https://lowendbox.com/feed/",
         "status": "ok",
         "http_status": 200,
-        "candidates": 2
+        "candidates": 3
       },
       {
         "provider": "lowendbox",
@@ -181,8 +178,8 @@
       }
     ]
   },
-  "articles": 27,
-  "published": 10,
-  "needs_review": 16,
+  "articles": 28,
+  "published": 8,
+  "needs_review": 19,
   "expired": 1
 }
